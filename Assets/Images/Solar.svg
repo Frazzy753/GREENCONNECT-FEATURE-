@@ -1,0 +1,28 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="128" height="128"
+     viewBox="0 0 128 128"
+     fill="none">
+
+  <!-- Wind turbine tower -->
+  <path d="M64 52L58 119H70L64 52Z"
+        fill="#176B45"/>
+
+  <!-- Turbine center -->
+  <circle cx="64" cy="43" r="7"
+          fill="#F5B942"/>
+
+  <!-- Turbine blades -->
+  <g fill="#24A568">
+    <path d="M64 39L59 7Q64 2 69 7L67 39Z"/>
+    <path d="M69 45L101 37Q106 42 102 47L70 50Z"/>
+    <path d="M60 47L43 77Q37 78 35 72L56 44Z"/>
+  </g>
+
+  <!-- Ground -->
+  <path d="M22 120H106"
+        stroke="#104C32"
+        stroke-width="5"
+        stroke-linecap="round"/>
+
+</svg>

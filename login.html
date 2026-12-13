@@ -1,232 +1,963 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Login to GREENCONNECT, your renewable energy community platform.">
-    <title>Login | GREENCONNECT</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B3D2E">
+<title>Login | GREENCONNECT</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="Style.css">
-    <link rel="stylesheet" href="components.css">
-    <link rel="stylesheet" href="login.css">
-    <link rel="stylesheet" href="responsive.css">
+<style>
+:root{
+  --forest:#0B3D2E;
+  --green:#1E8E3E;
+  --lime:#8BDB45;
+  --pale:#EAF7ED;
+  --white:#fff;
+  --text:#193E2C;
+  --muted:#7A9182;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:#fff;
+  color:var(--text);
+}
+
+a{text-decoration:none}
+
+.page{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+/* MAIN SPLIT SCREEN */
+
+.main{
+  min-height:760px;
+  flex:1;
+  display:grid;
+  grid-template-columns:48% 52%;
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(120deg,#fff 35%,#eaf8ed 100%);
+}
+
+/* LEFT SIDE */
+
+.left{
+  padding:36px 7% 45px 9%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  position:relative;
+  z-index:3;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:43px;
+}
+
+.logo-symbol{
+  width:54px;
+  height:54px;
+  flex-shrink:0;
+}
+
+.logo-name{
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:-1.3px;
+  color:#0B3D2E;
+}
+
+.logo-name span{color:#39A85B}
+
+.logo-tag{
+  color:#60776A;
+  font-size:11px;
+  margin-top:4px;
+  letter-spacing:1.2px;
+}
+
+/* LOGIN CARD */
+
+.login-card{
+  width:100%;
+  max-width:485px;
+  background:#fff;
+  padding:35px 34px;
+  border-radius:22px;
+  box-shadow:0 15px 55px rgba(11,61,46,.09);
+  border:1px solid rgba(30,142,62,.08);
+}
+
+.welcome-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:#E9F7EC;
+  color:#1E8E3E;
+  padding:9px 15px;
+  border-radius:30px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.3px;
+  margin-bottom:20px;
+}
+
+.heading{
+  font-size:36px;
+  font-weight:800;
+  letter-spacing:-1.5px;
+  color:#0B3D2E;
+  margin-bottom:12px;
+}
+
+.heading span{color:#1E8E3E}
+
+.description{
+  color:#7B8D81;
+  font-size:13px;
+  line-height:1.8;
+  margin-bottom:27px;
+}
+
+/* INPUTS */
+
+.field{margin-bottom:18px}
+
+.field label{
+  display:block;
+  font-size:12px;
+  font-weight:700;
+  color:#294B38;
+  margin-bottom:9px;
+}
+
+.input-box{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  height:53px;
+  padding:0 15px;
+  border:1px solid #DCE9DF;
+  background:#FBFDFC;
+  border-radius:11px;
+  transition:.2s;
+}
+
+.input-box:focus-within{
+  border-color:#32A45A;
+  box-shadow:0 0 0 3px rgba(30,142,62,.09);
+}
+
+.input-box svg{
+  width:19px;
+  height:19px;
+  color:#71917B;
+  flex-shrink:0;
+}
+
+.input-box input{
+  width:100%;
+  border:0;
+  outline:0;
+  background:transparent;
+  font-family:inherit;
+  font-size:13px;
+  color:#173F2B;
+}
+
+.input-box input::placeholder{color:#A2B0A7}
+
+.eye-btn{
+  border:0;
+  background:none;
+  cursor:pointer;
+  display:flex;
+  color:#688775;
+}
+
+.eye-btn svg{width:19px;height:19px}
+
+/* OPTIONS */
+
+.options{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:6px 0 23px;
+  font-size:11px;
+}
+
+.remember{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:#64796B;
+  cursor:pointer;
+}
+
+.remember input{
+  accent-color:#1E8E3E;
+  width:14px;
+  height:14px;
+}
+
+.forgot{
+  color:#1E8E3E;
+  font-weight:700;
+}
+
+/* LOGIN BUTTON */
+
+.login-btn{
+  height:54px;
+  width:100%;
+  border:0;
+  border-radius:11px;
+  background:linear-gradient(100deg,#0B6337,#24A650);
+  color:white;
+  font-size:14px;
+  font-weight:800;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  box-shadow:0 8px 18px rgba(30,142,62,.20);
+  transition:.2s;
+}
+
+.login-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 23px rgba(30,142,62,.25);
+}
+
+.login-btn svg{width:18px;height:18px}
+
+.message{
+  min-height:17px;
+  margin-top:10px;
+  font-size:11px;
+  color:#C14A3B;
+}
+
+/* DIVIDER */
+
+.divider{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  color:#9AABA0;
+  font-size:10px;
+  font-weight:700;
+  margin:16px 0;
+}
+
+.divider:before,.divider:after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:#E5ECE7;
+}
+
+/* SOCIAL BUTTONS */
+
+.social{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+
+.social button{
+  height:43px;
+  border:1px solid #DFE9E2;
+  background:#fff;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  cursor:pointer;
+  font-family:inherit;
+  color:#344D3C;
+  font-size:11px;
+  font-weight:700;
+  transition:.2s;
+}
+
+.social button:hover{
+  background:#F0F8F2;
+  border-color:#A8D7B4;
+}
+
+.social svg{width:18px;height:18px}
+
+.create{
+  margin-top:23px;
+  text-align:center;
+  font-size:12px;
+  color:#84948A;
+}
+
+.create a{
+  color:#1E8E3E;
+  font-weight:800;
+}
+
+/* RIGHT SIDE */
+
+.right{
+  min-height:760px;
+  position:relative;
+  overflow:hidden;
+  background:
+    linear-gradient(180deg,rgba(3,44,27,.35),rgba(3,35,24,.80)),
+    url("https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1800&q=90")
+    center/cover no-repeat;
+}
+
+/* CURVED GREEN DIVIDER */
+
+.right:before{
+  content:"";
+  position:absolute;
+  z-index:2;
+  left:-105px;
+  top:-10%;
+  width:175px;
+  height:120%;
+  border-radius:50%;
+  border-left:13px solid #6BDA51;
+  transform:rotate(5deg);
+  filter:drop-shadow(0 0 8px rgba(139,219,69,.45));
+  pointer-events:none;
+}
+
+.right:after{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  width:100%;
+  height:100%;
+  background:radial-gradient(circle at 50% 43%,transparent 10%,rgba(0,35,22,.25) 90%);
+  pointer-events:none;
+}
+
+.top-nav{
+  position:absolute;
+  z-index:4;
+  top:30px;
+  right:7%;
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+
+.top-nav a{
+  color:white;
+  font-size:12px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+
+.top-nav svg{width:16px;height:16px}
+
+/* ECO VISUAL */
+
+.eco-content{
+  position:relative;
+  z-index:3;
+  min-height:760px;
+  padding:100px 8% 35px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+.eco-title{
+  text-align:center;
+  color:#fff;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:3px;
+  margin-bottom:24px;
+  text-transform:uppercase;
+}
+
+/* ECO GLOBE */
+
+.eco-scene{
+  position:relative;
+  width:min(390px,85%);
+  aspect-ratio:1;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.orbit{
+  position:absolute;
+  width:100%;
+  height:100%;
+  border:1px solid rgba(176,255,190,.32);
+  border-radius:50%;
+  box-shadow:0 0 30px rgba(85,255,125,.12);
+}
+
+.orbit:before{
+  content:"";
+  position:absolute;
+  inset:12%;
+  border:1px dashed rgba(193,255,202,.28);
+  border-radius:50%;
+}
+
+.globe{
+  position:relative;
+  width:52%;
+  aspect-ratio:1;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:
+    radial-gradient(circle at 30% 25%,#B4F6D3,#45B982 40%,#08704B 75%,#053C2D);
+  box-shadow:
+    0 0 30px #64EBAA,
+    0 0 75px rgba(57,255,167,.42),
+    inset -15px -15px 35px rgba(0,30,25,.4);
+  border:3px solid rgba(255,255,255,.55);
+  z-index:2;
+}
+
+.globe:before{
+  content:"";
+  position:absolute;
+  width:65%;
+  height:65%;
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:50%;
+}
+
+.globe:after{
+  content:"";
+  position:absolute;
+  width:35%;
+  height:100%;
+  border-left:1px solid rgba(255,255,255,.35);
+  border-right:1px solid rgba(255,255,255,.35);
+  border-radius:50%;
+}
+
+.co2{
+  z-index:3;
+  background:rgba(255,255,255,.94);
+  padding:11px 17px;
+  border-radius:20px;
+  color:#0B7045;
+  font-weight:900;
+  font-size:20px;
+  box-shadow:0 5px 18px rgba(0,0,0,.15);
+}
+
+.down-arrows{
+  position:absolute;
+  bottom:7%;
+  z-index:4;
+  display:flex;
+  gap:16px;
+}
+
+.down-arrows span{
+  color:white;
+  font-size:26px;
+  text-shadow:0 0 10px #7BFFA8;
+}
+
+/* SIX ECO ICONS */
+
+.eco-icon{
+  position:absolute;
+  z-index:5;
+  width:57px;
+  height:57px;
+  border-radius:50%;
+  background:linear-gradient(145deg,#35A95C,#0B5838);
+  border:2px solid rgba(255,255,255,.8);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  box-shadow:0 0 18px rgba(85,255,143,.38);
+}
+
+.eco-icon svg{width:26px;height:26px}
+.eco-icon.one{top:0;left:42%}
+.eco-icon.two{top:21%;right:-1%}
+.eco-icon.three{bottom:21%;right:-1%}
+.eco-icon.four{bottom:0;left:42%}
+.eco-icon.five{bottom:21%;left:-1%}
+.eco-icon.six{top:21%;left:-1%}
+
+/* RIGHT TEXT */
+
+.vision{
+  text-align:center;
+  margin-top:22px;
+  color:#fff;
+}
+
+.vision h2{
+  font-size:28px;
+  line-height:1.3;
+  font-weight:800;
+  margin-bottom:10px;
+}
+
+.vision h2 span{color:#9AF56C}
+
+.vision p{
+  color:#D6EADF;
+  font-size:12px;
+  letter-spacing:.6px;
+}
+
+/* STATS BAR */
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  width:100%;
+  max-width:550px;
+  margin-top:28px;
+  background:rgba(4,51,35,.88);
+  border:1px solid rgba(174,255,187,.2);
+  border-radius:15px;
+  padding:18px 10px;
+  backdrop-filter:blur(12px);
+}
+
+.stat{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:0 7px;
+  border-right:1px solid rgba(255,255,255,.17);
+}
+
+.stat:last-child{border:0}
+
+.stat svg{
+  width:23px;
+  height:23px;
+  color:#A5F27C;
+  flex-shrink:0;
+}
+
+.stat strong{
+  display:block;
+  color:white;
+  font-size:10px;
+  line-height:1.5;
+}
+
+/* FOOTER */
+
+.footer{
+  background:#0B3D2E;
+  color:#D8E8DC;
+  min-height:76px;
+  padding:17px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.footer-brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.footer-brand svg{width:34px;height:34px}
+
+.footer-brand strong{
+  font-size:14px;
+  color:#fff;
+  display:block;
+}
+
+.footer-brand small{
+  color:#B2D0BB;
+  font-size:10px;
+}
+
+.footer-links{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  flex-wrap:wrap;
+  font-size:10px;
+}
+
+.footer-links a{color:#D8E8DC}
+
+.footer-social{
+  display:flex;
+  gap:13px;
+  align-items:center;
+}
+
+.footer-social a{
+  color:#fff;
+  display:flex;
+}
+
+.footer-social svg{width:17px;height:17px}
+
+/* RESPONSIVE */
+
+@media(max-width:1050px){
+  .main{grid-template-columns:50% 50%}
+  .left{padding:30px 5%}
+  .login-card{padding:28px 24px}
+  .heading{font-size:32px}
+  .eco-scene{width:min(330px,85%)}
+  .eco-content{padding-left:6%;padding-right:6%}
+}
+
+@media(max-width:760px){
+  .main{display:flex;flex-direction:column}
+  .left{width:100%;padding:30px 6%;align-items:center}
+  .logo{width:100%;max-width:485px;margin-bottom:28px}
+  .login-card{max-width:485px}
+  .right{min-height:720px;border-radius:50px 50px 0 0}
+  .right:before{display:none}
+  .eco-content{min-height:720px;padding-top:90px}
+  .top-nav{top:25px}
+}
+
+@media(max-width:480px){
+  .login-card{padding:25px 19px}
+  .heading{font-size:30px}
+  .logo-name{font-size:22px}
+  .right{min-height:650px}
+  .eco-content{min-height:650px}
+  .eco-scene{width:280px}
+  .eco-icon{width:46px;height:46px}
+  .eco-icon svg{width:21px;height:21px}
+  .vision h2{font-size:23px}
+  .stats{padding:14px 5px}
+  .stat{gap:4px;padding:0 3px}
+  .stat svg{width:18px;height:18px}
+  .stat strong{font-size:8px}
+  .footer{justify-content:center;text-align:center}
+  .footer-links{justify-content:center;gap:12px}
+}
+
+@media(max-width:350px){
+  .social{gap:5px}
+  .social button{font-size:10px}
+  .social svg{width:15px}
+}
+</style>
 </head>
 
-<body class="auth-page">
+<body>
+<div class="page">
 
-    <main class="auth-layout">
+<main class="main">
 
-        <!-- LEFT SIDE: BRANDING -->
-        <section class="auth-visual">
+<!-- LEFT LOGIN SECTION -->
+<section class="left">
 
-            <a href="index.html" class="auth-brand">
-                <span class="brand-icon">🌿</span>
-                <span class="brand-text">
-                    <strong>GREENCONNECT</strong>
-                    <small>Powering a Greener Tomorrow</small>
-                </span>
-            </a>
+<div class="logo">
+<svg class="logo-symbol" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="31" cy="34" r="25" fill="#1E8E3E"/>
+<path d="M12 30C18 23 25 23 30 26L34 33L28 38L26 49L19 45L17 36L12 30Z" fill="#A6E77C"/>
+<path d="M34 15L41 18L45 25L39 30L35 26L30 21Z" fill="#A6E77C"/>
+<path d="M34 6C40 -1 50 1 54 7C48 15 40 18 33 15C31 12 32 9 34 6Z" fill="#54B957"/>
+<path d="M34 16C37 11 42 7 49 5" stroke="#0B6337" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="31" cy="34" r="25" stroke="#0B6337" stroke-width="2"/>
+</svg>
 
-            <div class="auth-visual-content">
-                <span class="auth-visual-badge">
-                    🌍 Sustainable Energy Community
-                </span>
+<div>
+<div class="logo-name">GREEN<span>CONNECT</span></div>
+<div class="logo-tag">Connect • Learn • Sustain</div>
+</div>
+</div>
 
-                <h1>
-                    Build a Greener
-                    <span>Future Together.</span>
-                </h1>
+<div class="login-card">
 
-                <p>
-                    Discover renewable energy, monitor your energy
-                    consumption, and become part of a sustainable
-                    community.
-                </p>
+<div class="welcome-badge">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M20 4C11 4 5 8 5 15c0 3 2 5 5 5 7 0 10-7 10-16Z"/>
+<path d="M3 21c4-7 8-10 14-13"/>
+</svg>
+Welcome to GREENCONNECT
+</div>
 
-                <div class="auth-visual-features">
-                    <div>✓ Smart Energy Monitoring</div>
-                    <div>✓ AI-Based Energy Insights</div>
-                    <div>✓ Community Sustainability</div>
-                </div>
+<h1 class="heading">Welcome <span>Back!</span></h1>
+<p class="description">Sign in to continue your journey towards a sustainable future.</p>
 
-                <div class="auth-illustration">
-                    <div class="auth-sun">☀️</div>
-                    <div class="auth-earth">🌱</div>
-                    <div class="auth-energy-label">
-                        Clean Energy. Better Tomorrow.
-                    </div>
-                </div>
-            </div>
+<form id="loginForm">
 
-            <p class="auth-visual-footer">
-                © <span id="authYear"></span> GREENCONNECT.
-                Building a sustainable future.
-            </p>
+<div class="field">
+<label for="loginEmail">Email or Username</label>
+<div class="input-box">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<rect x="3" y="5" width="18" height="14" rx="2"/>
+<path d="m3 7 9 6 9-6"/>
+</svg>
+<input type="text" id="loginEmail" name="email" placeholder="Enter your email or username" autocomplete="username" required>
+</div>
+</div>
 
-        </section>
+<div class="field">
+<label for="loginPassword">Password</label>
+<div class="input-box">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<rect x="4" y="10" width="16" height="11" rx="2"/>
+<path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+<circle cx="12" cy="15" r="1"/>
+</svg>
+<input type="password" id="loginPassword" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+<button class="eye-btn" type="button" id="togglePassword" aria-label="Show password">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+<circle cx="12" cy="12" r="3"/>
+</svg>
+</button>
+</div>
+</div>
 
+<div class="options">
+<label class="remember">
+<input type="checkbox" id="rememberMe" name="remember">
+Remember me
+</label>
+<a class="forgot" href="#" id="forgotPassword">Forgot Password?</a>
+</div>
 
-        <!-- RIGHT SIDE: LOGIN FORM -->
-        <section class="auth-form-section">
+<button class="login-btn" type="submit" id="loginSubmit">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M10 17l5-5-5-5M15 12H3"/>
+<path d="M13 4h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/>
+</svg>
+Login
+</button>
 
-            <div class="auth-card">
+<p class="message" id="authMessage" role="status"></p>
 
-                <div class="auth-mobile-brand">
-                    🌿 GREENCONNECT
-                </div>
+</form>
 
-                <div class="auth-heading">
-                    <span class="auth-welcome">WELCOME BACK</span>
-                    <h2>Sign in to your account</h2>
-                    <p>
-                        Enter your details to access your GREENCONNECT dashboard.
-                    </p>
-                </div>
+<div class="divider">OR</div>
 
-                <div id="authMessage" class="auth-message" role="alert" aria-live="polite"></div>
+<div class="social">
 
-                <form id="loginForm" novalidate>
+<button type="button" data-auth-provider="google">
+<svg viewBox="0 0 48 48">
+<path fill="#FFC107" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.7c3.9-3.6 6-8.9 6-15Z"/>
+<path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.7-5.1c-1.9 1.3-4.2 2-6.8 2-5.2 0-9.6-3.5-11.2-8.2H5.9v5.3A20 20 0 0 0 24 44Z"/>
+<path fill="#EA4335" d="M12.8 27.8a12 12 0 0 1 0-7.6v-5.3H5.9a20 20 0 0 0 0 18.2l6.9-5.3Z"/>
+<path fill="#4285F4" d="M24 12.1c3 0 5.6 1 7.7 3.1l5.8-5.8C34 5.9 29.5 4 24 4A20 20 0 0 0 5.9 14.9l6.9 5.3c1.6-4.7 6-8.1 11.2-8.1Z"/>
+</svg>
+Google
+</button>
 
-                    <!-- EMAIL -->
-                    <div class="auth-form-group">
-                        <label for="loginEmail">Email Address</label>
+<button type="button" data-auth-provider="apple">
+<svg viewBox="0 0 24 24" fill="currentColor">
+<path d="M16.4 12.8c0-2 1.6-3 1.7-3.1-.9-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.3.7-2.9.7-.6 0-1.5-.7-2.5-.7-1.3 0-2.5.8-3.2 2-1.4 2.4-.4 6 1 8 .7 1 1.4 2.1 2.4 2.1 1 0 1.4-.6 2.6-.6 1.2 0 1.6.6 2.6.6s1.7-1 2.3-2c.7-1.1 1-2.2 1-2.2s-2.1-.8-2.1-3.2ZM14.5 6.8c.5-.7.9-1.7.8-2.7-.9 0-2 .6-2.6 1.3-.6.7-1 1.6-.9 2.6 1 .1 2-.5 2.7-1.2Z"/>
+</svg>
+Apple
+</button>
 
-                        <input
-                            type="email"
-                            id="loginEmail"
-                            name="email"
-                            class="auth-input"
-                            placeholder="Enter your email address"
-                            autocomplete="email"
-                            required
-                        >
-                    </div>
+<button type="button" data-auth-provider="github">
+<svg viewBox="0 0 24 24" fill="currentColor">
+<path d="M12 .8a11.2 11.2 0 0 0-3.5 21.8c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 .1.8 2.2 3.4 1.6.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.3.8 1 .8 2v3c0 .3.2.7.8.6A11.2 11.2 0 0 0 12 .8Z"/>
+</svg>
+GitHub
+</button>
 
-                    <!-- PASSWORD -->
-                    <div class="auth-form-group">
-                        <div class="auth-label-row">
-                            <label for="loginPassword">Password</label>
+</div>
 
-                            <a href="#" id="forgotPassword" class="auth-forgot">
-                                Forgot password?
-                            </a>
-                        </div>
+<p class="create">Don't have an account? <a href="register.html">Create Account</a></p>
 
-                        <div class="auth-password-wrapper">
-                            <input
-                                type="password"
-                                id="loginPassword"
-                                name="password"
-                                class="auth-input"
-                                placeholder="Enter your password"
-                                autocomplete="current-password"
-                                required
-                            >
+</div>
+</section>
 
-                            <button
-                                type="button"
-                                class="auth-password-toggle"
-                                data-toggle-password="loginPassword"
-                                aria-label="Show password"
-                            >
-                                👁
-                            </button>
-                        </div>
-                    </div>
+<!-- RIGHT RENEWABLE ENERGY SECTION -->
+<section class="right">
 
-                    <!-- REMEMBER ME -->
-                    <div class="auth-options">
-                        <label class="auth-checkbox">
-                            <input type="checkbox" id="rememberMe">
-                            <span>Remember me</span>
-                        </label>
-                    </div>
+<nav class="top-nav">
+<a href="index.html">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1Z"/>
+</svg>
+Home
+</a>
 
-                    <!-- LOGIN BUTTON -->
-                    <button type="submit" class="auth-submit" id="loginSubmit">
-                        Sign In
-                        <span>→</span>
-                    </button>
+<a href="index.html">← Back to Website</a>
+</nav>
 
-                </form>
+<div class="eco-content">
 
+<div class="eco-title">A Better Planet Starts With Us</div>
 
-                <!-- DIVIDER -->
-                <div class="auth-divider">
-                    <span></span>
-                    <p>OR CONTINUE WITH</p>
-                    <span></span>
-                </div>
+<div class="eco-scene">
 
+<div class="orbit"></div>
 
-                <!-- SOCIAL LOGIN -->
-                <div class="auth-socials">
+<div class="globe">
+<div class="co2">CO₂</div>
+</div>
 
-                    <button
-                        type="button"
-                        class="auth-social-btn"
-                        data-auth-provider="google"
-                        aria-label="Continue with Google"
-                    >
-                        <strong>G</strong>
-                        <span>Google</span>
-                    </button>
+<div class="down-arrows">
+<span>↓</span><span>↓</span><span>↓</span>
+</div>
 
-                    <button
-                        type="button"
-                        class="auth-social-btn"
-                        data-auth-provider="apple"
-                        aria-label="Continue with Apple"
-                    >
-                        <strong>●</strong>
-                        <span>Apple</span>
-                    </button>
+<!-- Plant -->
+<div class="eco-icon one">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<path d="M12 21v-9"/>
+<path d="M12 15c-6 0-8-4-8-9 6 0 10 2 10 8"/>
+<path d="M12 12c0-5 3-8 9-8 0 5-2 9-9 10"/>
+</svg>
+</div>
 
-                    <button
-                        type="button"
-                        class="auth-social-btn"
-                        data-auth-provider="github"
-                        aria-label="Continue with GitHub"
-                    >
-                        <strong>⌘</strong>
-                        <span>GitHub</span>
-                    </button>
+<!-- Green factory -->
+<div class="eco-icon two">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<path d="M3 21V10l6 3V9l6 4V7l6 3v11Z"/>
+<path d="M7 17h2m3 0h2m3 0h2"/>
+<path d="M16 3c3 0 5 2 5 4-3 0-5-1-5-4Z"/>
+</svg>
+</div>
 
-                </div>
+<!-- Electric car -->
+<div class="eco-icon three">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<path d="M3 15l2-6h14l2 6v4H3Z"/>
+<path d="m6 9 2-4h8l2 4"/>
+<circle cx="7" cy="17" r="1.5"/>
+<circle cx="17" cy="17" r="1.5"/>
+<path d="m13 10-3 4h3l-2 3"/>
+</svg>
+</div>
 
+<!-- Recycling -->
+<div class="eco-icon four">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<path d="m8 4 3-2 3 5"/>
+<path d="m14 7 2-1-1 4"/>
+<path d="m19 12 3 2-3 5"/>
+<path d="m19 19-5 1 2-4"/>
+<path d="m7 18-4-2 4-1"/>
+<path d="m3 16 1-5 2 4"/>
+<path d="m8 4-3 5"/>
+</svg>
+</div>
 
-                <!-- REGISTER LINK -->
-                <div class="auth-register-link">
-                    Don't have an account?
-                    <a href="register.html">Create an account</a>
-                </div>
+<!-- Solar panel -->
+<div class="eco-icon five">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<path d="m4 5 16 0 2 10H2Z"/>
+<path d="M8 5 7 15m5-10v10m5-10 1 10"/>
+<path d="M12 15v4m-5 2h10"/>
+</svg>
+</div>
 
-                <div class="auth-back-home">
-                    <a href="index.html">← Back to Home</a>
-                </div>
+<!-- Infinity leaf -->
+<div class="eco-icon six">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<path d="M12 12c-4-7-10-5-10 0s6 7 10 0 10-7 10 0-6 7-10 0Z"/>
+<path d="M12 12c2-3 4-5 7-6"/>
+</svg>
+</div>
 
-            </div>
+</div>
 
-        </section>
+<div class="vision">
+<h2>Together for a <span>Greener Tomorrow</span></h2>
+<p>Clean Energy. Healthy Planet. Better Future.</p>
+</div>
 
-    </main>
+<div class="stats">
 
+<div class="stat">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<path d="M12 2v10m0 0 4-4m-4 4-4-4"/>
+<path d="M5 15v5h14v-5"/>
+<circle cx="12" cy="12" r="10"/>
+</svg>
+<strong>100%<br>Renewable Focus</strong>
+</div>
 
-    <!-- SUPABASE SDK: Load before project scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<div class="stat">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<circle cx="9" cy="8" r="3"/>
+<path d="M3 20v-2a6 6 0 0 1 12 0v2"/>
+<path d="M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v1"/>
+</svg>
+<strong>Growing<br>Community</strong>
+</div>
 
-    <script src="js/supabase.js"></script>
-    <script src="js/auth.js"></script>
+<div class="stat">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+<path d="m8 12 3 3 5-6"/>
+</svg>
+<strong>Sustainable<br>Impact</strong>
+</div>
 
-    <script>
-        document.getElementById("authYear").textContent =
-            new Date().getFullYear();
-    </script>
+</div>
+</div>
+</section>
 
-</body>
-</html>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+<div class="footer-brand">
+<svg viewBox="0 0 64 64" fill="none">
+<circle cx="31" cy="34" r="25" fill="#42B866"/>
+<path d="M12 30c6-7 13-7 18-4l4 7-6 5-2 11-7-4-2-9Z" fill="#C3F39A"/>
+<path d="M34 6c6-7 16-5 20 1-6 8-14 11-21 8-2-3-1-6 1-9Z" fill="#A5E86B"/>
+<path d="M34 16c4-5 9-9 15-11" stroke="#0B3D2E" stroke-width="2"/>
+</svg>
+<div>
+<strong>GREENCONNECT</strong>
+<small>Connect • Learn • Sustain</small>
+</div>
+</div>
+
+<div class="footer-links">
+<a href="privacy.html">Privacy Policy</a>
+<a href="terms.html">Terms & Conditions</a>
+<a href="contact.html">Contact Us</a>
+</div>
+
+<div class="footer-social">
+
+<a href="https://www.facebook.com/" aria-label="Facebook" target="_blank" rel="noopener">
+<svg viewBox="0 0 24 24

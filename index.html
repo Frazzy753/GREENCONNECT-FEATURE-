@@ -1,1 +1,446 @@
-GREENCONNECT/index.html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#176b45">
+
+    <title>GREENCONNECT | Sustainable Energy Community</title>
+
+    <meta name="description"
+        content="GREENCONNECT empowers communities through renewable energy awareness, smart energy management and AI-powered insights.">
+
+    <link rel="stylesheet" href="Style.css">
+    <link rel="stylesheet" href="components.css">
+    <link rel="stylesheet" href="responsive.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #173d2b;
+            background: #f6faf7;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            padding: 18px 7%;
+            background: white;
+            box-shadow: 0 2px 12px #0000000c;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: 800;
+            color: #176b45;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #345b43;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: #16834d;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 22px;
+            border-radius: 8px;
+            background: #176b45;
+            color: white;
+            font-weight: 700;
+        }
+
+        .btn:hover {
+            background: #105536;
+        }
+
+        .hero {
+            min-height: 530px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 35px;
+            padding: 75px 8%;
+            background: linear-gradient(120deg, #e7f7eb, #f8fcf8);
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .tag {
+            color: #16834d;
+            font-weight: 800;
+            letter-spacing: 2px;
+            font-size: 12px;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 5vw, 60px);
+            line-height: 1.12;
+            margin: 18px 0;
+        }
+
+        .hero h1 span {
+            color: #16834d;
+        }
+
+        .hero p {
+            color: #627568;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .hero-visual {
+            font-size: 120px;
+            text-align: center;
+            min-width: 220px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .btn-outline {
+            background: white;
+            color: #176b45;
+            border: 1px solid #176b45;
+        }
+
+        .section {
+            padding: 65px 8%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-heading h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .section-heading p {
+            color: #718276;
+            line-height: 1.7;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .feature {
+            padding: 25px;
+            background: white;
+            border: 1px solid #e6eee8;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px #00000008;
+        }
+
+        .feature-icon {
+            font-size: 35px;
+        }
+
+        .feature h3 {
+            color: #176b45;
+        }
+
+        .feature p {
+            color: #718276;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .feature a {
+            color: #16834d;
+            font-weight: 700;
+        }
+
+        .cta {
+            text-align: center;
+            background: #e8f5ec;
+            padding: 55px 20px;
+        }
+
+        .cta h2 {
+            font-size: 30px;
+        }
+
+        .cta p {
+            color: #627568;
+            margin-bottom: 25px;
+        }
+
+        footer {
+            background: #104c32;
+            color: white;
+            padding: 35px 8%;
+            text-align: center;
+        }
+
+        footer p {
+            color: #c9dfd0;
+            line-height: 1.7;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .footer-links a {
+            color: white;
+        }
+
+        @media(max-width: 700px) {
+            .navbar {
+                justify-content: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 55px 7%;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                font-size: 85px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="index.html" class="brand">
+        🌱 GREENCONNECT
+    </a>
+
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="awareness.html">Awareness</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="community.html">Community</a>
+        <a href="ai-insinghts.html">AI Insights</a>
+        <a href="admin.html">Admin</a>
+    </nav>
+
+    <a href="login.html" class="btn">Get Started</a>
+
+</header>
+
+<main>
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="tag">EMPOWERING SUSTAINABLE COMMUNITIES</span>
+
+            <h1>
+                Empowering Communities,
+                <span>Building a Sustainable Future.</span>
+            </h1>
+
+            <p>
+                Welcome to GREENCONNECT, a renewable energy
+                awareness and management platform. Explore
+                clean energy, understand your consumption,
+                discover AI-powered insights and build a
+                greener tomorrow together.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="awareness.html" class="btn">
+                    Explore Renewable Energy →
+                </a>
+
+                <a href="dashboard.html" class="btn btn-outline">
+                    View Dashboard
+                </a>
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+            🌍☀️🌱
+        </div>
+
+    </section>
+
+
+    <section class="section">
+
+        <div class="section-heading">
+            <span class="tag">OUR PLATFORM</span>
+            <h2>Explore GREENCONNECT</h2>
+
+            <p>
+                Everything you need to understand and manage
+                renewable energy in one platform.
+            </p>
+        </div>
+
+        <div class="features">
+
+            <article class="feature">
+                <div class="feature-icon">🌞</div>
+                <h3>Energy Awareness</h3>
+                <p>
+                    Learn about solar, wind, hydro and
+                    biomass energy technologies.
+                </p>
+                <a href="awareness.html">Explore →</a>
+            </article>
+
+            <article class="feature">
+                <div class="feature-icon">📊</div>
+                <h3>Energy Dashboard</h3>
+                <p>
+                    Monitor energy generation, consumption,
+                    savings and environmental impact.
+                </p>
+                <a href="dashboard.html">Open Dashboard →</a>
+            </article>
+
+            <article class="feature">
+                <div class="feature-icon">🤖</div>
+                <h3>AI Energy Insights</h3>
+                <p>
+                    Explore energy predictions and
+                    intelligent sustainability insights.
+                </p>
+                <a href="ai-insinghts.html">Explore AI →</a>
+            </article>
+
+            <article class="feature">
+                <div class="feature-icon">👥</div>
+                <h3>Community</h3>
+                <p>
+                    Discover community projects, events
+                    and renewable energy initiatives.
+                </p>
+                <a href="community.html">Join Community →</a>
+            </article>
+
+            <article class="feature">
+                <div class="feature-icon">🏛️</div>
+                <h3>Administration</h3>
+                <p>
+                    Access the project administration
+                    dashboard and management interface.
+                </p>
+                <a href="admin.html">Admin Dashboard →</a>
+            </article>
+
+            <article class="feature">
+                <div class="feature-icon">🔐</div>
+                <h3>Secure Account</h3>
+                <p>
+                    Access your GREENCONNECT account
+                    and project services.
+                </p>
+                <a href="login.html">Sign In →</a>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <section class="cta">
+
+        <span class="tag">START YOUR GREEN JOURNEY</span>
+
+        <h2>Let's Build a Greener Tomorrow</h2>
+
+        <p>
+            Learn about renewable energy and become part
+            of a cleaner and more sustainable future.
+        </p>
+
+        <a href="login.html" class="btn">
+            Get Started Today →
+        </a>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <h2>🌱 GREENCONNECT</h2>
+
+    <p>
+        Empowering Communities, Building a Sustainable Future.
+    </p>
+
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="awareness.html">Awareness</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="community.html">Community</a>
+        <a href="login.html">Login</a>
+    </div>
+
+    <p>
+        © <span id="year"></span> GREENCONNECT.
+        All Rights Reserved.
+    </p>
+
+</footer>
+
+<script>
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="480" height="128"
+     viewBox="0 0 480 128">
+
+  <defs>
+    <linearGradient id="ig" x1="0" y1="128" x2="128" y2="0">
+      <stop offset="0" stop-color="#FEDA75"/>
+      <stop offset=".5" stop-color="#DD2A7B"/>
+      <stop offset="1" stop-color="#8134AF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Facebook -->
+  <rect x="8" y="8" width="104" height="104"
+        rx="22" fill="#1877F2"/>
+  <path d="M67 104V66H80L82 52H67V43
+           C67 38 69 35 75 35H83V21
+           C79 20 75 19 70 19
+           C56 19 48 28 48 43V52H36V66H48V104Z"
+        fill="white"/>
+
+  <!-- Instagram -->
+  <rect x="128" y="8" width="104" height="104"
+        rx="22" fill="url(#ig)"/>
+  <rect x="151" y="31" width="58" height="58"
+        rx="16" fill="none"
+        stroke="white" stroke-width="7"/>
+  <circle cx="180" cy="60" r="14"
+          fill="none" stroke="white" stroke-width="7"/>
+  <circle cx="200" cy="40" r="4" fill="white"/>
+
+  <!-- Twitter X -->
+  <rect x="248" y="8" width="104" height="104"
+        rx="22" fill="#111111"/>
+  <path d="M270 34H286L330 86H314L270 34Z"
+        fill="white"/>
+  <path d="M330 34L287 86H270L313 34H330Z"
+        fill="white"/>
+
+  <!-- Google -->
+  <rect x="368" y="8" width="104" height="104"
+        rx="22" fill="white"
+        stroke="#DDE5DF" stroke-width="2"/>
+  <path d="M444 59H418V70H432
+           C429 79 421 84 412 84
+           C400 84 391 75 391 64
+           C391 52 400 43 412 43
+           C418 43 423 45 427 50
+           L436 41C430 34 421 31 412 31
+           C394 31 379 46 379 64
+           C379 82 394 97 412 97
+           C431 97 446 83 446 64
+           C446 62 445 60 444 59Z"
+        fill="#4285F4"/>
+  <path d="M379 64C379 76 385 87 395 93L404 83
+           C396 79 391 72 391 64
+           C391 56 396 49 404 45L395 35
+           C385 41 379 52 379 64Z"
+        fill="#34A853"/>
+  <path d="M395 35L404 45C407 43 409 43 412 43
+           C418 43 423 45 427 50L436 41
+           C430 34 421 31 412 31
+           C405 31 399 32 395 35Z"
+        fill="#EA4335"/>
+  <path d="M395 93L404 83C407 84 409 84 412 84
+           C421 84 429 79 432 70L418 70
+           L414 59H444C445 60 446 62 446 64
+           C446 83 431 97 412 97
+           C405 97 399 95 395 93Z"
+        fill="#FBBC05"/>
+
+</svg>
+
+
+

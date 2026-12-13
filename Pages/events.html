@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Events | GREENCONNECT</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+
+    <style>
+        .event-page {
+            max-width: 1150px;
+            margin: auto;
+            padding: 30px 20px 60px;
+            color: #244b35;
+        }
+
+        .event-hero {
+            background: linear-gradient(120deg, #104c32, #278b58);
+            color: white;
+            padding: 42px 30px;
+            border-radius: 18px;
+            margin-bottom: 30px;
+        }
+
+        .event-hero h1 {
+            font-size: clamp(26px, 4vw, 36px);
+            margin: 12px 0;
+        }
+
+        .event-hero p {
+            max-width: 700px;
+            line-height: 1.7;
+            color: #e4f4e9;
+        }
+
+        .event-tag {
+            display: inline-block;
+            background: #d9f5e3;
+            color: #176b45;
+            padding: 7px 13px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .event-heading {
+            color: #176b45;
+            font-size: 23px;
+            margin: 30px 0 18px;
+        }
+
+        .event-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e0ece3;
+            border-radius: 13px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(20,80,45,0.04);
+        }
+
+        .stat-card h3 {
+            color: #647b6b;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .stat-card strong {
+            color: #176b45;
+            font-size: 27px;
+        }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .event-card {
+            background: white;
+            border: 1px solid #dfebe2;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px rgba(20,80,45,0.05);
+        }
+
+        .event-image {
+            height: 155px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 55px;
+            background: linear-gradient(135deg, #d9f3df, #edf8ef);
+        }
+
+        .event-content {
+            padding: 20px;
+        }
+
+        .event-category {
+            display: inline-block;
+            color: #176b45;
+            background: #eaf7ee;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .event-content h3 {
+            margin: 12px 0;
+            color: #164c32;
+            font-size: 19px;
+        }
+
+        .event-content p {
+            color: #667b6d;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .event-details {
+            margin: 15px 0;
+            color: #476653;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .event-button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #176b45;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .event-button:hover {
+            background: #104c32;
+        }
+
+        .event-button:disabled {
+            background: #9aaba0;
+            cursor: not-allowed;
+        }
+
+        .past-event {
+            background: #f1f7f2;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .past-event strong {
+            color: #176b45;
+        }
+
+        .registration-note {
+            display: none;
+            margin-top: 12px;
+            padding: 13px;
+            border-radius: 9px;
+            background: #eaf7ee;
+            color: #176b45;
+            line-height: 1.6;
+            font-size: 13px;
+        }
+
+        .event-footer-note {
+            margin-top: 25px;
+            background: #fff8e8;
+            color: #71531d;
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        @media(max-width: 600px) {
+            .event-hero {
+                padding: 30px 20px;
+            }
+
+            .past-event {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="event-page">
+
+    <!-- HERO SECTION -->
+
+    <section class="event-hero">
+        <span class="event-tag">🌍 COMMUNITY ENGAGEMENT</span>
+
+        <h1>Community Events & Activities</h1>
+
+        <p>
+            Connect with people, participate in renewable energy
+            programmes, attend workshops and contribute towards
+            building a sustainable green community.
+        </p>
+    </section>
+
+    <!-- EVENT STATISTICS -->
+
+    <section class="event-stats">
+
+        <div class="stat-card">
+            <h3>📅 Upcoming Events</h3>
+            <strong>04</strong>
+        </div>
+
+        <div class="stat-card">
+            <h3>👥 Community Members</h3>
+            <strong>250+</strong>
+        </div>
+
+        <div class="stat-card">
+            <h3>🌱 Event Categories</h3>
+            <strong>04</strong>
+        </div>
+
+        <div class="stat-card">
+            <h3>♻️ Main Focus</h3>
+            <strong>Green Energy</strong>
+        </div>
+
+    </section>
+
+    <!-- UPCOMING EVENTS -->
+
+    <h2 class="event-heading">Upcoming Events</h2>
+
+    <section class="event-grid">
+
+        <article class="event-card">
+            <div class="event-image">☀️</div>
+
+            <div class="event-content">
+                <span class="event-category">SOLAR WORKSHOP</span>
+
+                <h3>Solar Energy Awareness Workshop</h3>
+
+                <p>
+                    Learn about rooftop solar systems,
+                    installation basics and solar energy benefits.
+                </p>
+
+                <div class="event-details">
+                    📅 Date: 20 January 2027<br>
+                    📍 Location: Community Hall<br>
+                    ⏰ Time: 10:00 AM
+                </div>
+
+                <button class="event-button"
+                    onclick="registerEvent(this, 'Solar Energy Awareness Workshop')">
+                    Register Now
+                </button>
+                <div class="registration-note" aria-live="polite"></div>
+            </div>
+        </article>
+
+        <article class="event-card">
+            <div class="event-image">🌳</div>
+
+            <div class="event-content">
+                <span class="event-category">ENVIRONMENT</span>
+
+                <h3>Green Community Campaign</h3>
+
+                <p>
+                    Join a community initiative focused on
+                    environmental awareness and tree planting.
+                </p>
+
+                <div class="event-details">
+                    📅 Date: 25 January 2027<br>
+                    📍 Location: Community Garden<br>
+                    ⏰ Time: 9:00 AM
+                </div>
+
+                <button class="event-button"
+                    onclick="registerEvent(this, 'Green Community Campaign')">
+                    Register Now
+                </button>
+                <div class="registration-note" aria-live="polite"></div>
+            </div>
+        </article>
+
+        <article class="event-card">
+            <div class="event-image">💨</div>
+
+            <div class="event-content">
+                <span class="event-category">RENEWABLE ENERGY</span>
+
+                <h3>Wind Energy Learning Session</h3>
+
+                <p>
+                    Understand wind turbines, electricity
+                    generation and clean energy technologies.
+                </p>
+
+                <div class="event-details">
+                    📅 Date: 5 February 2027<br>
+                    📍 Location: Learning Centre<br>
+                    ⏰ Time: 11:00 AM
+                </div>
+
+                <button class="event-button"
+                    onclick="registerEvent(this, 'Wind Energy Learning Session')">
+                    Register Now
+                </button>
+                <div class="registration-note" aria-live="polite"></div>
+            </div>
+        </article>
+
+        <article class="event-card">
+            <div class="event-image">🔋</div>
+
+            <div class="event-content">
+                <span class="event-category">TECHNOLOGY</span>
+
+                <h3>Smart Energy Innovation Meetup</h3>
+
+                <p>
+                    Explore energy storage, smart grids and
+                    innovative renewable energy solutions.
+                </p>
+
+                <div class="event-details">
+                    📅 Date: 12 February 2027<br>
+                    📍 Location: Innovation Centre<br>
+                    ⏰ Time: 2:00 PM
+                </div>
+
+                <button class="event-button"
+                    onclick="registerEvent(this, 'Smart Energy Innovation Meetup')">
+                    Register Now
+                </button>
+                <div class="registration-note" aria-live="polite"></div>
+            </div>
+        </article>
+
+    </section>
+
+    <!-- PAST EVENTS -->
+
+    <h2 class="event-heading">Past Activities</h2>
+
+    <section>
+
+        <div class="past-event">
+            <div>
+                <strong>🌱 World Environment Awareness Programme</strong>
+                <p>Community environmental education activity</p>
+            </div>
+            <span>Completed: 2026</span>
+        </div>
+
+        <div class="past-event">
+            <div>
+                <strong>☀️ Introduction to Solar Energy</strong>
+                <p>Basic rooftop solar awareness session</p>
+            </div>
+            <span>Completed: 2026</span>
+        </div>
+
+    </section>
+
+    <div class="event-footer-note">
+        <strong>Note:</strong> Event information and registration
+        buttons are demonstration content. These events are not
+        verified real-world bookings. Actual registrations require
+        a connected backend.
+    </div>
+
+</main>
+
+<script>
+    function registerEvent(button, eventName) {
+
+        const card = button.closest(".event-content");
+        const message = card.querySelector(".registration-note");
+
+        message.style.display = "block";
+        message.textContent =
+            "You selected: " + eventName +
+            ". Registration is currently a frontend demonstration. " +
+            "A backend registration system will be connected later.";
+
+        button.textContent = "Selected";
+        button.disabled = true;
+    }
+</script>
+
+</body>
+</html>

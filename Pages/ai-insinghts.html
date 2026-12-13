@@ -1,0 +1,498 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Energy Insights | GREENCONNECT</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        .ai-page {
+            max-width: 1200px;
+            margin: auto;
+            padding: 30px 20px 60px;
+        }
+
+        .ai-hero {
+            background: linear-gradient(120deg, #104c32, #218653);
+            color: white;
+            padding: 42px 30px;
+            border-radius: 18px;
+            margin-bottom: 28px;
+        }
+
+        .ai-hero h1 {
+            font-size: clamp(25px, 4vw, 36px);
+            margin-bottom: 12px;
+        }
+
+        .ai-hero p {
+            max-width: 680px;
+            line-height: 1.7;
+            color: #e7f5ec;
+        }
+
+        .ai-badge {
+            display: inline-block;
+            background: #d7f5e3;
+            color: #176b45;
+            padding: 7px 13px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 16px;
+        }
+
+        .ai-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .ai-card {
+            background: white;
+            border: 1px solid #e1eee5;
+            border-radius: 15px;
+            padding: 22px;
+            box-shadow: 0 5px 18px rgba(20, 80, 45, 0.05);
+        }
+
+        .ai-card h3 {
+            font-size: 14px;
+            color: #64756a;
+            margin-bottom: 12px;
+        }
+
+        .ai-number {
+            font-size: 28px;
+            font-weight: 700;
+            color: #176b45;
+        }
+
+        .ai-section-title {
+            color: #164c32;
+            margin: 30px 0 16px;
+            font-size: 22px;
+        }
+
+        .ai-chart-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .chart-box {
+            min-width: 0;
+            height: 330px;
+        }
+
+        .chart-box canvas {
+            max-height: 260px;
+        }
+
+        .ai-recommendations {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .recommendation {
+            background: #f0f8f2;
+            border-left: 4px solid #24a568;
+            border-radius: 10px;
+            padding: 18px;
+            line-height: 1.6;
+        }
+
+        .recommendation h3 {
+            color: #176b45;
+            margin-bottom: 8px;
+        }
+
+        .ai-tool {
+            margin-top: 25px;
+            background: white;
+            border: 1px solid #dcebe0;
+            border-radius: 16px;
+            padding: 25px;
+        }
+
+        .ai-tool label {
+            display: block;
+            font-weight: 600;
+            margin: 15px 0 8px;
+            color: #244b35;
+        }
+
+        .ai-tool select,
+        .ai-tool input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbded0;
+            border-radius: 8px;
+            background: white;
+            font-size: 15px;
+        }
+
+        .ai-button {
+            background: #176b45;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            margin-top: 18px;
+            cursor: pointer;
+        }
+
+        .ai-button:hover {
+            background: #104c32;
+        }
+
+        .analysis-result {
+            display: none;
+            margin-top: 20px;
+            padding: 18px;
+            background: #edf8f0;
+            border-radius: 10px;
+            line-height: 1.8;
+            color: #244b35;
+        }
+
+        .ai-note {
+            margin-top: 22px;
+            padding: 15px;
+            background: #fff8e8;
+            border-radius: 10px;
+            color: #71531d;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 700px) {
+            .ai-chart-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .ai-hero {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="ai-page">
+
+    <section class="ai-hero">
+        <span class="ai-badge">🤖 SMART ENERGY TECHNOLOGY</span>
+        <h1>AI Energy Insights</h1>
+        <p>
+            Explore energy patterns, understand future demand,
+            monitor renewable energy contribution and discover
+            intelligent ways to improve energy efficiency.
+        </p>
+    </section>
+
+    <h2 class="ai-section-title">Energy Intelligence Overview</h2>
+
+    <section class="ai-stats">
+
+        <div class="ai-card">
+            <h3>⚡ Daily Energy Consumption</h3>
+            <div class="ai-number">42.5 kWh</div>
+            <p>Illustrative sample value</p>
+        </div>
+
+        <div class="ai-card">
+            <h3>☀️ Solar Energy Generated</h3>
+            <div class="ai-number">28.3 kWh</div>
+            <p>Illustrative sample value</p>
+        </div>
+
+        <div class="ai-card">
+            <h3>📈 Predicted Demand</h3>
+            <div class="ai-number">46.8 kWh</div>
+            <p>Demonstration forecast</p>
+        </div>
+
+        <div class="ai-card">
+            <h3>🌱 Renewable Contribution</h3>
+            <div class="ai-number">66.5%</div>
+            <p>Illustrative sample value</p>
+        </div>
+
+    </section>
+
+    <h2 class="ai-section-title">AI Energy Analytics</h2>
+
+    <section class="ai-chart-grid">
+
+        <div class="ai-card chart-box">
+            <h3>📊 Energy Demand Prediction</h3>
+            <canvas id="demandChart"></canvas>
+        </div>
+
+        <div class="ai-card chart-box">
+            <h3>☀️ Solar Generation Analysis</h3>
+            <canvas id="solarChart"></canvas>
+        </div>
+
+        <div class="ai-card chart-box">
+            <h3>📉 Daily Consumption Pattern</h3>
+            <canvas id="consumptionChart"></canvas>
+        </div>
+
+        <div class="ai-card chart-box">
+            <h3>🌍 Renewable Energy Distribution</h3>
+            <canvas id="renewableChart"></canvas>
+        </div>
+
+    </section>
+
+    <h2 class="ai-section-title">Smart Energy Recommendations</h2>
+
+    <section class="ai-recommendations">
+
+        <div class="recommendation">
+            <h3>☀️ Solar Optimization</h3>
+            <p>
+                Use high-energy appliances during daylight
+                hours when solar generation is stronger.
+            </p>
+        </div>
+
+        <div class="recommendation">
+            <h3>🔋 Battery Management</h3>
+            <p>
+                Store surplus solar energy for use during
+                evening and low-generation periods.
+            </p>
+        </div>
+
+        <div class="recommendation">
+            <h3>💡 Reduce Consumption</h3>
+            <p>
+                Switch off unused lights and appliances
+                to reduce unnecessary energy consumption.
+            </p>
+        </div>
+
+        <div class="recommendation">
+            <h3>🌱 Go Renewable</h3>
+            <p>
+                Explore solar and other renewable energy
+                solutions to reduce dependence on fossil fuels.
+            </p>
+        </div>
+
+    </section>
+
+    <h2 class="ai-section-title">AI Energy Analysis Assistant</h2>
+
+    <section class="ai-tool">
+
+        <h3>🤖 Generate Your Energy Insight</h3>
+
+        <p>
+            Enter your daily electricity usage to receive
+            a simple rule-based energy analysis.
+        </p>
+
+        <label for="dailyUsage">Daily Energy Usage (kWh)</label>
+        <input
+            type="number"
+            id="dailyUsage"
+            min="0"
+            max="100000"
+            step="0.1"
+            placeholder="Example: 15"
+        >
+
+        <label for="energyGoal">Your Energy Goal</label>
+        <select id="energyGoal">
+            <option value="saving">Reduce electricity bills</option>
+            <option value="solar">Increase solar energy usage</option>
+            <option value="carbon">Reduce carbon emissions</option>
+            <option value="efficiency">Improve energy efficiency</option>
+        </select>
+
+        <button class="ai-button" id="analyzeButton">
+            Generate Energy Insight
+        </button>
+
+        <div class="analysis-result" id="analysisResult"
+             aria-live="polite"></div>
+
+    </section>
+
+    <div class="ai-note">
+        <strong>Note:</strong> This page uses illustrative sample
+        data and a rule-based demonstration. It does not connect
+        to live electricity meters or use a trained machine-learning
+        model. Actual AI predictions can be integrated later.
+    </div>
+
+</div>
+
+<script>
+    // CHART 1: ENERGY DEMAND PREDICTION
+
+    new Chart(document.getElementById("demandChart"), {
+        type: "line",
+        data: {
+            labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+            datasets: [
+                {
+                    label: "Actual Usage",
+                    data: [35, 38, 40, 37, 43, 41, 42],
+                    borderColor: "#176b45",
+                    backgroundColor: "rgba(23,107,69,0.12)",
+                    fill: true,
+                    tension: 0.4
+                },
+                {
+                    label: "Demo Forecast",
+                    data: [42, 43, 45, 44, 47, 46, 48],
+                    borderColor: "#e6a23c",
+                    borderDash: [6, 5],
+                    fill: false,
+                    tension: 0.4
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+
+    // CHART 2: SOLAR GENERATION
+
+    new Chart(document.getElementById("solarChart"), {
+        type: "bar",
+        data: {
+            labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+            datasets: [{
+                label: "Solar Generation (kWh)",
+                data: [20, 24, 26, 22, 29, 31, 28],
+                backgroundColor: "#e9b949",
+                borderRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+
+    // CHART 3: DAILY CONSUMPTION
+
+    new Chart(document.getElementById("consumptionChart"), {
+        type: "line",
+        data: {
+            labels: [
+                "6 AM", "8 AM", "10 AM", "12 PM",
+                "2 PM", "4 PM", "6 PM", "8 PM", "10 PM"
+            ],
+            datasets: [{
+                label: "Energy Usage (kWh)",
+                data: [2, 3, 4, 6, 5, 4, 7, 8, 3],
+                borderColor: "#3286c8",
+                backgroundColor: "rgba(50,134,200,0.12)",
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+
+    // CHART 4: RENEWABLE ENERGY DISTRIBUTION
+
+    new Chart(document.getElementById("renewableChart"), {
+        type: "doughnut",
+        data: {
+            labels: ["Solar", "Wind", "Hydro", "Other"],
+            datasets: [{
+                data: [55, 20, 15, 10],
+                backgroundColor: [
+                    "#e9b949",
+                    "#4c9bd6",
+                    "#328bba",
+                    "#70b77e"
+                ],
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+
+    // RULE-BASED ENERGY ANALYSIS ASSISTANT
+
+    document.getElementById("analyzeButton")
+        .addEventListener("click", function () {
+
+        const usage = Number(
+            document.getElementById("dailyUsage").value
+        );
+
+        const goal = document.getElementById("energyGoal").value;
+        const result = document.getElementById("analysisResult");
+
+        if (!Number.isFinite(usage) || usage <= 0 || usage > 100000) {
+            result.style.display = "block";
+            result.textContent =
+                "Please enter a daily energy usage greater than 0 and no more than 100000 kWh.";
+            return;
+        }
+
+        const monthlyUsage = usage * 30;
+        const predicted = usage * 1.10;
+
+        let message = "";
+
+        if (goal === "saving") {
+            message = "Try reducing unnecessary appliance usage and monitor your monthly electricity consumption.";
+        } else if (goal === "solar") {
+            message = "Consider using solar energy during daylight hours and explore rooftop solar options.";
+        } else if (goal === "carbon") {
+            message = "Increase renewable energy usage and reduce unnecessary electricity consumption.";
+        } else {
+            message = "Use energy-efficient appliances and avoid running high-power devices at the same time.";
+        }
+
+        if (usage > 30) {
+            message += " Your entered daily usage is relatively high. Review which appliances consume the most electricity.";
+        } else if (usage < 5) {
+            message += " Your entered daily usage is relatively low. Continue monitoring it to maintain efficiency.";
+        }
+
+        result.style.display = "block";
+
+        result.innerHTML =
+            "<strong>🤖 Energy Analysis Result</strong><br><br>" +
+            "Daily usage: " + usage.toFixed(1) + " kWh<br>" +
+            "Estimated monthly usage: " + monthlyUsage.toFixed(1) + " kWh<br>" +
+            "Illustrative next-day demand: " + predicted.toFixed(1) + " kWh<br><br>" +
+            "<strong>Recommendation:</strong><br>" +
+            message +
+            "<br><br><small>This is a rule-based demonstration, not a trained AI prediction.</small>";
+    });
+</script>
+
+</body>
+</html>

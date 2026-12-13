@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="GREENCONNECT energy management dashboard.">
+    <meta name="theme-color" content="#176b45">
+
+    <title>Energy Dashboard | GREENCONNECT</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+
+        <a href="../index.html" class="dashboard-brand">
+            <span class="brand-icon">🌿</span>
+            <span>
+                <strong>GREENCONNECT</strong>
+                <small>Energy Management</small>
+            </span>
+        </a>
+
+        <div class="sidebar-user">
+            <div class="sidebar-avatar">G</div>
+            <div>
+                <strong>Green Member</strong>
+                <small>Community User</small>
+            </div>
+        </div>
+
+        <nav class="dashboard-nav">
+
+            <p class="sidebar-heading">MAIN MENU</p>
+
+            <a href="dashboard.html" class="dashboard-nav-link active">
+                <span>▦</span>
+                Dashboard
+            </a>
+
+            <a href="awareness.html" class="dashboard-nav-link">
+                <span>🌱</span>
+                Energy Awareness
+            </a>
+
+            <a href="prediction.html" class="dashboard-nav-link">
+                <span>🤖</span>
+                AI Prediction
+            </a>
+
+            <a href="calculator.html" class="dashboard-nav-link">
+                <span>☀️</span>
+                Solar Calculator
+            </a>
+
+            <a href="smart-grid.html" class="dashboard-nav-link">
+                <span>⚡</span>
+                Smart Grid
+            </a>
+
+            <a href="carbon-calculator.html" class="dashboard-nav-link">
+                <span>🌍</span>
+                Carbon Footprint
+            </a>
+
+            <p class="sidebar-heading">COMMUNITY</p>
+
+            <a href="community.html" class="dashboard-nav-link">
+                <span>👥</span>
+                Community
+            </a>
+
+            <a href="events.html" class="dashboard-nav-link">
+                <span>📅</span>
+                Events
+            </a>
+
+            <a href="schemes.html" class="dashboard-nav-link">
+                <span>🏛️</span>
+                Government Schemes
+            </a>
+
+            <p class="sidebar-heading">ACCOUNT</p>
+
+            <a href="profile.html" class="dashboard-nav-link">
+                <span>👤</span>
+                My Profile
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help">
+                <span>💡</span>
+                <strong>Go Green!</strong>
+                <p>Small energy savings create a better future.</p>
+            </div>
+
+            <a href="../index.html" class="dashboard-nav-link">
+                <span>←</span>
+                Back to Website
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <!-- TOPBAR -->
+        <header class="dashboard-topbar">
+
+            <div class="topbar-left">
+                <button
+                    type="button"
+                    class="dashboard-menu-toggle"
+                    id="dashboardMenuToggle"
+                    aria-label="Toggle navigation"
+                >
+                    ☰
+                </button>
+
+                <div>
+                    <span class="topbar-label">GREENCONNECT / OVERVIEW</span>
+                    <h2>Energy Dashboard</h2>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="dashboard-date">
+                    📅 <span id="dashboardDate">Energy Overview</span>
+                </div>
+
+                <button
+                    type="button"
+                    class="dashboard-notification"
+                    aria-label="Notifications"
+                    title="Notifications"
+                >
+                    🔔
+                </button>
+
+                <a href="profile.html" class="dashboard-profile">
+                    <span class="profile-avatar">G</span>
+                    <span>My Account</span>
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD CONTENT -->
+        <div class="dashboard-content">
+
+            <!-- WELCOME -->
+            <section class="dashboard-welcome">
+
+                <div>
+                    <span class="welcome-label">YOUR GREEN ENERGY JOURNEY</span>
+
+                    <h1>Welcome back, Green Member! 🌿</h1>
+
+                    <p>
+                        Monitor your energy usage, explore renewable
+                        energy and make a positive environmental impact.
+                    </p>
+                </div>
+
+                <div class="welcome-icon">
+                    ☀️
+                </div>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+            <section class="dashboard-section">
+
+                <div class="dashboard-section-heading">
+                    <div>
+                        <h2>Energy Performance</h2>
+                        <p>Your renewable energy statistics</p>
+                    </div>
+
+                    <span class="dashboard-period">DEMO DATA</span>
+                </div>
+
+
+                <div class="dashboard-stats">
+
+                    <!-- GENERATED -->
+                    <article class="dashboard-stat-card">
+                        <div class="stat-card-top">
+                            <span class="stat-icon green-icon">⚡</span>
+                            <span class="stat-trend">Energy</span>
+                        </div>
+
+                        <p>Total Generated</p>
+
+                        <h3>
+                            <span id="totalGenerated">124.8</span>
+                            <small>kWh</small>
+                        </h3>
+
+                        <span class="stat-description">
+                            Renewable energy produced
+                        </span>
+                    </article>
+
+
+                    <!-- CONSUMED -->
+                    <article class="dashboard-stat-card">
+                        <div class="stat-card-top">
+                            <span class="stat-icon blue-icon">🔌</span>
+                            <span class="stat-trend">Usage</span>
+                        </div>
+
+                        <p>Total Consumed</p>
+
+                        <h3>
+                            <span id="totalConsumed">86.4</span>
+                            <small>kWh</small>
+                        </h3>
+
+                        <span class="stat-description">
+                            Energy used by your community
+                        </span>
+                    </article>
+
+
+                    <!-- SAVED -->
+                    <article class="dashboard-stat-card">
+                        <div class="stat-card-top">
+                            <span class="stat-icon orange-icon">💰</span>
+                            <span class="stat-trend">Savings</span>
+                        </div>
+
+                        <p>Total Energy Saved</p>
+
+                        <h3>
+                            <span id="totalSaved">38.4</span>
+                            <small>kWh</small>
+                        </h3>
+
+                        <span class="stat-description">
+                            Estimated energy surplus
+                        </span>
+                    </article>
+
+
+                    <!-- CARBON -->
+                    <article class="dashboard-stat-card">
+                        <div class="stat-card-top">
+                            <span class="stat-icon purple-icon">🌍</span>
+                            <span class="stat-trend">Environment</span>
+                        </div>
+
+                        <p>CO₂ Reduced</p>
+
+                        <h3>
+                            <span id="carbonReduced">52.6</span>
+                            <small>kg</small>
+                        </h3>
+
+                        <span class="stat-description">
+                            Estimated emissions avoided
+                        </span>
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- CHARTS -->
+            <section class="dashboard-section">
+
+                <div class="dashboard-section-heading">
+                    <div>
+                        <h2>Energy Analytics</h2>
+                        <p>Understand your energy generation and consumption</p>
+                    </div>
+                </div>
+
+
+                <div class="dashboard-grid">
+
+                    <!-- WEEKLY CHART -->
+                    <article class="chart-panel">
+
+                        <div class="chart-panel-header">
+                            <div>
+                                <h3>Weekly Energy Overview</h3>
+                                <p>Generation and consumption</p>
+                            </div>
+
+                            <span class="chart-badge">7 DAYS</span>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="weeklyEnergyChart"></canvas>
+                        </div>
+
+                    </article>
+
+
+                    <!-- MONTHLY CHART -->
+                    <article class="chart-panel">
+
+                        <div class="chart-panel-header">
+                            <div>
+                                <h3>Monthly Energy Overview</h3>
+                                <p>Monthly energy performance</p>
+                            </div>
+
+                            <span class="chart-badge">MONTHLY</span>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="monthlyEnergyChart"></canvas>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- ENERGY BALANCE -->
+            <section class="dashboard-section">
+
+                <div class="dashboard-section-heading">
+                    <div>
+                        <h2>Energy Balance</h2>
+                        <p>Compare energy production with usage</p>
+                    </div>
+                </div>
+
+                <article class="energy-balance-card">
+
+                    <div class="balance-info">
+                        <span class="balance-icon">⚡</span>
+
+                        <div>
+                            <h3>Your Energy Status</h3>
+
+                            <p id="energyStatus">
+                                You have an energy surplus.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="balance-numbers">
+
+                        <div>
+                            <span>Generated</span>
+                            <strong>124.8 kWh</strong>
+                        </div>
+
+                        <div>
+                            <span>Consumed</span>
+                            <strong>86.4 kWh</strong>
+                        </div>
+
+                        <div>
+                            <span>Energy Balance</span>
+                            <strong id="energyBalance">+38.4 kWh</strong>
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- RENEWABLE SOURCES -->
+            <section class="dashboard-section">
+
+                <div class="dashboard-section-heading">
+                    <div>
+                        <h2>Renewable Energy Sources</h2>
+                        <p>Explore different clean energy technologies</p>
+                    </div>
+
+                    <a href="awareness.html" class="dashboard-view-link">
+                        Explore All →
+                    </a>
+                </div>
+
+
+                <div class="energy-source-grid">
+
+                    <article class="energy-source-card">
+                        <div class="source-icon">☀️</div>
+                        <h3>Solar Energy</h3>
+                        <p>Generate clean electricity using sunlight.</p>
+                        <a href="awareness.html">Learn More →</a>
+                    </article>
+
+                    <article class="energy-source-card">
+                        <div class="source-icon">💨</div>
+                        <h3>Wind Energy</h3>
+                        <p>Produce electricity through wind turbines.</p>
+                        <a href="awareness.html">Learn More →</a>
+                    </article>
+
+                    <article class="energy-source-card">
+                        <div class="source-icon">💧</div>
+                        <h3>Hydropower</h3>
+                        <p>Generate electricity using flowing water.</p>
+                        <a href="awareness.html">Learn More →</a>
+                    </article>
+
+                    <article class="energy-source-card">
+                        <div class="source-icon">🌾</div>
+                        <h3>Biomass Energy</h3>
+                        <p>Convert organic materials into useful energy.</p>
+                        <a href="awareness.html">Learn More →</a>
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- QUICK ACTIONS -->
+            <section class="dashboard-section">
+
+                <div class="dashboard-section-heading">
+                    <div>
+                        <h2>Quick Actions</h2>
+                        <p>Access your energy tools</p>
+                    </div>
+                </div>
+
+                <div class="quick-actions-grid">
+
+                    <a href="solar-calculator.html" class="quick-action-card">
+                        <span>☀️</span>
+                        <strong>Solar Calculator</strong>
+                        <small>Estimate your solar savings</small>
+                    </a>
+
+                    <a href="prediction.html" class="quick-action-card">
+                        <span>🤖</span>
+                        <strong>AI Prediction</strong>
+                        <small>View future energy estimates</small>
+                    </a>
+
+                    <a href="smart-grid.html" class="quick-action-card">
+                        <span>⚡</span>
+                        <strong>Smart Grid</strong>
+                        <small>Explore energy simulation</small>
+                    </a>
+
+                    <a href="carbon-calculator.html" class="quick-action-card">
+                        <span>🌍</span>
+                        <strong>Carbon Calculator</strong>
+                        <small>Estimate your carbon footprint</small>
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+                <p>
+                    © <span id="dashboardYear"></span>
+                    GREENCONNECT. Empowering Communities,
+                    Building a Sustainable Future.
+                </p>
+
+                <span>🌿 Choose Clean Energy</span>
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="../js/dashboard.js" defer></script>
+
+<script>
+    document.getElementById("dashboardYear").textContent =
+        new Date().getFullYear();
+
+    document.getElementById("dashboardDate").textContent =
+        new Date().toLocaleDateString("en-IN", {
+            day: "numeric",
+            month: "short",
+            year: "numeric"
+        });
+
+    const menuButton =
+        document.getElementById("dashboardMenuToggle");
+
+    const sidebar =
+        document.getElementById("dashboardSidebar");
+
+    menuButton.addEventListener("click", function () {
+        sidebar.classList.toggle("active");
+    });
+</script>
+
+</body>
+</html>

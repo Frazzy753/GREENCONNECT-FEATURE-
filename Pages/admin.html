@@ -1,0 +1,694 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | GREENCONNECT</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f3f8f4;
+            color: #244b35;
+            font-family: Arial, sans-serif;
+        }
+
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .admin-sidebar {
+            width: 245px;
+            background: #104c32;
+            color: white;
+            padding: 25px 16px;
+            flex-shrink: 0;
+        }
+
+        .admin-brand {
+            font-size: 21px;
+            font-weight: bold;
+            padding: 8px 10px 28px;
+        }
+
+        .admin-brand span {
+            color: #8ee0ad;
+        }
+
+        .sidebar-label {
+            color: #a8cbb5;
+            font-size: 11px;
+            margin: 20px 10px 10px;
+            letter-spacing: 1px;
+        }
+
+        .sidebar-link {
+            display: block;
+            color: #e5f4e9;
+            text-decoration: none;
+            padding: 12px;
+            margin-bottom: 5px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background: #28764e;
+            color: white;
+        }
+
+        .admin-main {
+            flex: 1;
+            min-width: 0;
+            padding: 25px;
+        }
+
+        .admin-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .admin-topbar h1 {
+            margin: 0 0 7px;
+            color: #164c32;
+            font-size: 27px;
+        }
+
+        .admin-topbar p {
+            color: #718276;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .admin-profile {
+            background: white;
+            padding: 11px 16px;
+            border: 1px solid #e1ece4;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .admin-card {
+            background: white;
+            border: 1px solid #e2ece4;
+            border-radius: 13px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(20, 80, 45, 0.04);
+        }
+
+        .admin-stat-title {
+            color: #718276;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .admin-stat-number {
+            color: #176b45;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .admin-stat-info {
+            color: #24a568;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .admin-section-title {
+            color: #164c32;
+            font-size: 20px;
+            margin: 30px 0 16px;
+        }
+
+        .admin-charts {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 18px;
+        }
+
+        .admin-chart-box {
+            height: 310px;
+            min-width: 0;
+        }
+
+        .admin-chart-box canvas {
+            max-height: 245px;
+        }
+
+        .admin-table-wrap {
+            overflow-x: auto;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        .admin-table th,
+        .admin-table td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #edf1ed;
+            font-size: 13px;
+        }
+
+        .admin-table th {
+            color: #64806d;
+            background: #f5faf6;
+        }
+
+        .status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .status.active {
+            color: #176b45;
+            background: #e0f5e7;
+        }
+
+        .status.pending {
+            color: #986b16;
+            background: #fff3d7;
+        }
+
+        .status.completed {
+            color: #286a9b;
+            background: #e4f1fa;
+        }
+
+        .admin-btn {
+            border: none;
+            background: #176b45;
+            color: white;
+            padding: 9px 14px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .admin-btn:hover {
+            background: #104c32;
+        }
+
+        .admin-btn.danger {
+            background: #b94747;
+        }
+
+        .activity-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #edf1ed;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .activity-icon {
+            background: #eaf7ee;
+            border-radius: 9px;
+            padding: 10px;
+        }
+
+        .activity-item p {
+            margin: 0 0 5px;
+            font-size: 14px;
+        }
+
+        .activity-item small {
+            color: #839187;
+        }
+
+        .admin-footer {
+            text-align: center;
+            color: #829187;
+            font-size: 12px;
+            padding: 30px 0 10px;
+        }
+
+        @media(max-width: 1000px) {
+            .admin-stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .admin-charts {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 650px) {
+            .admin-layout {
+                display: block;
+            }
+
+            .admin-sidebar {
+                width: 100%;
+                padding: 15px;
+            }
+
+            .admin-brand {
+                padding-bottom: 12px;
+            }
+
+            .admin-sidebar nav {
+                display: flex;
+                overflow-x: auto;
+                gap: 5px;
+            }
+
+            .sidebar-label {
+                display: none;
+            }
+
+            .sidebar-link {
+                white-space: nowrap;
+                margin: 0;
+                font-size: 12px;
+            }
+
+            .admin-main {
+                padding: 18px 13px;
+            }
+
+            .admin-stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .admin-card {
+                padding: 15px;
+            }
+
+            .admin-stat-number {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="admin-sidebar">
+
+        <div class="admin-brand">
+            GREEN<span>CONNECT</span>
+        </div>
+
+        <div class="sidebar-label">ADMIN MENU</div>
+
+        <nav>
+            <a href="#overview" class="sidebar-link active">📊 Overview</a>
+            <a href="#users" class="sidebar-link">👥 Users</a>
+            <a href="#projects" class="sidebar-link">🌱 Projects</a>
+            <a href="#events" class="sidebar-link">📅 Events</a>
+            <a href="#activity" class="sidebar-link">🔔 Activity</a>
+        </nav>
+
+        <div class="sidebar-label">MAIN WEBSITE</div>
+
+        <nav>
+            <a href="../index.html" class="sidebar-link">🏠 Home Page</a>
+            <a href="dashboard.html" class="sidebar-link">⚡ Energy Dashboard</a>
+            <a href="awareness.html" class="sidebar-link">🌍 Awareness</a>
+        </nav>
+
+    </aside>
+
+    <!-- MAIN DASHBOARD -->
+
+    <main class="admin-main">
+
+        <header class="admin-topbar" id="overview">
+
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p>Welcome to GREENCONNECT management centre.</p>
+            </div>
+
+            <div class="admin-profile">
+                👤 Administrator
+            </div>
+
+        </header>
+
+        <!-- STATISTICS -->
+
+        <section class="admin-stats">
+
+            <div class="admin-card">
+                <div class="admin-stat-title">👥 Total Users</div>
+                <div class="admin-stat-number">1,250</div>
+                <div class="admin-stat-info">+12% sample growth</div>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-stat-title">🌱 Renewable Projects</div>
+                <div class="admin-stat-number">48</div>
+                <div class="admin-stat-info">Community projects</div>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-stat-title">📅 Total Events</div>
+                <div class="admin-stat-number">24</div>
+                <div class="admin-stat-info">Across communities</div>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-stat-title">☀️ Energy Generated</div>
+                <div class="admin-stat-number">8.5 MW</div>
+                <div class="admin-stat-info">Illustrative project data</div>
+            </div>
+
+        </section>
+
+        <!-- ANALYTICS -->
+
+        <h2 class="admin-section-title">Platform Analytics</h2>
+
+        <section class="admin-charts">
+
+            <div class="admin-card admin-chart-box">
+                <h3>Monthly Community Growth</h3>
+                <canvas id="growthChart"></canvas>
+            </div>
+
+            <div class="admin-card admin-chart-box">
+                <h3>Project Distribution</h3>
+                <canvas id="projectChart"></canvas>
+            </div>
+
+        </section>
+
+        <!-- USERS -->
+
+        <h2 class="admin-section-title" id="users">User Management</h2>
+
+        <section class="admin-card">
+
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="userTable">
+
+                        <tr>
+                            <td>Rahul Sharma</td>
+                            <td>rahul@example.com</td>
+                            <td>Member</td>
+                            <td><span class="status active">Active</span></td>
+                            <td><button class="admin-btn" onclick="manageUser(this)">Suspend</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>Ayesha Khan</td>
+                            <td>ayesha@example.com</td>
+                            <td>Member</td>
+                            <td><span class="status active">Active</span></td>
+                            <td><button class="admin-btn" onclick="manageUser(this)">Suspend</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>Arjun Kumar</td>
+                            <td>arjun@example.com</td>
+                            <td>Volunteer</td>
+                            <td><span class="status pending">Pending</span></td>
+                            <td><button class="admin-btn" onclick="manageUser(this)">Approve</button></td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+        <!-- PROJECTS -->
+
+        <h2 class="admin-section-title" id="projects">Renewable Project Monitoring</h2>
+
+        <section class="admin-card">
+
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+
+                    <thead>
+                        <tr>
+                            <th>Project</th>
+                            <th>Technology</th>
+                            <th>Capacity</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Community Solar Village</td>
+                            <td>Solar</td>
+                            <td>50 kW</td>
+                            <td><span class="status active">Active</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Green Wind Initiative</td>
+                            <td>Wind</td>
+                            <td>100 kW</td>
+                            <td><span class="status pending">Planning</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Clean Energy Centre</td>
+                            <td>Solar</td>
+                            <td>25 kW</td>
+                            <td><span class="status completed">Completed</span></td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+        <!-- EVENTS -->
+
+        <h2 class="admin-section-title" id="events">Event Management</h2>
+
+        <section class="admin-card">
+
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+
+                    <thead>
+                        <tr>
+                            <th>Event Name</th>
+                            <th>Date</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="eventTable">
+
+                        <tr>
+                            <td>Solar Awareness Workshop</td>
+                            <td>20 Jan 2027</td>
+                            <td>Solar</td>
+                            <td><span class="status active">Upcoming</span></td>
+                            <td><button class="admin-btn" onclick="manageEvent(this)">Complete</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>Green Community Campaign</td>
+                            <td>25 Jan 2027</td>
+                            <td>Environment</td>
+                            <td><span class="status active">Upcoming</span></td>
+                            <td><button class="admin-btn" onclick="manageEvent(this)">Complete</button></td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+        <!-- RECENT ACTIVITY -->
+
+        <h2 class="admin-section-title" id="activity">Recent Platform Activity</h2>
+
+        <section class="admin-card">
+
+            <div class="activity-item">
+                <div class="activity-icon">👤</div>
+                <div>
+                    <p><strong>New member registered</strong></p>
+                    <small>Sample activity · Recently</small>
+                </div>
+            </div>
+
+            <div class="activity-item">
+                <div class="activity-icon">☀️</div>
+                <div>
+                    <p><strong>Solar community project added</strong></p>
+                    <small>Sample activity · Recently</small>
+                </div>
+            </div>
+
+            <div class="activity-item">
+                <div class="activity-icon">📅</div>
+                <div>
+                    <p><strong>New awareness event scheduled</strong></p>
+                    <small>Sample activity · Recently</small>
+                </div>
+            </div>
+
+        </section>
+
+        <footer class="admin-footer">
+            GREENCONNECT 3.0 | Community Renewable Energy Management Portal
+            <br><br>
+            Educational demonstration dashboard
+        </footer>
+
+    </main>
+
+</div>
+
+<script>
+    // MONTHLY COMMUNITY GROWTH CHART
+
+    new Chart(document.getElementById("growthChart"), {
+        type: "line",
+        data: {
+            labels: ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+            datasets: [{
+                label: "Community Members",
+                data: [400, 520, 680, 790, 980, 1250],
+                borderColor: "#176b45",
+                backgroundColor: "rgba(23,107,69,0.12)",
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+
+    // PROJECT DISTRIBUTION CHART
+
+    new Chart(document.getElementById("projectChart"), {
+        type: "doughnut",
+        data: {
+            labels: ["Solar", "Wind", "Hydro", "Biomass"],
+            datasets: [{
+                data: [55, 20, 15, 10],
+                backgroundColor: [
+                    "#e9b949",
+                    "#4c9bd6",
+                    "#328bba",
+                    "#70b77e"
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+
+    // DEMONSTRATION USER MANAGEMENT
+
+    function manageUser(button) {
+
+        const row = button.closest("tr");
+        const status = row.querySelector(".status");
+
+        if (button.textContent === "Suspend") {
+
+            if (!confirm("Suspend this demonstration user?")) {
+                return;
+            }
+
+            status.textContent = "Suspended";
+            status.className = "status pending";
+            button.textContent = "Activate";
+
+        } else if (button.textContent === "Activate") {
+
+            status.textContent = "Active";
+            status.className = "status active";
+            button.textContent = "Suspend";
+
+        } else if (button.textContent === "Approve") {
+
+            status.textContent = "Active";
+            status.className = "status active";
+            button.textContent = "Suspend";
+
+        }
+
+    }
+
+    // DEMONSTRATION EVENT MANAGEMENT
+
+    function manageEvent(button) {
+
+        const row = button.closest("tr");
+        const status = row.querySelector(".status");
+
+        if (!confirm("Mark this demonstration event as completed?")) {
+            return;
+        }
+
+        status.textContent = "Completed";
+        status.className = "status completed";
+
+        button.textContent = "Completed";
+        button.disabled = true;
+
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,641 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Grid Management | GREENCONNECT</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f3f8f4;
+            color: #183b2b;
+            font-family: Arial, sans-serif;
+        }
+
+        .grid-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 25px 18px 50px;
+        }
+
+        .grid-header {
+            background: #145b3b;
+            color: white;
+            padding: 28px;
+            border-radius: 16px;
+            margin-bottom: 22px;
+        }
+
+        .grid-header h1 {
+            margin: 0 0 10px;
+            font-size: 30px;
+        }
+
+        .grid-header p {
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .demo-label {
+            display: inline-block;
+            background: #fff0c2;
+            color: #745000;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .section-title {
+            margin: 28px 0 15px;
+            font-size: 22px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 3px 14px #173d2910;
+            border: 1px solid #e3eee6;
+        }
+
+        .stat-card span {
+            color: #688071;
+            font-size: 13px;
+        }
+
+        .stat-card h2 {
+            margin: 12px 0 5px;
+            color: #176b45;
+            font-size: 26px;
+        }
+
+        .stat-card small {
+            color: #829287;
+        }
+
+        .panel {
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 3px 14px #173d2910;
+            border: 1px solid #e3eee6;
+        }
+
+        .flow-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            align-items: center;
+            text-align: center;
+        }
+
+        .flow-item {
+            padding: 20px 10px;
+            background: #f1f8f3;
+            border: 1px solid #dcece0;
+            border-radius: 13px;
+        }
+
+        .flow-item .symbol {
+            font-size: 32px;
+        }
+
+        .flow-item h3 {
+            font-size: 15px;
+            margin: 10px 0 5px;
+        }
+
+        .flow-item strong {
+            color: #176b45;
+            font-size: 19px;
+        }
+
+        .flow-item p {
+            color: #718278;
+            font-size: 12px;
+        }
+
+        .flow-note {
+            color: #64786b;
+            font-size: 13px;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .controls-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .control {
+            margin: 18px 0;
+        }
+
+        .control label {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            margin-top: 13px;
+            accent-color: #176b45;
+        }
+
+        .action-btn {
+            background: #176b45;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 13px 20px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .action-btn:hover {
+            background: #104c32;
+        }
+
+        .reset-btn {
+            background: #e8f2eb;
+            color: #176b45;
+            margin-left: 8px;
+        }
+
+        .status-box {
+            background: #eaf6ed;
+            border-left: 5px solid #24a568;
+            padding: 17px;
+            border-radius: 9px;
+            line-height: 1.6;
+        }
+
+        .status-box.deficit {
+            background: #fff1e8;
+            border-color: #e68a43;
+        }
+
+        .status-box.neutral {
+            background: #edf2f7;
+            border-color: #7b91a7;
+        }
+
+        .battery-track {
+            background: #e6eee8;
+            height: 18px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 15px 0 8px;
+        }
+
+        .battery-fill {
+            height: 100%;
+            width: 65%;
+            background: #24a568;
+            transition: width .3s;
+        }
+
+        .recommendation {
+            background: #f1f8f3;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 12px;
+            line-height: 1.6;
+        }
+
+        .footer-note {
+            color: #718278;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 22px;
+        }
+
+        @media(max-width: 750px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .flow-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .controls-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-header h1 {
+                font-size: 24px;
+            }
+        }
+
+        @media(max-width: 380px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="grid-container">
+
+    <header class="grid-header">
+        <h1>⚡ Smart Grid Management</h1>
+        <p>
+            Monitor renewable energy generation, electricity consumption,
+            battery storage and grid energy distribution.
+        </p>
+        <span class="demo-label">DEMO SIMULATION • NOT LIVE GRID DATA</span>
+    </header>
+
+    <h2 class="section-title">Energy Overview</h2>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <span>☀️ Solar Generation</span>
+            <h2 id="generationValue">8.0 kW</h2>
+            <small>Simulated power</small>
+        </div>
+
+        <div class="stat-card">
+            <span>🏠 Energy Consumption</span>
+            <h2 id="consumptionValue">5.0 kW</h2>
+            <small>Simulated demand</small>
+        </div>
+
+        <div class="stat-card">
+            <span>🔋 Battery Storage</span>
+            <h2 id="batteryValue">65%</h2>
+            <small>Available battery charge</small>
+        </div>
+
+        <div class="stat-card">
+            <span>🔌 Grid Exchange</span>
+            <h2 id="gridValue">0.0 kW</h2>
+            <small id="gridDirection">No grid exchange</small>
+        </div>
+
+    </div>
+
+    <h2 class="section-title">Smart Energy Distribution</h2>
+
+    <div class="panel">
+
+        <div class="flow-grid">
+
+            <div class="flow-item">
+                <div class="symbol">☀️</div>
+                <h3>Solar System</h3>
+                <strong id="flowSolar">8.0 kW</strong>
+                <p>Energy generation</p>
+            </div>
+
+            <div class="flow-item">
+                <div class="symbol">🏠</div>
+                <h3>Community Load</h3>
+                <strong id="flowLoad">5.0 kW</strong>
+                <p>Energy demand</p>
+            </div>
+
+            <div class="flow-item">
+                <div class="symbol">🔋</div>
+                <h3>Battery System</h3>
+                <strong id="flowBattery">65%</strong>
+                <p>Storage level</p>
+            </div>
+
+            <div class="flow-item">
+                <div class="symbol">⚡</div>
+                <h3>Electricity Grid</h3>
+                <strong id="flowGrid">0.0 kW</strong>
+                <p id="flowGridStatus">Balanced</p>
+            </div>
+
+        </div>
+
+        <p class="flow-note">
+            Energy flow is calculated by this page's simulation.
+            It does not connect to or control an actual electrical grid.
+        </p>
+
+    </div>
+
+    <h2 class="section-title">Energy Control Simulator</h2>
+
+    <div class="panel">
+
+        <div class="controls-grid">
+
+            <div class="control">
+                <label>
+                    Solar Generation
+                    <span id="solarRangeValue">8 kW</span>
+                </label>
+                <input type="range" id="solarRange"
+                    min="0" max="20" step="0.5" value="8">
+            </div>
+
+            <div class="control">
+                <label>
+                    Electricity Consumption
+                    <span id="loadRangeValue">5 kW</span>
+                </label>
+                <input type="range" id="loadRange"
+                    min="0" max="20" step="0.5" value="5">
+            </div>
+
+            <div class="control">
+                <label>
+                    Battery Charge
+                    <span id="batteryRangeValue">65%</span>
+                </label>
+                <input type="range" id="batteryRange"
+                    min="0" max="100" step="1" value="65">
+            </div>
+
+        </div>
+
+        <button class="action-btn" id="simulateBtn">
+            Run Energy Simulation
+        </button>
+
+        <button class="action-btn reset-btn" id="resetBtn">
+            Reset Values
+        </button>
+
+    </div>
+
+    <h2 class="section-title">Battery Storage Monitoring</h2>
+
+    <div class="panel">
+
+        <h3>🔋 Community Battery</h3>
+
+        <div style="display:flex;justify-content:space-between;">
+            <strong>Battery Level</strong>
+            <strong id="batteryPercent">65%</strong>
+        </div>
+
+        <div class="battery-track">
+            <div class="battery-fill" id="batteryFill"></div>
+        </div>
+
+        <p id="batteryMessage">
+            Battery storage is available for energy balancing.
+        </p>
+
+    </div>
+
+    <h2 class="section-title">Grid Status & Alerts</h2>
+
+    <div class="panel">
+
+        <div class="status-box" id="statusBox">
+            <strong id="statusTitle">✅ Energy Surplus</strong>
+            <p id="statusMessage">
+                Solar generation is higher than electricity demand.
+            </p>
+        </div>
+
+        <h3>💡 Smart Recommendations</h3>
+
+        <div class="recommendation" id="recommendation">
+            Store extra solar energy in the battery for later use.
+        </div>
+
+    </div>
+
+    <p class="footer-note">
+        Disclaimer: GREENCONNECT Smart Grid is an educational frontend
+        simulation. Its values are illustrative and are not real-time
+        electricity measurements. Battery efficiency, power losses,
+        inverter limits and grid regulations are simplified or excluded.
+        No physical equipment or electrical grid is controlled.
+    </p>
+
+</div>
+
+<script>
+    const solarRange = document.getElementById("solarRange");
+    const loadRange = document.getElementById("loadRange");
+    const batteryRange = document.getElementById("batteryRange");
+
+    const solarRangeValue = document.getElementById("solarRangeValue");
+    const loadRangeValue = document.getElementById("loadRangeValue");
+    const batteryRangeValue = document.getElementById("batteryRangeValue");
+
+    function updateLabels() {
+        solarRangeValue.textContent = solarRange.value + " kW";
+        loadRangeValue.textContent = loadRange.value + " kW";
+        batteryRangeValue.textContent = batteryRange.value + "%";
+    }
+
+    solarRange.addEventListener("input", updateLabels);
+    loadRange.addEventListener("input", updateLabels);
+    batteryRange.addEventListener("input", updateLabels);
+
+    function simulateEnergy() {
+
+        const generation = Number(solarRange.value);
+        const consumption = Number(loadRange.value);
+
+        let battery = Number(batteryRange.value);
+
+        const batteryCapacity = 100;
+        const batteryPowerLimit = 5;
+
+        const difference = generation - consumption;
+
+        let batteryCharge = 0;
+        let batteryDischarge = 0;
+        let gridImport = 0;
+        let gridExport = 0;
+
+        if (difference > 0) {
+
+            batteryCharge = Math.min(
+                difference,
+                batteryPowerLimit,
+                batteryCapacity - battery
+            );
+
+            battery += batteryCharge;
+
+            gridExport = difference - batteryCharge;
+
+        } else if (difference < 0) {
+
+            const deficit = Math.abs(difference);
+
+            batteryDischarge = Math.min(
+                deficit,
+                batteryPowerLimit,
+                battery
+            );
+
+            battery -= batteryDischarge;
+
+            gridImport = deficit - batteryDischarge;
+        }
+
+        battery = Math.round(battery * 10) / 10;
+
+        const gridExchange = gridImport > 0
+            ? gridImport
+            : gridExport;
+
+        const gridStatus = gridImport > 0
+            ? "Importing"
+            : gridExport > 0
+                ? "Exporting"
+                : "Balanced";
+
+        document.getElementById("generationValue").textContent =
+            generation.toFixed(1) + " kW";
+
+        document.getElementById("consumptionValue").textContent =
+            consumption.toFixed(1) + " kW";
+
+        document.getElementById("batteryValue").textContent =
+            battery + "%";
+
+        document.getElementById("gridValue").textContent =
+            gridExchange.toFixed(1) + " kW";
+
+        document.getElementById("gridDirection").textContent =
+            gridStatus + " from/to grid";
+
+        document.getElementById("flowSolar").textContent =
+            generation.toFixed(1) + " kW";
+
+        document.getElementById("flowLoad").textContent =
+            consumption.toFixed(1) + " kW";
+
+        document.getElementById("flowBattery").textContent =
+            battery + "%";
+
+        document.getElementById("flowGrid").textContent =
+            gridExchange.toFixed(1) + " kW";
+
+        document.getElementById("flowGridStatus").textContent =
+            gridStatus;
+
+        document.getElementById("batteryPercent").textContent =
+            battery + "%";
+
+        document.getElementById("batteryFill").style.width =
+            battery + "%";
+
+        batteryRange.value = battery;
+        updateLabels();
+
+        const statusBox = document.getElementById("statusBox");
+        const statusTitle = document.getElementById("statusTitle");
+        const statusMessage = document.getElementById("statusMessage");
+        const recommendation = document.getElementById("recommendation");
+        const batteryMessage = document.getElementById("batteryMessage");
+
+        statusBox.className = "status-box";
+
+        if (gridImport > 0) {
+
+            statusBox.classList.add("deficit");
+
+            statusTitle.textContent = "⚠️ Energy Deficit";
+
+            statusMessage.textContent =
+                "The battery supplies " +
+                batteryDischarge.toFixed(1) +
+                " kW. The remaining " +
+                gridImport.toFixed(1) +
+                " kW must be imported from the grid.";
+
+            recommendation.textContent =
+                "Reduce unnecessary electricity usage or increase " +
+                "solar generation. Consider additional storage capacity.";
+
+        } else if (gridExport > 0) {
+
+            statusTitle.textContent = "✅ Energy Surplus";
+
+            statusMessage.textContent =
+                "The battery stores " +
+                batteryCharge.toFixed(1) +
+                " kW. The remaining " +
+                gridExport.toFixed(1) +
+                " kW is available for simulated grid export.";
+
+            recommendation.textContent =
+                "Use extra solar energy for charging electric vehicles " +
+                "or running appliances during sunny hours.";
+
+        } else {
+
+            statusBox.classList.add("neutral");
+
+            statusTitle.textContent = "⚖️ Energy Balanced";
+
+            statusMessage.textContent =
+                "Current generation and consumption are balanced " +
+                "after the simulated battery adjustment.";
+
+            recommendation.textContent =
+                "Maintain efficient energy consumption and monitor " +
+                "battery storage levels.";
+        }
+
+        if (battery <= 15) {
+            batteryMessage.textContent =
+                "⚠️ Battery charge is low. Consider conserving stored energy.";
+        } else if (battery >= 90) {
+            batteryMessage.textContent =
+                "Battery is nearly full. Additional surplus may be exported.";
+        } else {
+            batteryMessage.textContent =
+                "Battery storage is available for energy balancing.";
+        }
+    }
+
+    document.getElementById("simulateBtn")
+        .addEventListener("click", simulateEnergy);
+
+    document.getElementById("resetBtn")
+        .addEventListener("click", function() {
+            solarRange.value = 8;
+            loadRange.value = 5;
+            batteryRange.value = 65;
+            updateLabels();
+            simulateEnergy();
+        });
+
+    updateLabels();
+    simulateEnergy();
+</script>
+
+</body>
+</html>

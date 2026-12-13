@@ -1,0 +1,767 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Connect with communities, discover renewable energy projects and participate in sustainable development.">
+
+    <title>Community Management | GREENCONNECT</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        .community-page {
+            background: #f4faf5;
+            color: #183b2b;
+        }
+
+        .community-hero {
+            padding: 75px 7%;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            align-items: center;
+            gap: 40px;
+            background: #e8f5ec;
+        }
+
+        .community-hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            margin: 18px 0;
+            line-height: 1.15;
+        }
+
+        .community-hero h1 span {
+            color: #208653;
+        }
+
+        .community-hero p {
+            line-height: 1.8;
+            color: #617467;
+            margin-bottom: 25px;
+        }
+
+        .community-hero img {
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        .community-stats {
+            padding: 45px 7%;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .community-stat {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+        }
+
+        .community-stat span {
+            font-size: 28px;
+        }
+
+        .community-stat h2 {
+            color: #176b45;
+            margin: 12px 0 5px;
+            font-size: 28px;
+        }
+
+        .community-stat p {
+            color: #748477;
+            font-size: 14px;
+        }
+
+        .community-section {
+            padding: 55px 7%;
+        }
+
+        .community-heading {
+            margin-bottom: 30px;
+        }
+
+        .community-heading h2 {
+            font-size: 30px;
+            margin: 12px 0;
+        }
+
+        .community-heading p {
+            color: #718176;
+            line-height: 1.7;
+        }
+
+        .community-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 23px;
+        }
+
+        .community-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .community-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .community-card-content {
+            padding: 22px;
+        }
+
+        .community-card-content h3 {
+            margin: 12px 0;
+        }
+
+        .community-card-content p {
+            color: #718176;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .community-tag {
+            color: #176b45;
+            background: #e7f5ec;
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .community-button {
+            display: inline-block;
+            background: #176b45;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-top: 18px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .community-button:hover {
+            background: #104c32;
+        }
+
+        .member-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .member-card {
+            background: white;
+            padding: 25px 15px;
+            border-radius: 14px;
+            text-align: center;
+        }
+
+        .member-avatar {
+            width: 65px;
+            height: 65px;
+            margin: auto;
+            border-radius: 50%;
+            background: #e0f1e5;
+            display: grid;
+            place-items: center;
+            font-size: 30px;
+        }
+
+        .member-card h3 {
+            margin: 12px 0 5px;
+        }
+
+        .member-card p {
+            font-size: 13px;
+            color: #718176;
+        }
+
+        .project-progress {
+            margin-top: 18px;
+            background: #e8eee9;
+            height: 9px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .project-progress div {
+            height: 100%;
+            background: #24a568;
+            border-radius: 20px;
+        }
+
+        .project-percentage {
+            margin-top: 8px;
+            font-size: 13px;
+            color: #176b45;
+            font-weight: 700;
+        }
+
+        .event-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .event-card {
+            background: white;
+            padding: 22px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .event-date {
+            background: #e7f5ec;
+            color: #176b45;
+            padding: 15px;
+            text-align: center;
+            border-radius: 10px;
+            min-width: 70px;
+            font-weight: 800;
+        }
+
+        .event-info {
+            flex: 1;
+        }
+
+        .event-info p {
+            color: #718176;
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        .community-cta {
+            margin: 50px 7%;
+            padding: 55px 25px;
+            background: #176b45;
+            color: white;
+            text-align: center;
+            border-radius: 20px;
+        }
+
+        .community-cta h2 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .community-cta p {
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .community-cta .community-button {
+            background: white;
+            color: #176b45;
+        }
+
+        .community-message {
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        @media(max-width: 900px) {
+            .community-hero {
+                grid-template-columns: 1fr;
+            }
+
+            .community-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .community-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .member-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 550px) {
+            .community-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .community-hero img {
+                height: 230px;
+            }
+
+            .community-stat {
+                padding: 17px;
+            }
+
+            .event-card {
+                align-items: flex-start;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body class="community-page">
+
+<!-- NAVIGATION -->
+<header class="header">
+    <nav class="navbar">
+
+        <a href="../index.html" class="logo">
+            🌱 GREENCONNECT
+        </a>
+
+        <div class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="awareness.html">Awareness</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="solar-calculator.html">Solar Calculator</a>
+            <a href="schemes.html">Schemes</a>
+            <a href="community.html" class="active">Community</a>
+        </div>
+
+        <a href="login.html" class="nav-button">Account</a>
+
+    </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="community-hero">
+
+    <div>
+
+        <span class="section-tag">GREEN ENERGY COMMUNITY</span>
+
+        <h1>
+            Together We Build a
+            <span>Greener Community</span>
+        </h1>
+
+        <p>
+            Connect with people who care about renewable energy.
+            Discover community projects, share ideas and work
+            together towards a sustainable future.
+        </p>
+
+        <a href="#projects" class="community-button">
+            Explore Projects →
+        </a>
+
+    </div>
+
+    <div>
+        <img
+            src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=1000"
+            alt="Community members working together">
+    </div>
+
+</section>
+
+<!-- COMMUNITY STATISTICS -->
+<section class="community-stats">
+
+    <div class="community-stat">
+        <span>👥</span>
+        <h2>1,250+</h2>
+        <p>Community Members</p>
+    </div>
+
+    <div class="community-stat">
+        <span>🌱</span>
+        <h2>48</h2>
+        <p>Green Projects</p>
+    </div>
+
+    <div class="community-stat">
+        <span>⚡</span>
+        <h2>12,500</h2>
+        <p>Sample Energy Saved (kWh)</p>
+    </div>
+
+    <div class="community-stat">
+        <span>🌍</span>
+        <h2>8,200</h2>
+        <p>Sample CO₂ Reduction (kg)</p>
+    </div>
+
+</section>
+
+<!-- ABOUT COMMUNITY -->
+<section class="community-section">
+
+    <div class="community-heading">
+        <span class="section-tag">OUR MISSION</span>
+        <h2>Growing Through Collaboration</h2>
+
+        <p>
+            A strong community can make renewable energy
+            more accessible through shared knowledge,
+            local initiatives and collective participation.
+        </p>
+    </div>
+
+    <div class="community-grid">
+
+        <div class="community-card">
+            <div class="community-card-content">
+                <span class="energy-icon">🤝</span>
+                <h3>Connect People</h3>
+                <p>
+                    Bring together students, families,
+                    farmers and renewable energy enthusiasts.
+                </p>
+            </div>
+        </div>
+
+        <div class="community-card">
+            <div class="community-card-content">
+                <span class="energy-icon">💡</span>
+                <h3>Share Knowledge</h3>
+                <p>
+                    Exchange clean energy ideas, experiences
+                    and sustainable practices.
+                </p>
+            </div>
+        </div>
+
+        <div class="community-card">
+            <div class="community-card-content">
+                <span class="energy-icon">🌿</span>
+                <h3>Create Impact</h3>
+                <p>
+                    Support renewable energy projects
+                    and environmental awareness activities.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- COMMUNITY PROJECTS -->
+<section class="community-section" id="projects">
+
+    <div class="community-heading">
+
+        <span class="section-tag">COMMUNITY INITIATIVES</span>
+
+        <h2>Featured Green Projects</h2>
+
+        <p>
+            Explore sample renewable energy projects
+            designed to inspire community participation.
+        </p>
+
+    </div>
+
+    <div class="community-grid">
+
+        <article class="community-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800"
+                alt="Community rooftop solar project">
+
+            <div class="community-card-content">
+
+                <span class="community-tag">SOLAR ENERGY</span>
+
+                <h3>Community Solar Initiative</h3>
+
+                <p>
+                    Promote rooftop solar adoption in
+                    residential communities.
+                </p>
+
+                <div class="project-progress">
+                    <div style="width:75%"></div>
+                </div>
+
+                <div class="project-percentage">
+                    75% Sample Progress
+                </div>
+
+                <button class="community-button"
+                    onclick="joinProject(this, 'Community Solar Initiative')">
+                    Join Project
+                </button>
+
+            </div>
+        </article>
+
+        <article class="community-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=800"
+                alt="Community wind energy project">
+
+            <div class="community-card-content">
+
+                <span class="community-tag">WIND ENERGY</span>
+
+                <h3>Wind Energy Awareness</h3>
+
+                <p>
+                    Educate communities about wind power
+                    and sustainable electricity.
+                </p>
+
+                <div class="project-progress">
+                    <div style="width:60%"></div>
+                </div>
+
+                <div class="project-percentage">
+                    60% Sample Progress
+                </div>
+
+                <button class="community-button"
+                    onclick="joinProject(this, 'Wind Energy Awareness')">
+                    Join Project
+                </button>
+
+            </div>
+        </article>
+
+        <article class="community-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800"
+                alt="Environmental conservation project">
+
+            <div class="community-card-content">
+
+                <span class="community-tag">ENVIRONMENT</span>
+
+                <h3>Green Village Development</h3>
+
+                <p>
+                    Encourage sustainable living and
+                    renewable energy awareness in villages.
+                </p>
+
+                <div class="project-progress">
+                    <div style="width:85%"></div>
+                </div>
+
+                <div class="project-percentage">
+                    85% Sample Progress
+                </div>
+
+                <button class="community-button"
+                    onclick="joinProject(this, 'Green Village Development')">
+                    Join Project
+                </button>
+
+            </div>
+        </article>
+
+    </div>
+
+</section>
+
+<!-- MEMBERS -->
+<section class="community-section">
+
+    <div class="community-heading">
+
+        <span class="section-tag">OUR PEOPLE</span>
+
+        <h2>Community Members</h2>
+
+        <p>
+            A sample member directory representing
+            different renewable energy interests.
+        </p>
+
+    </div>
+
+    <div class="member-grid">
+
+        <div class="member-card">
+            <div class="member-avatar">👨‍🎓</div>
+            <h3>Energy Student</h3>
+            <p>Solar Energy Enthusiast</p>
+        </div>
+
+        <div class="member-card">
+            <div class="member-avatar">👩‍🔬</div>
+            <h3>Research Member</h3>
+            <p>Clean Energy Research</p>
+        </div>
+
+        <div class="member-card">
+            <div class="member-avatar">👨‍🌾</div>
+            <h3>Farmer Member</h3>
+            <p>Sustainable Agriculture</p>
+        </div>
+
+        <div class="member-card">
+            <div class="member-avatar">👩‍💻</div>
+            <h3>Technology Member</h3>
+            <p>Green Technology</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EVENTS -->
+<section class="community-section">
+
+    <div class="community-heading">
+
+        <span class="section-tag">COMMUNITY ACTIVITIES</span>
+
+        <h2>Events and Announcements</h2>
+
+        <p>
+            Sample upcoming community activities
+            to encourage participation and awareness.
+        </p>
+
+    </div>
+
+    <div class="event-list">
+
+        <div class="event-card">
+
+            <div class="event-date">
+                <div>15</div>
+                <small>JAN</small>
+            </div>
+
+            <div class="event-info">
+                <h3>Renewable Energy Awareness Workshop</h3>
+                <p>Online Learning Session | Community Education</p>
+            </div>
+
+            <span class="community-tag">Workshop</span>
+
+        </div>
+
+        <div class="event-card">
+
+            <div class="event-date">
+                <div>22</div>
+                <small>JAN</small>
+            </div>
+
+            <div class="event-info">
+                <h3>Solar Energy Awareness Campaign</h3>
+                <p>Community Activity | Solar Education</p>
+            </div>
+
+            <span class="community-tag">Campaign</span>
+
+        </div>
+
+        <div class="event-card">
+
+            <div class="event-date">
+                <div>30</div>
+                <small>JAN</small>
+            </div>
+
+            <div class="event-info">
+                <h3>Green Village Development Discussion</h3>
+                <p>Online Discussion | Sustainable Communities</p>
+            </div>
+
+            <span class="community-tag">Discussion</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- JOIN COMMUNITY -->
+<section class="community-cta">
+
+    <h2>Become Part of the Green Movement</h2>
+
+    <p>
+        Join our renewable energy community.
+        Share your ideas and help create a sustainable future.
+    </p>
+
+    <a href="register.html" class="community-button">
+        Join GREENCONNECT →
+    </a>
+
+    <div class="community-message" id="communityMessage"></div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <h2>🌱 GREENCONNECT</h2>
+
+        <p>
+            Empowering Communities, Building a Sustainable Future.
+        </p>
+
+        <div class="footer-links">
+            <a href="../index.html">Home</a>
+            <a href="awareness.html">Awareness</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="schemes.html">Schemes</a>
+            <a href="community.html">Community</a>
+            <a href="login.html">Login</a>
+        </div>
+
+        <p class="copyright">
+            © 2026 GREENCONNECT. All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+<!-- INTERACTIONS -->
+<script>
+
+function joinProject(button, projectName) {
+
+    const joined = button.dataset.joined === "true";
+
+    if (joined) {
+        button.dataset.joined = "false";
+        button.textContent = "Join Project";
+        alert("You left: " + projectName);
+    } else {
+        button.dataset.joined = "true";
+        button.textContent = "Joined ✓";
+        alert("Demo: You joined " + projectName +
+              ". Full membership will be enabled after backend integration.");
+    }
+
+}
+
+</script>
+
+</body>
+</html>

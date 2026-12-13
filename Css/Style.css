@@ -1,0 +1,1081 @@
+
+/* ==========================================================
+   GREENCONNECT 3.0
+   MAIN WEBSITE DESIGN SYSTEM
+   Theme: Modern Renewable Energy | Forest Green | White
+========================================================== */
+
+
+/* ==========================================================
+   01. GLOBAL VARIABLES
+========================================================== */
+
+:root {
+    --primary: #176b45;
+    --primary-dark: #104c32;
+    --primary-light: #e7f5ec;
+    --secondary: #24a568;
+
+    --accent: #b9e769;
+    --accent-dark: #83bd3e;
+
+    --white: #ffffff;
+    --background: #f6faf7;
+    --surface: #ffffff;
+
+    --text-dark: #173b2b;
+    --text-main: #365747;
+    --text-muted: #718477;
+
+    --border: #e4eee7;
+
+    --success: #20a464;
+    --warning: #e8a32b;
+    --danger: #e05b55;
+
+    --shadow-sm: 0 4px 14px rgba(20, 75, 48, 0.06);
+    --shadow-md: 0 12px 30px rgba(20, 75, 48, 0.09);
+    --shadow-lg: 0 22px 55px rgba(20, 75, 48, 0.13);
+
+    --radius-sm: 10px;
+    --radius-md: 18px;
+    --radius-lg: 26px;
+    --radius-xl: 36px;
+
+    --transition: all 0.3s ease;
+}
+
+
+/* ==========================================================
+   02. RESET AND BASE DESIGN
+========================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+html {
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text-dark);
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+body,
+button,
+input,
+textarea,
+select {
+    font-family: 'Inter', sans-serif;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+ul {
+    list-style: none;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* ==========================================================
+   03. COMMON COMPONENTS
+========================================================== */
+
+.container {
+    width: min(1180px, 90%);
+    margin: 0 auto;
+}
+
+.section-padding {
+    padding: 100px 0;
+}
+
+.text-green {
+    color: var(--primary);
+}
+
+.section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 8px 15px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.section-label::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--secondary);
+}
+
+h1,
+h2,
+h3,
+h4 {
+    color: var(--text-dark);
+    line-height: 1.2;
+}
+
+p {
+    color: var(--text-muted);
+}
+
+
+/* ==========================================================
+   04. PAGE LOADER
+========================================================== */
+
+.page-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--white);
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.page-loader.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loader-content {
+    text-align: center;
+}
+
+.loader-logo {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary);
+    color: var(--white);
+    border-radius: 20px;
+    font-size: 28px;
+    animation: loaderPulse 1.5s infinite;
+}
+
+.loader-line {
+    width: 160px;
+    height: 5px;
+    background: var(--primary-light);
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 18px auto 0;
+}
+
+.loader-line::after {
+    content: "";
+    display: block;
+    width: 45%;
+    height: 100%;
+    background: var(--secondary);
+    border-radius: 20px;
+    animation: loaderProgress 1.2s infinite ease-in-out;
+}
+
+@keyframes loaderPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+@keyframes loaderProgress {
+    0% {
+        transform: translateX(-120%);
+    }
+    100% {
+        transform: translateX(230%);
+    }
+}
+
+
+/* ==========================================================
+   05. ANNOUNCEMENT BAR
+========================================================== */
+
+.announcement-bar {
+    background: var(--primary-dark);
+    color: var(--white);
+    padding: 9px 0;
+    font-size: 12px;
+}
+
+.announcement-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    text-align: center;
+}
+
+.announcement-content p {
+    color: rgba(255,255,255,0.9);
+}
+
+.announcement-content i {
+    color: var(--accent);
+}
+
+
+/* ==========================================================
+   06. HEADER AND NAVIGATION
+========================================================== */
+
+.header {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    flex-shrink: 0;
+}
+
+.brand-icon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--primary);
+    color: var(--white);
+    border-radius: 14px;
+    font-size: 21px;
+    box-shadow: 0 5px 14px rgba(23,107,69,0.2);
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-name {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: -0.7px;
+    color: var(--primary-dark);
+    line-height: 1.2;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.nav-link {
+    font-size: 13px;
+    font-weight: 650;
+    color: var(--text-main);
+    transition: var(--transition);
+    position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary);
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 0;
+    height: 2px;
+    background: var(--secondary);
+    transition: var(--transition);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.menu-toggle {
+    display: none;
+    width: 43px;
+    height: 43px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 12px;
+    font-size: 20px;
+}
+
+
+/* ==========================================================
+   07. BUTTON SYSTEM
+========================================================== */
+
+.btn-primary,
+.btn-secondary,
+.btn-outline {
+    min-height: 48px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 23px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 750;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    color: var(--white);
+    background: var(--primary);
+    box-shadow: 0 7px 18px rgba(23,107,69,0.18);
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(23,107,69,0.23);
+}
+
+.btn-secondary {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.btn-secondary:hover {
+    background: #d9efdf;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+}
+
+.btn-outline:hover {
+    color: var(--white);
+    background: var(--primary);
+}
+
+
+/* ==========================================================
+   08. HERO SECTION
+========================================================== */
+
+.hero-section {
+    min-height: 660px;
+    position: relative;
+    overflow: hidden;
+    padding: 95px 0 105px;
+    background:
+        radial-gradient(circle at 85% 15%, #e6f5e9 0, transparent 30%),
+        linear-gradient(120deg, #ffffff 0%, #f2faf4 100%);
+}
+
+.hero-background-circle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.circle-one {
+    width: 350px;
+    height: 350px;
+    top: -170px;
+    right: 15%;
+    background: rgba(185,231,105,0.12);
+}
+
+.circle-two {
+    width: 250px;
+    height: 250px;
+    bottom: -150px;
+    left: -100px;
+    background: rgba(36,165,104,0.08);
+}
+
+.hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 15px;
+    border: 1px solid #dceee0;
+    border-radius: 50px;
+    background: rgba(255,255,255,0.8);
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    margin-bottom: 26px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 0 4px rgba(32,164,100,0.12);
+}
+
+.hero-content h1 {
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 900;
+    letter-spacing: -2.7px;
+    line-height: 1.1;
+    margin-bottom: 24px;
+}
+
+.hero-highlight {
+    color: var(--primary);
+    position: relative;
+}
+
+.hero-description {
+    max-width: 520px;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 32px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 34px;
+}
+
+.hero-trust {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+}
+
+.trust-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.trust-icon {
+    color: var(--secondary);
+    font-size: 15px;
+}
+
+
+/* ==========================================================
+   09. HERO IMAGE AND FLOATING CARDS
+========================================================== */
+
+.hero-visual {
+    position: relative;
+    padding: 12px;
+}
+
+.hero-image-wrapper {
+    position: relative;
+    height: 440px;
+    border-radius: 35px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    border: 8px solid var(--white);
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+}
+
+.hero-image-wrapper:hover .hero-image {
+    transform: scale(1.06);
+}
+
+.floating-card {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 18px;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 17px;
+    box-shadow: var(--shadow-md);
+    animation: floatCard 4s ease-in-out infinite;
+}
+
+.solar-card {
+    top: 50px;
+    left: -35px;
+}
+
+.environment-card {
+    bottom: 50px;
+    right: -35px;
+    animation-delay: 1s;
+}
+
+.floating-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 13px;
+    font-size: 19px;
+}
+
+.solar-icon {
+    color: #c78c19;
+    background: #fff4d9;
+}
+
+.environment-icon {
+    color: var(--primary);
+    background: var(--primary-light);
+}
+
+.floating-card strong {
+    display: block;
+    font-size: 16px;
+    color: var(--text-dark);
+}
+
+.floating-card span {
+    display: block;
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.image-caption {
+    position: absolute;
+    bottom: 28px;
+    left: 30px;
+    right: 30px;
+    padding: 14px 18px;
+    background: rgba(16,76,50,0.86);
+    backdrop-filter: blur(10px);
+    color: var(--white);
+    border-radius: 13px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+@keyframes floatCard {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+
+/* ==========================================================
+   10. ENERGY HIGHLIGHT SECTION
+========================================================== */
+
+.highlight-section {
+    position: relative;
+    z-index: 3;
+    margin-top: -35px;
+}
+
+.highlight-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--white);
+    padding: 27px 15px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: var(--shadow-md);
+}
+
+.highlight-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+    padding: 10px;
+    border-right: 1px solid var(--border);
+}
+
+.highlight-item:last-child {
+    border-right: none;
+}
+
+.highlight-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 14px;
+    font-size: 20px;
+}
+
+.highlight-item h3 {
+    font-size: 14px;
+    margin-bottom: 3px;
+}
+
+.highlight-item p {
+    font-size: 11px;
+}
+
+
+/* ==========================================================
+   11. ABOUT SECTION
+========================================================== */
+
+.about-section {
+    padding: 115px 0;
+    background: var(--white);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    align-items: center;
+    gap: 75px;
+}
+
+.about-visual {
+    position: relative;
+}
+
+.about-visual img {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    border-radius: 27px;
+    box-shadow: var(--shadow-lg);
+}
+
+.about-image-label {
+    position: absolute;
+    bottom: 25px;
+    left: 25px;
+    right: 25px;
+    background: rgba(255,255,255,0.94);
+    padding: 17px 20px;
+    border-radius: 15px;
+    font-weight: 750;
+    color: var(--primary);
+    box-shadow: var(--shadow-sm);
+}
+
+.about-content h2 {
+    font-size: clamp(30px, 4vw, 43px);
+    letter-spacing: -1.5px;
+    margin-bottom: 22px;
+}
+
+.about-content > p {
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+.about-benefits {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+    margin-bottom: 30px;
+}
+
+.about-benefits li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.about-benefits i {
+    color: var(--success);
+}
+
+
+/* ==========================================================
+   12. PLATFORM SECTION
+========================================================== */
+
+.platform-section {
+    padding: 110px 0;
+    background: var(--background);
+}
+
+.section-heading {
+    max-width: 680px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.section-heading h2 {
+    font-size: clamp(30px, 4vw, 43px);
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    margin-bottom: 17px;
+}
+
+.section-heading p {
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.platform-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 23px;
+}
+
+.platform-card {
+    position: relative;
+    min-height: 240px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.platform-card::before {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    right: -55px;
+    top: -55px;
+    border-radius: 50%;
+    background: var(--primary-light);
+    opacity: 0.6;
+    transition: var(--transition);
+}
+
+.platform-card:hover {
+    transform: translateY(-8px);
+    border-color: #b7dfc4;
+    box-shadow: var(--shadow-md);
+}
+
+.platform-card:hover::before {
+    transform: scale(1.5);
+}
+
+.platform-card-icon {
+    position: relative;
+    z-index: 1;
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 16px;
+    font-size: 23px;
+    margin-bottom: 21px;
+    transition: var(--transition);
+}
+
+.platform-card:hover .platform-card-icon {
+    background: var(--primary);
+    color: var(--white);
+    transform: rotate(-5deg);
+}
+
+.platform-card h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.platform-card p {
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.platform-category {
+    display: inline-flex;
+    padding: 6px 10px;
+    border-radius: 50px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 800;
+    margin-top: auto;
+}
+
+
+/* ==========================================================
+   13. AI TECHNOLOGY SECTION
+========================================================== */
+
+.ai-section {
+    padding: 110px 0;
+    background: var(--white);
+}
+
+.ai-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.ai-content h2 {
+    font-size: clamp(30px, 4vw, 43px);
+    letter-spacing: -1.5px;
+    margin-bottom: 20px;
+}
+
+.ai-content > p {
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 28px;
+}
+
+.ai-benefit {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.ai-benefit > i {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 12px;
+}
+
+.ai-benefit h3 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.ai-benefit p {
+    font-size: 12px;
+}
+
+
+/* ==========================================================
+   14. AI DASHBOARD PREVIEW
+========================================================== */
+
+.ai-dashboard-preview {
+    padding: 28px;
+    background: #f7fbf8;
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    box-shadow: var(--shadow-md);
+}
+
+.ai-preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.ai-preview-header h3 {
+    font-size: 16px;
+}
+
+.ai-status-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    border-radius: 50px;
+    background: #e4f7eb;
+    color: var(--success);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.ai-status-dot::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--success);
+}
+
+.ai-brain-icon {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 19px;
+    background: var(--primary);
+    color: var(--white);
+    font-size: 27px;
+    box-shadow: 0 8px 20px rgba(23,107,69,0.2);
+}
+
+.ai-preview-stat {
+    padding: 17px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 12px;
+}
+
+.ai-preview-stat span {
+    display: block;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 650;
+    margin-bottom: 5px;
+}
+
+.ai-preview-stat strong {
+    color: var(--primary);
+    font-size: 23px;
+}
+
+.ai-preview-footer {
+    padding: 15px;
+    border-radius: 12px;
+    background: #e8f5ec;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.7;
+}
+
+
+/* ==========================================================
+   15. WORKFLOW SECTION
+========================================================== */
+
+.workflow-section {
+    padding: 100px 0;
+    background: var(--background);
+}
+
+.workflow-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.workflow-card {
+    position: relative;
+    background: var(--white);
+    padding: 27px 22px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.workflow-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow-md);
+}
+
+.workflow-number {
+    position: absolute;
+    top: 13p

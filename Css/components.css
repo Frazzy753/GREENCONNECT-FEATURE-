@@ -1,0 +1,1027 @@
+
+/* ==========================================================
+   GREENCONNECT 3.0
+   REUSABLE COMPONENT DESIGN SYSTEM
+   Forms | Cards | Tables | Badges | Alerts | Modals
+========================================================== */
+
+
+/* ==========================================================
+   01. COMPONENT DESIGN VARIABLES
+========================================================== */
+
+:root {
+    --component-primary: #176b45;
+    --component-primary-dark: #104c32;
+    --component-primary-light: #e7f5ec;
+
+    --component-white: #ffffff;
+    --component-bg: #f6faf7;
+
+    --component-text: #173b2b;
+    --component-muted: #718477;
+
+    --component-border: #e4eee7;
+
+    --component-success: #20a464;
+    --component-warning: #e8a32b;
+    --component-danger: #e05b55;
+    --component-info: #3185cf;
+
+    --component-radius: 14px;
+    --component-shadow: 0 8px 25px rgba(20,75,48,0.07);
+}
+
+
+/* ==========================================================
+   02. REUSABLE CARDS
+========================================================== */
+
+.gc-card {
+    background: var(--component-white);
+    border: 1px solid var(--component-border);
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 4px 16px rgba(20,75,48,0.04);
+    transition: all 0.3s ease;
+}
+
+.gc-card:hover {
+    border-color: #b8ddc4;
+    box-shadow: var(--component-shadow);
+}
+
+.gc-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.gc-card-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--component-text);
+}
+
+.gc-card-description {
+    font-size: 12px;
+    color: var(--component-muted);
+    margin-top: 5px;
+    line-height: 1.7;
+}
+
+.gc-card-body {
+    width: 100%;
+}
+
+.gc-card-footer {
+    padding-top: 18px;
+    margin-top: 20px;
+    border-top: 1px solid var(--component-border);
+}
+
+
+/* ==========================================================
+   03. STATISTIC CARDS
+========================================================== */
+
+.gc-stat-card {
+    position: relative;
+    overflow: hidden;
+    padding: 23px;
+    background: var(--component-white);
+    border: 1px solid var(--component-border);
+    border-radius: 18px;
+    transition: all 0.3s ease;
+}
+
+.gc-stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--component-shadow);
+}
+
+.gc-stat-card::after {
+    content: "";
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    right: -40px;
+    top: -40px;
+    border-radius: 50%;
+    background: var(--component-primary-light);
+    opacity: 0.7;
+}
+
+.gc-stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+}
+
+.gc-stat-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: var(--component-primary-light);
+    color: var(--component-primary);
+    font-size: 19px;
+}
+
+.gc-stat-value {
+    display: block;
+    margin-top: 18px;
+    font-size: 27px;
+    font-weight: 900;
+    color: var(--component-text);
+}
+
+.gc-stat-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 650;
+    color: var(--component-muted);
+    margin-top: 5px;
+}
+
+.gc-stat-change {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 13px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.gc-stat-change.positive {
+    color: var(--component-success);
+}
+
+.gc-stat-change.negative {
+    color: var(--component-danger);
+}
+
+
+/* ==========================================================
+   04. FORM COMPONENTS
+========================================================== */
+
+.gc-form {
+    width: 100%;
+}
+
+.gc-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 19px;
+}
+
+.gc-label {
+    font-size: 12px;
+    font-weight: 750;
+    color: var(--component-text);
+}
+
+.gc-input,
+.gc-select,
+.gc-textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 15px;
+    border: 1px solid var(--component-border);
+    border-radius: 11px;
+    outline: none;
+    background: var(--component-white);
+    color: var(--component-text);
+    font-size: 13px;
+    transition: all 0.25s ease;
+}
+
+.gc-input::placeholder,
+.gc-textarea::placeholder {
+    color: #a1b0a6;
+}
+
+.gc-input:focus,
+.gc-select:focus,
+.gc-textarea:focus {
+    border-color: var(--component-primary);
+    box-shadow: 0 0 0 4px rgba(23,107,69,0.09);
+}
+
+.gc-textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.gc-input:disabled,
+.gc-select:disabled,
+.gc-textarea:disabled {
+    background: #f1f5f2;
+    cursor: not-allowed;
+}
+
+.gc-input-error {
+    border-color: var(--component-danger);
+}
+
+.gc-help-text {
+    font-size: 11px;
+    color: var(--component-muted);
+}
+
+.gc-error-text {
+    color: var(--component-danger);
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.gc-success-text {
+    color: var(--component-success);
+    font-size: 11px;
+    font-weight: 650;
+}
+
+
+/* ==========================================================
+   05. INPUT ICON WRAPPER
+========================================================== */
+
+.gc-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.gc-input-wrapper > i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--component-muted);
+    font-size: 14px;
+    pointer-events: none;
+}
+
+.gc-input-wrapper .gc-input {
+    padding-left: 43px;
+}
+
+.gc-input-action {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    color: var(--component-muted);
+    font-size: 13px;
+}
+
+
+/* ==========================================================
+   06. BUTTON COMPONENTS
+========================================================== */
+
+.gc-btn {
+    min-height: 43px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 19px;
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 800;
+    border: 1px solid transparent;
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.gc-btn-primary {
+    color: #ffffff;
+    background: var(--component-primary);
+}
+
+.gc-btn-primary:hover {
+    background: var(--component-primary-dark);
+    transform: translateY(-2px);
+}
+
+.gc-btn-secondary {
+    color: var(--component-primary);
+    background: var(--component-primary-light);
+}
+
+.gc-btn-secondary:hover {
+    background: #d7eddf;
+}
+
+.gc-btn-outline {
+    color: var(--component-primary);
+    background: transparent;
+    border-color: var(--component-primary);
+}
+
+.gc-btn-outline:hover {
+    color: #ffffff;
+    background: var(--component-primary);
+}
+
+.gc-btn-danger {
+    color: #ffffff;
+    background: var(--component-danger);
+}
+
+.gc-btn-danger:hover {
+    background: #c84742;
+}
+
+.gc-btn-light {
+    color: var(--component-text);
+    background: #f2f6f3;
+    border-color: var(--component-border);
+}
+
+.gc-btn-light:hover {
+    background: #e6eee8;
+}
+
+.gc-btn-block {
+    width: 100%;
+}
+
+.gc-btn-sm {
+    min-height: 34px;
+    padding: 7px 12px;
+    font-size: 10px;
+}
+
+.gc-btn-lg {
+    min-height: 52px;
+    padding: 14px 25px;
+    font-size: 14px;
+}
+
+.gc-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* ==========================================================
+   07. STATUS BADGES
+========================================================== */
+
+.gc-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 50px;
+    font-size: 10px;
+    font-weight: 850;
+    white-space: nowrap;
+}
+
+.gc-badge-success {
+    background: #e4f7eb;
+    color: #16834d;
+}
+
+.gc-badge-warning {
+    background: #fff5dc;
+    color: #a87512;
+}
+
+.gc-badge-danger {
+    background: #ffe9e7;
+    color: #c4443f;
+}
+
+.gc-badge-info {
+    background: #e7f2fc;
+    color: #2876b9;
+}
+
+.gc-badge-neutral {
+    background: #edf1ee;
+    color: #627568;
+}
+
+.gc-badge-primary {
+    background: var(--component-primary-light);
+    color: var(--component-primary);
+}
+
+
+/* ==========================================================
+   08. ALERT COMPONENTS
+========================================================== */
+
+.gc-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 16px 18px;
+    margin-bottom: 15px;
+    border-radius: 13px;
+    border: 1px solid transparent;
+}
+
+.gc-alert > i {
+    font-size: 17px;
+    margin-top: 2px;
+}
+
+.gc-alert-content {
+    flex: 1;
+}
+
+.gc-alert-content strong {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.gc-alert-content p {
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.gc-alert-success {
+    background: #ecf9f0;
+    border-color: #ccebd7;
+    color: #187a48;
+}
+
+.gc-alert-warning {
+    background: #fff8e8;
+    border-color: #f4e4b9;
+    color: #987018;
+}
+
+.gc-alert-danger {
+    background: #fff0ef;
+    border-color: #f3d0cd;
+    color: #bb4540;
+}
+
+.gc-alert-info {
+    background: #edf6ff;
+    border-color: #cfe4f8;
+    color: #286fa9;
+}
+
+
+/* ==========================================================
+   09. PROGRESS BAR
+========================================================== */
+
+.gc-progress {
+    width: 100%;
+    height: 9px;
+    overflow: hidden;
+    background: #e8f0ea;
+    border-radius: 50px;
+}
+
+.gc-progress-bar {
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    background: var(--component-primary);
+    transition: width 0.6s ease;
+}
+
+.gc-progress-green {
+    background: #24a568;
+}
+
+.gc-progress-blue {
+    background: #3185cf;
+}
+
+.gc-progress-orange {
+    background: #e8a32b;
+}
+
+.gc-progress-red {
+    background: #e05b55;
+}
+
+.gc-progress-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 9px;
+    font-size: 11px;
+    font-weight: 750;
+    color: var(--component-muted);
+}
+
+
+/* ==========================================================
+   10. TABLE COMPONENTS
+========================================================== */
+
+.gc-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--component-border);
+    border-radius: 15px;
+    background: var(--component-white);
+}
+
+.gc-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.gc-table th {
+    padding: 15px 17px;
+    text-align: left;
+    background: #f5faf6;
+    color: var(--component-text);
+    font-size: 11px;
+    font-weight: 850;
+    border-bottom: 1px solid var(--component-border);
+}
+
+.gc-table td {
+    padding: 15px 17px;
+    color: var(--component-muted);
+    font-size: 12px;
+    border-bottom: 1px solid var(--component-border);
+}
+
+.gc-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.gc-table tbody tr:hover {
+    background: #f8fcf9;
+}
+
+
+/* ==========================================================
+   11. TABS COMPONENT
+========================================================== */
+
+.gc-tabs {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px;
+    background: #eef5f0;
+    border-radius: 12px;
+    overflow-x: auto;
+}
+
+.gc-tab {
+    flex: 1;
+    min-height: 38px;
+    padding: 9px 15px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--component-muted);
+    font-size: 11px;
+    font-weight: 750;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.gc-tab.active {
+    background: var(--component-white);
+    color: var(--component-primary);
+    box-shadow: 0 3px 9px rgba(20,75,48,0.08);
+}
+
+.gc-tab-content {
+    display: none;
+    padding-top: 20px;
+}
+
+.gc-tab-content.active {
+    display: block;
+}
+
+
+/* ==========================================================
+   12. MODAL AND POPUP
+========================================================== */
+
+.gc-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(9,35,22,0.58);
+    backdrop-filter: blur(5px);
+}
+
+.gc-modal.active {
+    display: flex;
+}
+
+.gc-modal-content {
+    position: relative;
+    width: min(500px, 100%);
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 30px;
+    border-radius: 20px;
+    background: var(--component-white);
+    box-shadow: 0 20px 65px rgba(0,0,0,0.2);
+    animation: gcModalIn 0.3s ease;
+}
+
+.gc-modal-close {
+    position: absolute;
+    top: 16px;
+    right: 17px;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #f1f5f2;
+    color: var(--component-text);
+    font-size: 17px;
+}
+
+.gc-modal-close:hover {
+    background: #e1eee5;
+}
+
+.gc-modal-title {
+    font-size: 20px;
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+.gc-modal-description {
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+@keyframes gcModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* ==========================================================
+   13. DROPDOWN MENU
+========================================================== */
+
+.gc-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.gc-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 9px);
+    right: 0;
+    z-index: 100;
+    min-width: 190px;
+    padding: 8px;
+    background: var(--component-white);
+    border: 1px solid var(--component-border);
+    border-radius: 13px;
+    box-shadow: var(--component-shadow);
+    display: none;
+}
+
+.gc-dropdown.active .gc-dropdown-menu {
+    display: block;
+}
+
+.gc-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 11px;
+    border-radius: 8px;
+    color: var(--component-text);
+    font-size: 11px;
+    text-align: left;
+    background: transparent;
+    cursor: pointer;
+}
+
+.gc-dropdown-item:hover {
+    background: var(--component-primary-light);
+    color: var(--component-primary);
+}
+
+
+/* ==========================================================
+   14. AVATAR COMPONENTS
+========================================================== */
+
+.gc-avatar {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--component-primary-light);
+    color: var(--component-primary);
+    font-size: 14px;
+    font-weight: 850;
+}
+
+.gc-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gc-avatar-sm {
+    width: 32px;
+    height: 32px;
+    font-size: 11px;
+}
+
+.gc-avatar-lg {
+    width: 58px;
+    height: 58px;
+    font-size: 19px;
+}
+
+
+/* ==========================================================
+   15. NOTIFICATION COMPONENTS
+========================================================== */
+
+.gc-notification {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    background: #f0f6f2;
+    color: var(--component-primary);
+    border-radius: 12px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.gc-notification-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    border: 2px solid #ffffff;
+    border-radius: 50px;
+    background: var(--component-danger);
+    color: #ffffff;
+    font-size: 9px;
+    font-weight: 850;
+}
+
+
+/* ==========================================================
+   16. EMPTY STATE
+========================================================== */
+
+.gc-empty-state {
+    width: 100%;
+    padding: 45px 20px;
+    text-align: center;
+    background: var(--component-white);
+    border: 1px dashed #cddfd2;
+    border-radius: 16px;
+}
+
+.gc-empty-icon {
+    width: 62px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 17px;
+    background: var(--component-primary-light);
+    color: var(--component-primary);
+    border-radius: 18px;
+    font-size: 25px;
+}
+
+.gc-empty-state h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.gc-empty-state p {
+    font-size: 12px;
+    line-height: 1.8;
+    max-width: 380px;
+    margin: 0 auto 20px;
+}
+
+
+/* ==========================================================
+   17. LOADING SPINNER
+========================================================== */
+
+.gc-spinner {
+    width: 30px;
+    height: 30px;
+    border: 3px solid #dcece1;
+    border-top-color: var(--component-primary);
+    border-radius: 50%;
+    animation: gcSpin 0.8s linear infinite;
+}
+
+.gc-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 25px;
+    color: var(--component-muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+@keyframes gcSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ==========================================================
+   18. CHECKBOX AND RADIO COMPONENTS
+========================================================== */
+
+.gc-check-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    color: var(--component-text);
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.gc-check-row input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--component-primary);
+    cursor: pointer;
+}
+
+
+/* ==========================================================
+   19. TOOLTIP
+========================================================== */
+
+.gc-tooltip {
+    position: relative;
+    display: inline-flex;
+}
+
+.gc-tooltip-text {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 10px);
+    z-index: 200;
+    width: max-content;
+    max-width: 200px;
+    padding: 8px 11px;
+    border-radius: 8px;
+    background: #173b2b;
+    color: #ffffff;
+    font-size: 10px;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-50%) translateY(5px);
+    transition: all 0.2s ease;
+}
+
+.gc-tooltip:hover .gc-tooltip-text {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+
+/* ==========================================================
+   20. SEARCH COMPONENT
+========================================================== */
+
+.gc-search {
+    position: relative;
+    width: 100%;
+    max-width: 350px;
+}
+
+.gc-search input {
+    width: 100%;
+    min-height: 45px;
+    padding: 12px 15px 12px 43px;
+    border: 1px solid var(--component-border);
+    border-radius: 11px;
+    background: #ffffff;
+    outline: none;
+    font-size: 12px;
+    color: var(--component-text);
+}
+
+.gc-search i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--component-muted);
+}
+
+.gc-search input:focus {
+    border-color: var(--component-primary);
+    box-shadow: 0 0 0 4px rgba(23,107,69,0.08);
+}
+
+
+/* ==========================================================
+   21. CHART CONTAINER
+========================================================== */
+
+.gc-chart-container {
+    width: 100%;
+    min-height: 280px;
+    padding: 20px;
+    border: 1px solid var(--component-border);
+    border-radius: 17px;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.gc-chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.gc-chart-header h3 {
+    font-size: 15px;
+    font-weight: 850;
+}
+
+.gc-chart-placeholder {
+    min-height: 180px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    background: #f6faf7;
+    color: var(--component-muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+
+/* ==========================================================
+   22. COMMUNITY POST COMPONENT
+========================================================== */
+
+.gc-post {
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid var(--component-border);
+    border

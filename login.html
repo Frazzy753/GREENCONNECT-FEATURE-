@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0B3D2E">
+<meta name="description" content="Sign in to GREENCONNECT, your renewable energy and sustainability community.">
 <title>Login | GREENCONNECT</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,792 +14,108 @@
 
 <style>
 :root {
-  --forest: #0B3D2E;
-  --green: #1E8E3E;
-  --lime: #8BDB45;
-  --light: #EAF7ED;
-  --text: #183D2B;
-  --muted: #7B8E81;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: 'Inter', Arial, sans-serif;
-  color: var(--text);
-  background: #fff;
-}
-
-a {
-  text-decoration: none;
-}
-
-button, input {
-  font-family: inherit;
-}
-
-.page {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-/* MAIN LAYOUT */
-
-.main {
-  flex: 1;
-  min-height: 750px;
-  display: grid;
-  grid-template-columns: 48% 52%;
-  overflow: hidden;
-}
-
-/* LEFT PANEL */
-
-.left {
-  background: linear-gradient(135deg, #ffffff 45%, #e8f7eb);
-  padding: 35px 7%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-}
-
-.left-inner {
-  width: 100%;
-  max-width: 470px;
-}
-
-/* LOGO */
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 35px;
-}
-
-.logo svg {
-  width: 55px;
-  height: 55px;
-  flex-shrink: 0;
-}
-
-.logo-name {
-  font-size: 24px;
-  font-weight: 900;
-  letter-spacing: -1.2px;
-  color: var(--forest);
-}
-
-.logo-name span {
-  color: #46AD61;
-}
-
-.logo-tagline {
-  font-size: 10px;
-  letter-spacing: 1px;
-  color: #657D6C;
-  margin-top: 4px;
-}
-
-/* LOGIN CARD */
-
-.card {
-  width: 100%;
-  padding: 32px;
-  border-radius: 22px;
-  background: white;
-  border: 1px solid #e7f0e9;
-  box-shadow: 0 15px 50px rgba(11, 61, 46, .09);
-}
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 14px;
-  background: #E9F7EC;
-  border-radius: 30px;
-  color: var(--green);
-  font-size: 11px;
-  font-weight: 800;
-  margin-bottom: 20px;
-}
-
-.badge svg {
-  width: 15px;
-  height: 15px;
-}
-
-.heading {
-  font-size: 36px;
-  font-weight: 800;
-  letter-spacing: -1.5px;
-  color: var(--forest);
-  margin-bottom: 10px;
-}
-
-.heading span {
-  color: var(--green);
-}
-
-.description {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
-  margin-bottom: 27px;
-}
-
-/* INPUTS */
-
-.field {
-  margin-bottom: 18px;
-}
-
-.field label {
-  display: block;
-  font-size: 12px;
-  font-weight: 700;
-  margin-bottom: 9px;
-  color: #294B38;
-}
-
-.input-box {
-  height: 53px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 0 14px;
-  background: #FBFDFC;
-  border: 1px solid #DCE9DF;
-  border-radius: 11px;
-  transition: .2s;
-}
-
-.input-box:focus-within {
-  border-color: var(--green);
-  box-shadow: 0 0 0 3px rgba(30,142,62,.09);
-}
-
-.input-box > svg {
-  width: 19px;
-  height: 19px;
-  color: #71917B;
-  flex-shrink: 0;
-}
-
-.input-box input {
-  width: 100%;
-  border: none;
-  outline: none;
-  background: transparent;
-  font-size: 13px;
-  color: var(--forest);
-}
-
-.input-box input::placeholder {
-  color: #A2B0A7;
-}
-
-.eye-button {
-  background: transparent;
-  border: none;
-  color: #688775;
-  cursor: pointer;
-  display: flex;
-}
-
-.eye-button svg {
-  width: 19px;
-  height: 19px;
-}
-
-/* REMEMBER AND FORGOT */
-
-.options {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  margin: 7px 0 22px;
-  font-size: 11px;
-}
-
-.remember {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  color: #64796B;
-  cursor: pointer;
-}
-
-.remember input {
-  accent-color: var(--green);
-}
-
-.forgot {
-  color: var(--green);
-  font-weight: 700;
-}
-
-/* LOGIN BUTTON */
-
-.login-button {
-  width: 100%;
-  height: 53px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  border: none;
-  border-radius: 11px;
-  background: linear-gradient(100deg, #0B6337, #29A75B);
-  color: white;
-  font-size: 14px;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: 0 8px 20px rgba(30,142,62,.2);
-  transition: .2s;
-}
-
-.login-button:hover {
-  transform: translateY(-2px);
-}
-
-.login-button:disabled {
-  opacity: .65;
-  cursor: wait;
-  transform: none;
-}
-
-.login-button svg {
-  width: 18px;
-  height: 18px;
-}
-
-.message {
-  min-height: 18px;
-  margin-top: 10px;
-  font-size: 11px;
-  color: #B23B32;
-}
-
-/* OR DIVIDER */
-
-.divider {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 16px 0;
-  color: #9AABA0;
-  font-size: 10px;
-  font-weight: 700;
-}
-
-.divider::before,
-.divider::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: #E5ECE7;
-}
-
-/* SOCIAL BUTTONS */
-
-.social {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 9px;
-}
-
-.social button {
-  height: 44px;
-  border: 1px solid #DFE9E2;
-  background: white;
-  border-radius: 10px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 6px;
-  color: #344D3C;
-  font-size: 11px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.social button:hover {
-  background: #F0F8F2;
-  border-color: #A8D7B4;
-}
-
-.social svg {
-  width: 18px;
-  height: 18px;
-}
-
-.create-account {
-  text-align: center;
-  margin-top: 23px;
-  color: #84948A;
-  font-size: 12px;
-}
-
-.create-account a {
-  color: var(--green);
-  font-weight: 800;
-}
-
-/* RIGHT NATURE PANEL */
-
-.right {
-  position: relative;
-  min-height: 750px;
-  overflow: hidden;
-  background:
-    linear-gradient(180deg, rgba(3,44,27,.35), rgba(3,35,24,.83)),
-    url("https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1800&q=90")
-    center / cover no-repeat;
-}
-
-/* CURVED GREEN EDGE */
-
-.right::before {
-  content: "";
-  position: absolute;
-  z-index: 3;
-  left: -125px;
-  top: -10%;
-  height: 120%;
-  width: 180px;
-  border-left: 12px solid var(--lime);
-  border-radius: 50%;
-  transform: rotate(5deg);
-  filter: drop-shadow(0 0 8px rgba(139,219,69,.5));
-  pointer-events: none;
-}
-
-/* TOP NAVIGATION */
-
-.top-nav {
-  position: absolute;
-  z-index: 5;
-  top: 28px;
-  right: 7%;
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-
-.top-nav a {
-  color: white;
-  font-size: 12px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.top-nav svg {
-  width: 17px;
-  height: 17px;
-}
-
-/* ECO VISUAL CONTENT */
-
-.eco-content {
-  min-height: 750px;
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 90px 7% 30px;
-}
-
-.eco-label {
-  color: white;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 3px;
-  text-align: center;
-  margin-bottom: 25px;
-}
-
-/* GLOBE */
-
-.scene {
-  position: relative;
-  width: min(370px, 85%);
-  aspect-ratio: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.orbit {
-  position: absolute;
-  inset: 0;
-  border: 1px solid rgba(190,255,202,.45);
-  border-radius: 50%;
-  box-shadow: 0 0 30px rgba(85,255,125,.15);
-}
-
-.orbit::after {
-  content: "";
-  position: absolute;
-  inset: 12%;
-  border: 1px dashed rgba(193,255,202,.35);
-  border-radius: 50%;
-}
-
-.earth {
-  width: 52%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: radial-gradient(circle at 30% 25%, #B4F6D3, #45B982 42%, #08704B 75%, #053C2D);
-  border: 3px solid rgba(255,255,255,.65);
-  box-shadow: 0 0 35px #64EBAA, 0 0 80px rgba(57,255,167,.4), inset -15px -15px 35px rgba(0,30,25,.4);
-}
-
-.earth::before {
-  content: "";
-  position: absolute;
-  width: 65%;
-  height: 65%;
-  border: 1px solid rgba(255,255,255,.4);
-  border-radius: 50%;
-}
-
-.earth::after {
-  content: "";
-  position: absolute;
-  height: 100%;
-  width: 35%;
-  border-left: 1px solid rgba(255,255,255,.4);
-  border-right: 1px solid rgba(255,255,255,.4);
-  border-radius: 50%;
-}
-
-.co2 {
-  position: relative;
-  z-index: 2;
-  padding: 11px 17px;
-  border-radius: 20px;
-  background: rgba(255,255,255,.95);
-  color: #0B7045;
-  font-size: 20px;
-  font-weight: 900;
-  box-shadow: 0 5px 18px rgba(0,0,0,.18);
-}
-
-.arrows {
-  position: absolute;
-  bottom: 7%;
-  display: flex;
-  gap: 17px;
-  color: white;
-  font-size: 25px;
-  text-shadow: 0 0 10px #7BFFA8;
-}
-
-/* ECO ICONS */
-
-.eco-icon {
-  position: absolute;
-  width: 55px;
-  height: 55px;
-  border-radius: 50%;
-  background: linear-gradient(145deg, #35A95C, #0B5838);
-  border: 2px solid white;
-  display: grid;
-  place-items: center;
-  color: white;
-  box-shadow: 0 0 18px rgba(85,255,143,.4);
-}
-
-.eco-icon svg {
-  width: 25px;
-  height: 25px;
-}
-
-.icon-1 { top: 0; left: 42%; }
-.icon-2 { top: 21%; right: -1%; }
-.icon-3 { bottom: 21%; right: -1%; }
-.icon-4 { bottom: 0; left: 42%; }
-.icon-5 { bottom: 21%; left: -1%; }
-.icon-6 { top: 21%; left: -1%; }
-
-/* VISION TEXT */
-
-.vision {
-  text-align: center;
-  color: white;
-  margin-top: 24px;
-}
-
-.vision h2 {
-  font-size: 27px;
-  line-height: 1.35;
-  margin-bottom: 9px;
-  font-weight: 800;
-}
-
-.vision h2 span {
-  color: #9AF56C;
-}
-
-.vision p {
-  font-size: 12px;
-  color: #D6EADF;
-  letter-spacing: .5px;
-}
-
-/* STATS BAR */
-
-.stats {
-  width: 100%;
-  max-width: 550px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  margin-top: 26px;
-  padding: 17px 8px;
-  background: rgba(4,51,35,.9);
-  border: 1px solid rgba(174,255,187,.25);
-  border-radius: 15px;
-  backdrop-filter: blur(12px);
-}
-
-.stat {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 0 7px;
-  border-right: 1px solid rgba(255,255,255,.17);
-}
-
-.stat:last-child {
-  border: none;
-}
-
-.stat svg {
-  width: 23px;
-  height: 23px;
-  color: #A5F27C;
-  flex-shrink: 0;
-}
-
-.stat strong {
-  display: block;
-  color: white;
-  font-size: 10px;
-  line-height: 1.5;
-}
-
-/* FOOTER */
-
-.footer {
-  background: var(--forest);
-  color: #D8E8DC;
-  min-height: 78px;
-  padding: 17px 5%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 18px;
-}
-
-.footer-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.footer-brand svg {
-  width: 35px;
-  height: 35px;
-}
-
-.footer-brand strong {
-  display: block;
-  font-size: 13px;
-  color: white;
-}
-
-.footer-brand small {
-  font-size: 10px;
-  color: #B2D0BB;
-}
-
-.footer-links {
-  display: flex;
-  align-items: center;
-  gap: 17px;
-  flex-wrap: wrap;
-  font-size: 10px;
-}
-
-.footer-links a,
-.footer-social a {
-  color: #D8E8DC;
-}
-
-.footer-social {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.footer-social svg {
-  width: 18px;
-  height: 18px;
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 1000px) {
-  .main {
-    grid-template-columns: 50% 50%;
-  }
-
-  .left {
-    padding: 28px 5%;
-  }
-
-  .card {
-    padding: 25px 21px;
-  }
-
-  .heading {
-    font-size: 32px;
-  }
-
-  .scene {
-    width: min(320px, 85%);
-  }
-}
-
-@media (max-width: 760px) {
-  .main {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .left {
-    padding: 30px 6%;
-  }
-
-  .left-inner {
-    max-width: 480px;
-  }
-
-  .right {
-    min-height: 700px;
-    border-radius: 45px 45px 0 0;
-  }
-
-  .right::before {
-    display: none;
-  }
-
-  .eco-content {
-    min-height: 700px;
-  }
-}
-
-@media (max-width: 480px) {
-  .card {
-    padding: 24px 18px;
-  }
-
-  .heading {
-    font-size: 30px;
-  }
-
-  .logo-name {
-    font-size: 21px;
-  }
-
-  .scene {
-    width: 270px;
-  }
-
-  .eco-icon {
-    width: 46px;
-    height: 46px;
-  }
-
-  .eco-icon svg {
-    width: 21px;
-    height: 21px;
-  }
-
-  .vision h2 {
-    font-size: 22px;
-  }
-
-  .stat {
-    gap: 4px;
-    padding: 0 3px;
-  }
-
-  .stat svg {
-    width: 18px;
-    height: 18px;
-  }
-
-  .stat strong {
-    font-size: 8px;
-  }
-
-  .footer {
-    justify-content: center;
-    text-align: center;
-  }
-
-  .footer-links {
-    justify-content: center;
-    gap: 12px;
-  }
-}
-
-@media (max-width: 350px) {
-  .social {
-    gap: 5px;
-  }
-
-  .social button {
-    font-size: 10px;
-    gap: 3px;
-  }
-}
+  --forest:#0B3D2E;
+  --green:#1E8E3E;
+  --lime:#8BDB45;
+  --light:#EAF7ED;
+  --text:#183D2B;
+  --muted:#7B8E81;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,Arial,sans-serif;color:var(--text);background:#fff}
+a{text-decoration:none}
+button,input{font-family:inherit}
+.page{min-height:100vh;display:flex;flex-direction:column}
+.main{flex:1;min-height:750px;display:grid;grid-template-columns:48% 52%;overflow:hidden}
+.left{background:linear-gradient(135deg,#fff 45%,#e8f7eb);padding:35px 7%;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.left-inner{width:100%;max-width:470px}
+.logo{display:flex;align-items:center;gap:12px;margin-bottom:35px}
+.logo svg{width:55px;height:55px;flex-shrink:0}
+.logo-name{font-size:24px;font-weight:900;letter-spacing:-1.2px;color:var(--forest)}
+.logo-name span{color:#46AD61}
+.logo-tagline{font-size:10px;letter-spacing:1px;color:#657D6C;margin-top:4px}
+.card{width:100%;padding:32px;border-radius:22px;background:white;border:1px solid #e7f0e9;box-shadow:0 15px 50px rgba(11,61,46,.09)}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;background:#E9F7EC;border-radius:30px;color:var(--green);font-size:11px;font-weight:800;margin-bottom:20px}
+.badge svg{width:15px;height:15px}
+.heading{font-size:36px;font-weight:800;letter-spacing:-1.5px;color:var(--forest);margin-bottom:10px}
+.heading span{color:var(--green)}
+.description{color:var(--muted);font-size:13px;line-height:1.8;margin-bottom:27px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:12px;font-weight:700;margin-bottom:9px;color:#294B38}
+.input-box{height:53px;display:flex;align-items:center;gap:12px;padding:0 14px;background:#FBFDFC;border:1px solid #DCE9DF;border-radius:11px;transition:.2s}
+.input-box:focus-within{border-color:var(--green);box-shadow:0 0 0 3px rgba(30,142,62,.09)}
+.input-box>svg{width:19px;height:19px;color:#71917B;flex-shrink:0}
+.input-box input{width:100%;border:none;outline:none;background:transparent;font-size:13px;color:var(--forest)}
+.input-box input::placeholder{color:#A2B0A7}
+.eye-button{background:transparent;border:none;color:#688775;cursor:pointer;display:flex}
+.eye-button svg{width:19px;height:19px}
+.options{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:7px 0 22px;font-size:11px}
+.remember{display:flex;align-items:center;gap:7px;color:#64796B;cursor:pointer}
+.remember input{accent-color:var(--green)}
+.forgot{color:var(--green);font-weight:700}
+.login-button{width:100%;height:53px;display:flex;justify-content:center;align-items:center;gap:10px;border:none;border-radius:11px;background:linear-gradient(100deg,#0B6337,#29A75B);color:white;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(30,142,62,.2);transition:.2s}
+.login-button:hover{transform:translateY(-2px)}
+.login-button:disabled{opacity:.65;cursor:wait;transform:none}
+.login-button svg{width:18px;height:18px}
+.message{min-height:20px;margin-top:10px;font-size:11px;color:#B23B32;line-height:1.5}
+.message.success{color:#168044}
+.divider{display:flex;align-items:center;gap:12px;margin:16px 0;color:#9AABA0;font-size:10px;font-weight:700}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:#E5ECE7}
+.social{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.social button{height:44px;border:1px solid #DFE9E2;background:white;border-radius:10px;display:flex;justify-content:center;align-items:center;gap:6px;color:#344D3C;font-size:11px;font-weight:700;cursor:pointer;transition:.2s}
+.social button:hover{background:#F0F8F2;border-color:#A8D7B4}
+.social svg{width:18px;height:18px}
+.create-account{text-align:center;margin-top:23px;color:#84948A;font-size:12px}
+.create-account a{color:var(--green);font-weight:800}
+.right{position:relative;min-height:750px;overflow:hidden;background:linear-gradient(180deg,rgba(3,44,27,.35),rgba(3,35,24,.83)),url("https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1800&q=90") center/cover no-repeat}
+.right::before{content:"";position:absolute;z-index:3;left:-125px;top:-10%;height:120%;width:180px;border-left:12px solid var(--lime);border-radius:50%;transform:rotate(5deg);filter:drop-shadow(0 0 8px rgba(139,219,69,.5));pointer-events:none}
+.top-nav{position:absolute;z-index:5;top:28px;right:7%;display:flex;align-items:center;gap:24px}
+.top-nav a{color:white;font-size:12px;font-weight:700;display:flex;align-items:center;gap:7px}
+.top-nav svg{width:17px;height:17px}
+.eco-content{min-height:750px;position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:90px 7% 30px}
+.eco-label{color:white;font-size:11px;font-weight:800;letter-spacing:3px;text-align:center;margin-bottom:25px}
+.scene{position:relative;width:min(370px,85%);aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.orbit{position:absolute;inset:0;border:1px solid rgba(190,255,202,.45);border-radius:50%;box-shadow:0 0 30px rgba(85,255,125,.15)}
+.orbit::after{content:"";position:absolute;inset:12%;border:1px dashed rgba(193,255,202,.35);border-radius:50%}
+.earth{width:52%;aspect-ratio:1;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 25%,#B4F6D3,#45B982 42%,#08704B 75%,#053C2D);border:3px solid rgba(255,255,255,.65);box-shadow:0 0 35px #64EBAA,0 0 80px rgba(57,255,167,.4),inset -15px -15px 35px rgba(0,30,25,.4)}
+.earth::before{content:"";position:absolute;width:65%;height:65%;border:1px solid rgba(255,255,255,.4);border-radius:50%}
+.earth::after{content:"";position:absolute;height:100%;width:35%;border-left:1px solid rgba(255,255,255,.4);border-right:1px solid rgba(255,255,255,.4);border-radius:50%}
+.co2{position:relative;z-index:2;padding:11px 17px;border-radius:20px;background:rgba(255,255,255,.95);color:#0B7045;font-size:20px;font-weight:900;box-shadow:0 5px 18px rgba(0,0,0,.18)}
+.arrows{position:absolute;bottom:7%;display:flex;gap:17px;color:white;font-size:25px;text-shadow:0 0 10px #7BFFA8}
+.eco-icon{position:absolute;width:55px;height:55px;border-radius:50%;background:linear-gradient(145deg,#35A95C,#0B5838);border:2px solid white;display:grid;place-items:center;color:white;box-shadow:0 0 18px rgba(85,255,143,.4)}
+.eco-icon svg{width:25px;height:25px}
+.icon-1{top:0;left:42%}.icon-2{top:21%;right:-1%}.icon-3{bottom:21%;right:-1%}.icon-4{bottom:0;left:42%}.icon-5{bottom:21%;left:-1%}.icon-6{top:21%;left:-1%}
+.vision{text-align:center;color:white;margin-top:24px}
+.vision h2{font-size:27px;line-height:1.35;margin-bottom:9px;font-weight:800}
+.vision h2 span{color:#9AF56C}
+.vision p{font-size:12px;color:#D6EADF;letter-spacing:.5px}
+.stats{width:100%;max-width:550px;display:grid;grid-template-columns:repeat(3,1fr);margin-top:26px;padding:17px 8px;background:rgba(4,51,35,.9);border:1px solid rgba(174,255,187,.25);border-radius:15px;backdrop-filter:blur(12px)}
+.stat{display:flex;align-items:center;justify-content:center;gap:8px;padding:0 7px;border-right:1px solid rgba(255,255,255,.17)}
+.stat:last-child{border:none}
+.stat svg{width:23px;height:23px;color:#A5F27C;flex-shrink:0}
+.stat strong{display:block;color:white;font-size:10px;line-height:1.5}
+.footer{background:var(--forest);color:#D8E8DC;min-height:78px;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px}
+.footer-brand{display:flex;align-items:center;gap:10px}
+.footer-brand svg{width:35px;height:35px}
+.footer-brand strong{display:block;font-size:13px;color:white}
+.footer-brand small{font-size:10px;color:#B2D0BB}
+.footer-links{display:flex;align-items:center;gap:17px;flex-wrap:wrap;font-size:10px}
+.footer-links a,.footer-social a{color:#D8E8DC}
+.footer-social{display:flex;align-items:center;gap:14px}
+.footer-social svg{width:18px;height:18px}
+@media(max-width:1000px){.main{grid-template-columns:50% 50%}.left{padding:28px 5%}.card{padding:25px 21px}.heading{font-size:32px}.scene{width:min(320px,85%)}}
+@media(max-width:760px){.main{display:flex;flex-direction:column}.left{padding:30px 6%}.left-inner{max-width:480px}.right{min-height:700px;border-radius:45px 45px 0 0}.right::before{display:none}.eco-content{min-height:700px}}
+@media(max-width:480px){.card{padding:24px 18px}.heading{font-size:30px}.logo-name{font-size:21px}.scene{width:270px}.eco-icon{width:46px;height:46px}.eco-icon svg{width:21px;height:21px}.vision h2{font-size:22px}.stat{gap:4px;padding:0 3px}.stat svg{width:18px;height:18px}.stat strong{font-size:8px}.footer{justify-content:center;text-align:center}.footer-links{justify-content:center;gap:12px}}
+@media(max-width:350px){.social{gap:5px}.social button{font-size:10px;gap:3px}}
 </style>
 </head>
 
 <body>
-
 <div class="page">
-
 <main class="main">
-
-<!-- LOGIN LEFT PANEL -->
 
 <section class="left">
 <div class="left-inner">
-
-<!-- LOGO -->
 
 <div class="logo">
 <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -808,17 +126,13 @@ button, input {
 <path d="M34 16C37 11 42 7 49 5" stroke="#0B6337" stroke-width="2.5" stroke-linecap="round"/>
 <circle cx="31" cy="34" r="25" stroke="#0B6337" stroke-width="2"/>
 </svg>
-
 <div>
 <div class="logo-name">GREEN<span>CONNECT</span></div>
 <div class="logo-tagline">Connect • Learn • Sustain</div>
 </div>
 </div>
 
-<!-- LOGIN CARD -->
-
 <div class="card">
-
 <div class="badge">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 <path d="M20 4C11 4 5 8 5 15c0 3 2 5 5 5 7 0 10-7 10-16Z"/>
@@ -828,49 +142,28 @@ Welcome to GREENCONNECT
 </div>
 
 <h1 class="heading">Welcome <span>Back!</span></h1>
-
-<p class="description">
-Sign in to continue your journey towards a sustainable future.
-</p>
+<p class="description">Sign in to continue your journey towards a sustainable future.</p>
 
 <form id="loginForm">
-
 <div class="field">
 <label for="loginEmail">Email or Username</label>
-
 <div class="input-box">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
 <rect x="3" y="5" width="18" height="14" rx="2"/>
 <path d="m3 7 9 6 9-6"/>
 </svg>
-
-<input
-type="text"
-id="loginEmail"
-name="email"
-placeholder="Enter your email or username"
-autocomplete="username"
-required>
+<input type="text" id="loginEmail" name="email" placeholder="Enter your email or username" autocomplete="username" required>
 </div>
 </div>
 
 <div class="field">
 <label for="loginPassword">Password</label>
-
 <div class="input-box">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
 <rect x="4" y="10" width="16" height="11" rx="2"/>
 <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
 </svg>
-
-<input
-type="password"
-id="loginPassword"
-name="password"
-placeholder="Enter your password"
-autocomplete="current-password"
-required>
-
+<input type="password" id="loginPassword" name="password" placeholder="Enter your password" autocomplete="current-password" required>
 <button type="button" class="eye-button" id="togglePassword" aria-label="Show password">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
 <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
@@ -881,159 +174,49 @@ required>
 </div>
 
 <div class="options">
-<label class="remember">
-<input type="checkbox" id="rememberMe" name="remember">
-Remember me
-</label>
-
+<label class="remember"><input type="checkbox" id="rememberMe" name="remember">Remember me</label>
 <a class="forgot" href="#" id="forgotPassword">Forgot Password?</a>
 </div>
 
 <button type="submit" class="login-button" id="loginSubmit">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-<path d="M10 17l5-5-5-5M15 12H3"/>
-<path d="M13 4h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/>
-</svg>
 Login
 </button>
-
 <p class="message" id="authMessage" role="status" aria-live="polite"></p>
-
 </form>
 
 <div class="divider">OR</div>
 
-<!-- SOCIAL LOGIN -->
-
 <div class="social">
-
-<button type="button" data-auth-provider="google" aria-label="Continue with Google">
-<svg viewBox="0 0 48 48">
-<path fill="#FFC107" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.7c3.9-3.6 6-8.9 6-15Z"/>
-<path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.7-5.1c-1.9 1.3-4.2 2-6.8 2-5.2 0-9.6-3.5-11.2-8.2H5.9v5.3A20 20 0 0 0 24 44Z"/>
-<path fill="#EA4335" d="M12.8 27.8a12 12 0 0 1 0-7.6v-5.3H5.9a20 20 0 0 0 0 18.2l6.9-5.3Z"/>
-<path fill="#4285F4" d="M24 12.1c3 0 5.6 1 7.7 3.1l5.8-5.8C34 5.9 29.5 4 24 4A20 20 0 0 0 5.9 14.9l6.9 5.3c1.6-4.7 6-8.1 11.2-8.1Z"/>
-</svg>
-Google
-</button>
-
-<button type="button" data-auth-provider="apple" aria-label="Continue with Apple">
-<svg viewBox="0 0 24 24" fill="currentColor">
-<path d="M16.4 12.8c0-2 1.6-3 1.7-3.1-.9-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.3.7-2.9.7-.6 0-1.5-.7-2.5-.7-1.3 0-2.5.8-3.2 2-1.4 2.4-.4 6 1 8 .7 1 1.4 2.1 2.4 2.1 1 0 1.4-.6 2.6-.6 1.2 0 1.6.6 2.6.6s1.7-1 2.3-2c.7-1.1 1-2.2 1-2.2s-2.1-.8-2.1-3.2ZM14.5 6.8c.5-.7.9-1.7.8-2.7-.9 0-2 .6-2.6 1.3-.6.7-1 1.6-.9 2.6 1 .1 2-.5 2.7-1.2Z"/>
-</svg>
-Apple
-</button>
-
-<button type="button" data-auth-provider="github" aria-label="Continue with GitHub">
-<svg viewBox="0 0 24 24" fill="currentColor">
-<path d="M12 .8a11.2 11.2 0 0 0-3.5 21.8c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 .1.8 2.2 3.4 1.6.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.3.8 1 .8 2v3c0 .3.2.7.8.6A11.2 11.2 0 0 0 12 .8Z"/>
-</svg>
-GitHub
-</button>
-
+<button type="button" data-auth-provider="google">Google</button>
+<button type="button" data-auth-provider="apple">Apple</button>
+<button type="button" data-auth-provider="github">GitHub</button>
 </div>
 
-<p class="create-account">
-Don't have an account?
-<a href="register.html">Create Account</a>
-</p>
-
+<p class="create-account">Don't have an account? <a href="register.html">Create Account</a></p>
 </div>
 </div>
 </section>
 
-<!-- RIGHT PANEL -->
-
 <section class="right">
-
 <nav class="top-nav">
-<a href="index.html">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1Z"/>
-</svg>
-Home
-</a>
-
+<a href="index.html">⌂ Home</a>
 <a href="index.html">← Back to Website</a>
 </nav>
 
 <div class="eco-content">
-
 <div class="eco-label">A BETTER PLANET STARTS WITH US</div>
 
 <div class="scene">
-
 <div class="orbit"></div>
+<div class="earth"><div class="co2">CO₂</div></div>
+<div class="arrows"><span>↓</span><span>↓</span><span>↓</span></div>
 
-<div class="earth">
-<div class="co2">CO₂</div>
-</div>
-
-<div class="arrows">
-<span>↓</span>
-<span>↓</span>
-<span>↓</span>
-</div>
-
-<!-- PLANT -->
-
-<div class="eco-icon icon-1">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<path d="M12 21v-9"/>
-<path d="M12 15c-6 0-8-4-8-9 6 0 10 2 10 8"/>
-<path d="M12 12c0-5 3-8 9-8 0 5-2 9-9 10"/>
-</svg>
-</div>
-
-<!-- FACTORY -->
-
-<div class="eco-icon icon-2">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<path d="M3 21V10l6 3V9l6 4V7l6 3v11Z"/>
-<path d="M7 17h2m3 0h2m3 0h2"/>
-</svg>
-</div>
-
-<!-- ELECTRIC CAR -->
-
-<div class="eco-icon icon-3">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<path d="M3 15l2-6h14l2 6v4H3Z"/>
-<path d="m6 9 2-4h8l2 4"/>
-<circle cx="7" cy="17" r="1.5"/>
-<circle cx="17" cy="17" r="1.5"/>
-</svg>
-</div>
-
-<!-- RECYCLING -->
-
-<div class="eco-icon icon-4">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<path d="m8 4 3-2 3 5m0 0 2-1-1 4"/>
-<path d="m19 12 3 2-3 5m0 0-5 1 2-4"/>
-<path d="m7 18-4-2 4-1m-4 1 1-5 2 4"/>
-</svg>
-</div>
-
-<!-- SOLAR PANEL -->
-
-<div class="eco-icon icon-5">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<path d="m4 5 16 0 2 10H2Z"/>
-<path d="M8 5 7 15m5-10v10m5-10 1 10"/>
-<path d="M12 15v4m-5 2h10"/>
-</svg>
-</div>
-
-<!-- INFINITY LEAF -->
-
-<div class="eco-icon icon-6">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<path d="M12 12c-4-7-10-5-10 0s6 7 10 0 10-7 10 0-6 7-10 0Z"/>
-<path d="M12 12c2-3 4-5 7-6"/>
-</svg>
-</div>
-
+<div class="eco-icon icon-1">🌱</div>
+<div class="eco-icon icon-2">🏭</div>
+<div class="eco-icon icon-3">🚗</div>
+<div class="eco-icon icon-4">♻️</div>
+<div class="eco-icon icon-5">☀️</div>
+<div class="eco-icon icon-6">🍃</div>
 </div>
 
 <div class="vision">
@@ -1042,104 +225,51 @@ Home
 </div>
 
 <div class="stats">
-
-<div class="stat">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<circle cx="12" cy="12" r="10"/>
-<path d="M12 6v6l4 2"/>
-</svg>
-<strong>100%<br>Renewable Focus</strong>
-</div>
-
-<div class="stat">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<circle cx="9" cy="8" r="3"/>
-<path d="M3 20v-2a6 6 0 0 1 12 0v2"/>
-<path d="M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v1"/>
-</svg>
-<strong>Growing<br>Community</strong>
-</div>
-
-<div class="stat">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
-<path d="m8 12 3 3 5-6"/>
-</svg>
-<strong>Sustainable<br>Impact</strong>
-</div>
-
+<div class="stat"><strong>100%<br>Renewable Focus</strong></div>
+<div class="stat"><strong>Growing<br>Community</strong></div>
+<div class="stat"><strong>Sustainable<br>Impact</strong></div>
 </div>
 </div>
 </section>
-
 </main>
 
-<!-- FOOTER -->
-
 <footer class="footer">
-
 <div class="footer-brand">
-<svg viewBox="0 0 64 64" fill="none">
-<circle cx="31" cy="34" r="25" fill="#42B866"/>
-<path d="M12 30c6-7 13-7 18-4l4 7-6 5-2 11-7-4-2-9Z" fill="#C3F39A"/>
-<path d="M34 6c6-7 16-5 20 1-6 8-14 11-21 8Z" fill="#A5E86B"/>
-</svg>
-<div>
 <strong>GREENCONNECT</strong>
 <small>Connect • Learn • Sustain</small>
 </div>
-</div>
 
-  <div class="footer-links">
-  <a href="privacy.html">Privacy Policy</a>
-  <a href="terms.html">Terms & Conditions</a>
-  <a href="contact.html">Contact Us</a>
+<div class="footer-links">
+<a href="index.html">Home</a>
+<a href="register.html">Register</a>
+<a href="privacy.html">Privacy</a>
+<a href="index.html">About</a>
 </div>
 
 <div class="footer-social">
-  <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-    <svg viewBox="0 0 24 24" fill="currentColor">
-      <path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.3 0-1.3-.1-2.4-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.5v3.1h2.7v8Z"/>
-    </svg>
-  </a>
-
-  <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-    <svg viewBox="0 0 24 24" fill="currentColor">
-      <path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.3V8.7l5.8 3.3Z"/>
-    </svg>
-  </a>
-
-  <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <rect x="3" y="3" width="18" height="18" rx="5"/>
-      <circle cx="12" cy="12" r="4"/>
-      <circle cx="18" cy="6" r="1" fill="currentColor"/>
-    </svg>
-  </a>
+<a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
 </div>
-
 </footer>
 </div>
 
+<!-- Supabase SDK must load before your project scripts -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase.js"></script>
 <script src="js/auth.js"></script>
 
 <script>
-const togglePassword = document.getElementById("togglePassword");
-const passwordInput = document.getElementById("loginPassword");
+document.addEventListener("DOMContentLoaded", function () {
+    const password = document.getElementById("loginPassword");
+    const toggle = document.getElementById("togglePassword");
 
-if (togglePassword && passwordInput) {
-  togglePassword.addEventListener("click", function () {
-    const isPassword = passwordInput.type === "password";
-    passwordInput.type = isPassword ? "text" : "password";
-    togglePassword.setAttribute(
-      "aria-label",
-      isPassword ? "Hide password" : "Show password"
-    );
-  });
-}
+    if (toggle && password) {
+        toggle.addEventListener("click", function () {
+            const visible = password.type === "text";
+            password.type = visible ? "password" : "text";
+            toggle.setAttribute("aria-label", visible ? "Show password" : "Hide password");
+        });
+    }
+});
 </script>
-
 </body>
 </html>

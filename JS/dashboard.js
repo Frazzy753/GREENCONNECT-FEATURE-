@@ -215,7 +215,152 @@ const GreenDashboard = (() => {
 })();
 
 document.addEventListener("DOMContentLoaded", () => {
-    GreenDashboard.initialize();
+
+    if (document.getElementById("totalGenerated")) {
+        GreenDashboard.initialize();
+    }
+
 });
 
 window.GREENCONNECT_DASHBOARD = GreenDashboard;
+
+/* ==========================================================
+   GREENCONNECT 3.0
+   DASHBOARD EXTENDED FEATURES
+   Date | Energy Filters | Export | Refresh
+========================================================== */
+
+
+/* 16. DASHBOARD CURRENT DATE */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const dateElement = document.getElementById("dashboardDate");
+
+    if (dateElement) {
+        dateElement.textContent = new Date().toLocaleDateString(
+            "en-IN",
+            {
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            }
+        );
+    }
+
+});
+
+
+/* 17. WEEKLY / MONTHLY CHART FILTER */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const filterButtons = document.querySelectorAll(
+        "[data-energy-period]"
+    );
+
+    filterButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            const period = button.dataset.energyPeriod;
+
+            filterButtons.forEach(item => {
+                item.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            if (period === "weekly") {
+
+                GreenDashboard.initialize();
+
+            } else if (period === "monthly") {
+
+                const canvas = document.getElementById("weeklyEnergyChart");
+
+                if (canvas && typeof Chart !== "undefined") {
+                    GreenDashboard.updateStats();
+                }
+
+            }
+
+        });
+
+    });
+
+});
+
+
+/* 18. DASHBOARD REFRESH */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const refreshButton = document.getElementById("refreshDashboard");
+
+    if (!refreshButton) return;
+
+    refreshButton.addEventListener("click", () => {
+
+        GreenDashboard.initialize();
+
+        if (typeof showNotification === "function") {
+            showNotification(
+                "Dashboard refreshed",
+                "Sample energy dashboard data has been refreshed.",
+                "success"
+            );
+        }
+
+    });
+
+});
+
+
+/* 19. ENERGY DATA EXPORT */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const exportButton = document.getElementById("exportEnergyData");
+
+    if (!exportButton) return;
+
+    exportButton.addEventListener("click", () => {
+
+        const data = GreenDashboard.weeklyData();
+
+        const csvRows = [
+            ["Day", "Generated (kWh)", "Consumed (kWh)"],
+            ...data.map(item => [
+                item.day,
+                item.generated,
+                item.consumed
+            ])
+        ];
+
+        const csv = csvRows
+            .map(row => row.join(","))
+            .join("\n");
+
+        const blob = new Blob([csv], {
+            type: "text/csv;charset=utf-8;"
+        });
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "GREENCONNECT-energy-report.csv";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        URL.revokeObjectURL(url);
+
+    });
+
+});
+

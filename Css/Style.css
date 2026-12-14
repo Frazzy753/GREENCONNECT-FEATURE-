@@ -1078,8 +1078,6 @@ p {
 
 .workflow-number {
     position: absolute;
-    top: 13p
-   
     top: 13px;
     left: 50%;
     transform: translateX(-50%);

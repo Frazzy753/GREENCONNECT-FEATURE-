@@ -26,38 +26,40 @@ const GreenDashboard = (() => {
             element.textContent = value;
         }
     }
+   
+   function updateDashboardStats(data = sampleData) {
 
-    function updateDashboardStats(data = sampleData) {
-        updateElement(
-            "totalGenerated",
-            formatNumber(data.generated) + " kWh"
-        );
+    updateElement(
+        "totalGenerated",
+        formatNumber(data.generated)
+    );
 
-        updateElement(
-            "totalConsumed",
-            formatNumber(data.consumed) + " kWh"
-        );
+    updateElement(
+        "totalConsumed",
+        formatNumber(data.consumed)
+    );
 
-        updateElement(
-            "totalSaved",
-            formatNumber(data.saved) + " kWh"
-        );
+    updateElement(
+        "totalSaved",
+        formatNumber(data.saved)
+    );
 
-        updateElement(
-            "carbonReduced",
-            formatNumber(data.carbonReduced) + " kg"
-        );
-    }
+    updateElement(
+        "carbonReduced",
+        formatNumber(data.carbonReduced)
+    );
 
-    function calculateEnergyBalance(generated, consumed) {
-        const balance = generated - consumed;
+   }
+    
+   function calculateEnergyBalance(generated, consumed) {
+    const balance = generated - consumed;
 
-        return {
-            balance: formatNumber(Math.abs(balance)),
-            status: balance >= 0 ? "Surplus" : "Energy Deficit",
-            isSurplus: balance >= 0
-        };
-    }
+    return {
+        balance: (balance >= 0 ? "+" : "") + formatNumber(balance),
+        status: balance >= 0 ? "Surplus" : "Energy Deficit",
+        isSurplus: balance >= 0
+    };
+   }
 
     function updateEnergyBalance(generated, consumed) {
         const result = calculateEnergyBalance(
@@ -252,48 +254,9 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-/* 17. WEEKLY / MONTHLY CHART FILTER */
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    const filterButtons = document.querySelectorAll(
-        "[data-energy-period]"
-    );
-
-    filterButtons.forEach(button => {
-
-        button.addEventListener("click", () => {
-
-            const period = button.dataset.energyPeriod;
-
-            filterButtons.forEach(item => {
-                item.classList.remove("active");
-            });
-
-            button.classList.add("active");
-
-            if (period === "weekly") {
-
-                GreenDashboard.initialize();
-
-            } else if (period === "monthly") {
-
-                const canvas = document.getElementById("weeklyEnergyChart");
-
-                if (canvas && typeof Chart !== "undefined") {
-                    GreenDashboard.updateStats();
-                }
-
-            }
-
-        });
-
-    });
-
-});
 
 
-/* 18. DASHBOARD REFRESH */
+/* 17. DASHBOARD REFRESH */
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -318,7 +281,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-/* 19. ENERGY DATA EXPORT */
+/* 18. ENERGY DATA EXPORT */
 
 document.addEventListener("DOMContentLoaded", () => {
 

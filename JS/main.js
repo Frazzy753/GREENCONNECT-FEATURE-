@@ -533,15 +533,15 @@ document.addEventListener("DOMContentLoaded", () => {
    14. ONLINE / OFFLINE STATUS
 ========================================================== */
 
+
 function updateConnectionStatus() {
 
-    if (navigator.onLine) {
+    document.documentElement.classList.toggle(
+        "offline-mode",
+        !navigator.onLine
+    );
 
-        document.documentElement.classList.remove("offline-mode");
-
-    } else {
-
-        document.documentElement.classList.add("offline-mode");
+    if (!navigator.onLine) {
 
         showNotification(
             "Internet connection lost",

@@ -13,9 +13,9 @@
 ========================================================== */
 
 const GREENCONNECT_AUTH = {
-    loginPage: "../login.html",
-    registerPage: "../register.html",
-    dashboardPage: "dashboard.html"
+    loginPage: "login.html",
+    registerPage: "register.html",
+    dashboardPage: "pages/dashboard.html"
 };
 
 

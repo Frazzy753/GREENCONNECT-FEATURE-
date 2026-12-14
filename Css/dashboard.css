@@ -544,3 +544,30 @@
         grid-template-columns: 1fr;
     }
 }
+/* MOBILE DASHBOARD NAVIGATION */
+
+.dashboard-mobile-nav {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .dashboard-mobile-nav {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        gap: 8px;
+        padding: 12px;
+        margin-bottom: 18px;
+        border: 1px solid var(--dash-border);
+        border-radius: 12px;
+        background: var(--dash-white);
+    }
+
+    .dashboard-mobile-nav a {
+        color: var(--dash-primary);
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+}
+

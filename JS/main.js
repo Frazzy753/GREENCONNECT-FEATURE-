@@ -21,22 +21,23 @@ const selectAll = (selector, parent = document) => {
 };
 
 
-/* ==========================================================
+ /* ==========================================================
    02. PAGE LOADER
 ========================================================== */
 
-document.addEventListener("DOMContentLoaded", () => {
+window.addEventListener("load", () => {
 
     const loader = select(".page-loader");
 
-    if (loader) {
-        window.addEventListener("load", () => {
-            loader.classList.add("loader-hidden");
+    if (!loader) return;
 
-            setTimeout(() => {
-                loader.style.display = "none";
-            }, 600);
-        });
+    loader.classList.add("loader-hidden");
+
+    setTimeout(() => {
+        loader.style.display = "none";
+    }, 600);
+
+});       
 
         // Fallback if the load event has already happened.
         if (document.readyState === "complete") {

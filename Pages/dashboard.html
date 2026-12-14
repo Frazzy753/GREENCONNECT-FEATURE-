@@ -505,19 +505,14 @@
 </div>
 
 
-<!-- JAVASCRIPT -->
-<script src="../js/dashboard.js" defer></script>
+<!-- GREENCONNECT JAVASCRIPT -->
+
+<script src="../js/main.js"></script>
+<script src="../js/dashboard.js"></script>
 
 <script>
     document.getElementById("dashboardYear").textContent =
         new Date().getFullYear();
-
-    document.getElementById("dashboardDate").textContent =
-        new Date().toLocaleDateString("en-IN", {
-            day: "numeric",
-            month: "short",
-            year: "numeric"
-        });
 
     const menuButton =
         document.getElementById("dashboardMenuToggle");
@@ -525,19 +520,13 @@
     const sidebar =
         document.getElementById("dashboardSidebar");
 
-    menuButton.addEventListener("click", function () {
-        sidebar.classList.toggle("active");
-    });
+    if (menuButton && sidebar) {
+        menuButton.addEventListener("click", function () {
+            sidebar.classList.toggle("active");
+        });
+    }
 </script>
-
-</body>
+</body> 
 </html>
-<!-- CHART.JS LIBRARY -->
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-<!-- GREENCONNECT JAVASCRIPT -->
-<script src="../js/main.js"></script>
-<script src="../js/dashboard.js"></script>
 
-</body>
-</html>

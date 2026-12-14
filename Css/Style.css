@@ -1079,3 +1079,859 @@ p {
 .workflow-number {
     position: absolute;
     top: 13p
+   
+    top: 13px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.workflow-icon {
+    width: 58px;
+    height: 58px;
+    margin: 25px auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 17px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 24px;
+}
+
+.workflow-card h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.workflow-card p {
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* ==========================================================
+   16. RENEWABLE ENERGY TYPES
+========================================================== */
+
+.energy-section {
+    padding: 110px 0;
+    background: var(--white);
+}
+
+.energy-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.energy-card {
+    overflow: hidden;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.energy-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow-md);
+}
+
+.energy-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.energy-card-content {
+    padding: 20px;
+}
+
+.energy-card-content h3 {
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+
+.energy-card-content p {
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.energy-card-content a {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+
+/* ==========================================================
+   17. IMPACT STATISTICS
+========================================================== */
+
+.impact-section {
+    padding: 90px 0;
+    background: var(--primary-dark);
+}
+
+.impact-section .section-heading h2 {
+    color: var(--white);
+}
+
+.impact-section .section-heading p {
+    color: rgba(255,255,255,0.75);
+}
+
+.impact-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.impact-card {
+    padding: 27px 15px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 18px;
+    background: rgba(255,255,255,0.07);
+}
+
+.impact-card h3 {
+    color: var(--accent);
+    font-size: clamp(26px, 3vw, 38px);
+    margin-bottom: 8px;
+}
+
+.impact-card p {
+    color: rgba(255,255,255,0.8);
+    font-size: 12px;
+}
+
+
+/* ==========================================================
+   18. COMMUNITY SECTION
+========================================================== */
+
+.community-section {
+    padding: 110px 0;
+    background: var(--background);
+}
+
+.community-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.community-content h2 {
+    font-size: clamp(30px, 4vw, 43px);
+    margin-bottom: 20px;
+    letter-spacing: -1.5px;
+}
+
+.community-content > p {
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+.community-features {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.community-features li {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--text-main);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.community-features i {
+    color: var(--success);
+}
+
+.community-visual {
+    position: relative;
+}
+
+.community-visual img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 25px;
+    box-shadow: var(--shadow-lg);
+}
+
+
+/* ==========================================================
+   19. CALL TO ACTION
+========================================================== */
+
+.cta-section {
+    padding: 85px 0;
+    background: linear-gradient(120deg, var(--primary), var(--primary-dark));
+}
+
+.cta-card {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.cta-card h2 {
+    color: var(--white);
+    font-size: clamp(30px, 4vw, 44px);
+    margin-bottom: 18px;
+}
+
+.cta-card p {
+    color: rgba(255,255,255,0.82);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.cta-card .btn-primary {
+    background: var(--accent);
+    color: var(--primary-dark);
+    box-shadow: none;
+}
+
+.cta-card .btn-primary:hover {
+    background: #d0f18e;
+}
+
+
+/* ==========================================================
+   20. FOOTER
+========================================================== */
+
+.footer {
+    padding: 70px 0 25px;
+    background: #0b3423;
+    color: var(--white);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 45px;
+}
+
+.footer-brand p {
+    max-width: 290px;
+    margin-top: 17px;
+    color: rgba(255,255,255,0.7);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.footer h3 {
+    color: var(--white);
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.footer-links {
+    display: grid;
+    gap: 11px;
+}
+
+.footer-links a {
+    color: rgba(255,255,255,0.72);
+    font-size: 12px;
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    color: var(--accent);
+    padding-left: 4px;
+}
+
+.footer-socials {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.footer-socials a {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    color: var(--white);
+    background: rgba(255,255,255,0.1);
+    transition: var(--transition);
+}
+
+.footer-socials a:hover {
+    background: var(--secondary);
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    padding-top: 22px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.footer-bottom p,
+.footer-bottom a {
+    color: rgba(255,255,255,0.65);
+    font-size: 11px;
+}
+
+
+/* ==========================================================
+   21. COMMON CARDS AND PANELS
+========================================================== */
+
+.card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+}
+
+.panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 11px;
+    border-radius: 50px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.divider {
+    height: 1px;
+    background: var(--border);
+    margin: 20px 0;
+}
+
+
+/* ==========================================================
+   22. FORM ELEMENTS
+========================================================== */
+
+.form-group {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    color: var(--text-dark);
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.form-control {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    outline: none;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--white);
+    color: var(--text-dark);
+    font-size: 13px;
+    transition: var(--transition);
+}
+
+.form-control:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(36,165,104,0.1);
+}
+
+.form-control::placeholder {
+    color: #a1b1a6;
+}
+
+
+/* ==========================================================
+   23. NOTIFICATION SYSTEM
+========================================================== */
+
+.notification {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 9998;
+    max-width: 360px;
+    padding: 16px 20px;
+    border-radius: 13px;
+    background: var(--primary-dark);
+    color: var(--white);
+    box-shadow: var(--shadow-lg);
+    font-size: 13px;
+    animation: notificationIn 0.3s ease;
+}
+
+.notification.success {
+    background: #167a4b;
+}
+
+.notification.error {
+    background: #b83c38;
+}
+
+.notification.warning {
+    background: #9b6817;
+}
+
+@keyframes notificationIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================================
+   24. BACK TO TOP
+========================================================== */
+
+.back-to-top {
+    position: fixed;
+    right: 22px;
+    bottom: 85px;
+    z-index: 900;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: var(--primary);
+    color: var(--white);
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: var(--transition);
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+
+/* ==========================================================
+   25. ACCESSIBILITY AND MOTION
+========================================================== */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 3px solid rgba(36,165,104,0.35);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* ==========================================================
+   26. TABLET RESPONSIVENESS
+========================================================== */
+
+@media (max-width: 1024px) {
+    .navigation {
+        gap: 15px;
+    }
+
+    .hero-grid {
+        gap: 35px;
+    }
+
+    .hero-image-wrapper {
+        height: 380px;
+    }
+
+    .about-grid,
+    .ai-grid,
+    .community-grid {
+        gap: 35px;
+    }
+
+    .workflow-grid,
+    .impact-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .energy-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* ==========================================================
+   27. MOBILE RESPONSIVENESS
+========================================================== */
+
+@media (max-width: 768px) {
+    .container {
+        width: min(100% - 32px, 600px);
+    }
+
+    .section-padding,
+    .about-section,
+    .platform-section,
+    .ai-section,
+    .community-section,
+    .energy-section {
+        padding: 70px 0;
+    }
+
+    .announcement-bar {
+        font-size: 10px;
+    }
+
+    .navbar {
+        min-height: 70px;
+    }
+
+    .brand-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .brand-name {
+        font-size: 17px;
+    }
+
+    .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .navigation {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 20px 20px;
+        background: var(--white);
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow-md);
+    }
+
+    .navigation.active {
+        display: flex;
+    }
+
+    .nav-link {
+        padding: 13px 5px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-link::after {
+        display: none;
+    }
+
+    .nav-buttons {
+        display: none;
+    }
+
+    .hero-section {
+        min-height: auto;
+        padding: 65px 0 85px;
+    }
+
+    .hero-grid,
+    .about-grid,
+    .ai-grid,
+    .community-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(37px, 10vw, 52px);
+        letter-spacing: -1.8px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-image-wrapper {
+        height: 330px;
+        border-width: 5px;
+    }
+
+    .solar-card {
+        left: -5px;
+    }
+
+    .environment-card {
+        right: -5px;
+    }
+
+    .floating-card {
+        padding: 10px 12px;
+    }
+
+    .highlight-section {
+        margin-top: -25px;
+    }
+
+    .highlight-grid {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 15px 8px;
+    }
+
+    .highlight-item {
+        justify-content: flex-start;
+        border-right: none;
+        padding: 12px 8px;
+    }
+
+    .highlight-icon {
+        width: 39px;
+        height: 39px;
+        font-size: 16px;
+    }
+
+    .platform-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 13px;
+    }
+
+    .platform-card {
+        padding: 18px;
+        min-height: 220px;
+    }
+
+    .platform-card h3 {
+        font-size: 14px;
+    }
+
+    .platform-card p {
+        font-size: 11px;
+    }
+
+    .about-visual img,
+    .community-visual img {
+        height: 310px;
+    }
+
+    .about-benefits {
+        grid-template-columns: 1fr;
+    }
+
+    .energy-grid {
+        gap: 13px;
+    }
+
+    .energy-card img {
+        height: 135px;
+    }
+
+    .energy-card-content {
+        padding: 14px;
+    }
+
+    .energy-card-content h3 {
+        font-size: 14px;
+    }
+
+    .workflow-grid,
+    .impact-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 13px;
+    }
+
+    .workflow-card {
+        padding: 24px 13px;
+    }
+
+    .footer-grid {
+        gap: 30px 20px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+
+/* ==========================================================
+   28. SMALL MOBILE DEVICES
+========================================================== */
+
+@media (max-width: 480px) {
+    .container {
+        width: calc(100% - 28px);
+    }
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .section-heading h2,
+    .about-content h2,
+    .ai-content h2,
+    .community-content h2 {
+        font-size: 29px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-actions .btn-primary,
+    .hero-actions .btn-secondary,
+    .hero-actions .btn-outline {
+        width: 100%;
+    }
+
+    .hero-trust {
+        gap: 12px;
+    }
+
+    .hero-image-wrapper {
+        height: 270px;
+        border-radius: 22px;
+    }
+
+    .floating-card {
+        gap: 8px;
+        padding: 8px 10px;
+    }
+
+    .floating-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+    }
+
+    .floating-card strong {
+        font-size: 13px;
+    }
+
+    .floating-card span {
+        font-size: 9px;
+    }
+
+    .highlight-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .highlight-item {
+        gap: 8px;
+    }
+
+    .highlight-item h3 {
+        font-size: 11px;
+    }
+
+    .highlight-item p {
+        font-size: 9px;
+    }
+
+    .platform-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .platform-card {
+        min-height: auto;
+    }
+
+    .energy-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .energy-card img {
+        height: 115px;
+    }
+
+    .energy-card-content p {
+        font-size: 10px;
+    }
+
+    .workflow-grid,
+    .impact-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .impact-card {
+        padding: 20px 10px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .ai-dashboard-preview {
+        padding: 18px;
+    }
+
+    .cta-section {
+        padding: 65px 0;
+    }
+}

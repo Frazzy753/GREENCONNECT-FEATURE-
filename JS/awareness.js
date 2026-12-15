@@ -92,7 +92,7 @@ const GreenAwareness = (() => {
 
         if (!container) return;
 
-        container.innerHTML = energySources.map(source => 
+           container.innerHTML = energySources.map(source => `
             <article class="gc-card awareness-card"
                 data-energy-source="${source.id}">
 

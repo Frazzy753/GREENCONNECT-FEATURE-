@@ -92,8 +92,8 @@ const GreenAwareness = (() => {
 
         if (!container) return;
 
-        container.innerHTML = energySources.map(source => `
-            <article class="card awareness-card"
+        container.innerHTML = energySources.map(source => 
+            <article class="gc-card awareness-card"
                 data-energy-source="${source.id}">
 
                 <div class="awareness-icon">
@@ -106,7 +106,7 @@ const GreenAwareness = (() => {
 
                 <button
                     type="button"
-                    class="btn btn-primary"
+                    class="gc-btn"
                     data-learn-more="${source.id}">
                     Learn More
                 </button>

@@ -1,0 +1,302 @@
+</span>
+                    <strong>Community Member</strong>
+                </div>            <div class="profile-info-row">
+                <span>Account Status</span>
+                <strong id="accountStatus">Checking...</strong>
+            </div>
+
+            <div class="profile-info-row">
+                <span>Member Since</span>
+                <strong id="memberSince">Not available</strong>
+            </div>
+
+            <div class="profile-info-row">
+                <span>Platform</span>
+                <strong>GREENCONNECT 3.0</strong>
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+</main><footer class="profile-footer">
+    GREENCONNECT 3.0 | Connect • Learn • Sustain
+    <br><br>
+    Community Renewable Energy Awareness and Management Portal
+</footer><script src="../js/supabase.js"></script><script src="../js/auth.js"></script><script>
+"use strict";
+
+document.addEventListener("DOMContentLoaded", async function () {
+
+    const form = document.getElementById("profileForm");
+    const nameInput = document.getElementById("profileName");
+    const usernameInput = document.getElementById("profileUsername");
+    const emailInput = document.getElementById("profileEmail");
+    const phoneInput = document.getElementById("profilePhone");
+
+    const editButton = document.getElementById("editProfileButton");
+    const saveButton = document.getElementById("saveProfileButton");
+    const cancelButton = document.getElementById("cancelProfileButton");
+    const logoutButton = document.getElementById("logoutButton");
+
+    const message = document.getElementById("profileMessage");
+    const avatar = document.getElementById("profileAvatar");
+
+    let currentUser = null;
+    let originalValues = {};
+
+    function showMessage(text, type) {
+        message.textContent = text;
+        message.className = "profile-message " + type;
+    }
+
+    function updateProfileDisplay() {
+        const name = nameInput.value.trim() || "GREENCONNECT User";
+
+        document.getElementById("profileDisplayName").textContent = name;
+        document.getElementById("profileDisplayEmail").textContent =
+            emailInput.value || "Email not available";
+
+        avatar.textContent = name.charAt(0).toUpperCase();
+    }
+
+    function saveOriginalValues() {
+        originalValues = {
+            name: nameInput.value,
+            username: usernameInput.value,
+            phone: phoneInput.value
+        };
+    }
+
+    function setEditing(enabled) {
+        nameInput.disabled = !enabled;
+        usernameInput.disabled = !enabled;
+        phoneInput.disabled = !enabled;
+
+        editButton.hidden = enabled;
+        saveButton.hidden = !enabled;
+        cancelButton.hidden = !enabled;
+    }
+
+    function loadDemoProfile() {
+        nameInput.value = "GREENCONNECT User";
+        usernameInput.value = "";
+        emailInput.value = "";
+        phoneInput.value = "";
+
+        document.getElementById("accountStatus").textContent =
+            "Demo Mode";
+
+        document.getElementById("memberSince").textContent =
+            "Not connected";
+
+        updateProfileDisplay();
+        saveOriginalValues();
+    }
+
+    async function loadProfile() {
+
+        if (!window.GREENCONNECT_SUPABASE) {
+            loadDemoProfile();
+            showMessage(
+                "Supabase is not available. Showing demonstration profile.",
+                "error"
+            );
+            return;
+        }
+
+        try {
+
+            currentUser =
+                await window.GREENCONNECT_SUPABASE.getCurrentUser();
+
+            if (!currentUser) {
+                loadDemoProfile();
+                document.getElementById("accountStatus").textContent =
+                    "Not signed in";
+
+                showMessage(
+                    "Please sign in to load your account profile.",
+                    "error"
+                );
+                return;
+            }
+
+            const metadata = currentUser.user_metadata || {};
+
+            let profile = null;
+
+            try {
+                profile = await window.GREENCONNECT_SUPABASE.getUserProfile(
+                    currentUser.id
+                );
+            } catch (error) {
+                console.warn("Profile table not available:", error);
+            }
+
+            nameInput.value =
+                profile?.full_name ||
+                metadata.full_name ||
+                "";
+
+            usernameInput.value =
+                profile?.username ||
+                metadata.username ||
+                "";
+
+            emailInput.value = currentUser.email || "";
+
+            phoneInput.value =
+                profile?.phone ||
+                metadata.phone ||
+                "";
+
+            document.getElementById("accountStatus").textContent =
+                "Authenticated";
+
+            document.getElementById("memberSince").textContent =
+                currentUser.created_at
+                    ? new Date(currentUser.created_at).toLocaleDateString()
+                    : "Not available";
+
+            updateProfileDisplay();
+            saveOriginalValues();
+
+        } catch (error) {
+
+            console.error("Profile loading error:", error);
+
+            loadDemoProfile();
+
+            showMessage(
+                "Unable to load profile. Check your Supabase configuration.",
+                "error"
+            );
+
+        }
+    }
+
+    editButton.addEventListener("click", function () {
+        saveOriginalValues();
+        setEditing(true);
+        message.className = "profile-message";
+    });
+
+    cancelButton.addEventListener("click", function () {
+
+        nameInput.value = originalValues.name;
+        usernameInput.value = originalValues.username;
+        phoneInput.value = originalValues.phone;
+
+        updateProfileDisplay();
+        setEditing(false);
+
+        message.className = "profile-message";
+    });
+
+    form.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const fullName = nameInput.value.trim();
+        const username = usernameInput.value.trim();
+        const phone = phoneInput.value.trim();
+
+        if (fullName.length < 2) {
+            showMessage("Please enter a valid full name.", "error");
+            return;
+        }
+
+        if (username && !/^[a-zA-Z0-9_]{4,20}$/.test(username)) {
+            showMessage(
+                "Username must be 4 to 20 characters using letters, numbers or underscores.",
+                "error"
+            );
+            return;
+        }
+
+        if (phone && !/^[6-9]\d{9}$/.test(phone)) {
+            showMessage(
+                "Enter a valid 10-digit Indian mobile number.",
+                "error"
+            );
+            return;
+        }
+
+        if (!currentUser) {
+            showMessage(
+                "Demo mode: changes cannot be saved to an account until you sign in and connect Supabase.",
+                "error"
+            );
+            return;
+        }
+
+        saveButton.disabled = true;
+        saveButton.textContent = "Saving...";
+
+        try {
+
+            await window.GREENCONNECT_SUPABASE.updateUserProfile(
+                currentUser.id,
+                {
+                    full_name: fullName,
+                    username: username,
+                    phone: phone
+                }
+            );
+
+            updateProfileDisplay();
+            saveOriginalValues();
+            setEditing(false);
+
+            showMessage("Profile updated successfully.", "success");
+
+        } catch (error) {
+
+            console.error("Profile update error:", error);
+
+            showMessage(
+                error.message || "Unable to update profile. Check your database settings.",
+                "error"
+            );
+
+        } finally {
+
+            saveButton.disabled = false;
+            saveButton.textContent = "Save Changes";
+
+        }
+
+    });
+
+    logoutButton.addEventListener("click", async function () {
+
+        if (!confirm("Are you sure you want to logout?")) {
+            return;
+        }
+
+        try {
+
+            if (window.GREENCONNECT_SUPABASE) {
+                await window.GREENCONNECT_SUPABASE.signOutUser();
+            }
+
+            window.location.href = "../login.html";
+
+        } catch (error) {
+
+            console.error("Logout error:", error);
+            showMessage("Unable to logout. Please try again.", "error");
+
+        }
+
+    });
+
+    setEditing(false);
+    await loadProfile();
+
+});
+</script></body>
+</html>

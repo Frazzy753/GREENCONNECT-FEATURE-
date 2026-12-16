@@ -1,520 +1,942 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Explore Indian government renewable energy schemes, eligibility, benefits and official application portals.">
+    <meta name="description" content="Explore Indian and Karnataka renewable energy schemes, solar initiatives and official government portals.">
+    <meta name="theme-color" content="#176b45">
 
     <title>Government Schemes | GREENCONNECT</title>
 
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f5f8f5;
+            color: #183b2b;
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
+        .schemes-page {
+            width: min(1150px, 100%);
+            margin: auto;
+            padding: 25px 20px 55px;
+        }
+
+        .schemes-hero {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            align-items: center;
+            gap: 30px;
+            padding: 38px;
+            border-radius: 20px;
+            color: white;
+            background: linear-gradient(120deg, #104c32, #238653);
+            overflow: hidden;
+        }
+
+        .schemes-hero h1 {
+            font-size: clamp(27px, 4vw, 40px);
+            line-height: 1.2;
+            margin: 15px 0;
+        }
+
+        .schemes-hero h1 span {
+            color: #c8f18b;
+        }
+
+        .schemes-hero p {
+            color: #e4f3e8;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .section-tag {
+            color: #b9e769;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+        }
+
+        .schemes-hero-image img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .primary-button,
+        .scheme-button {
+            display: inline-block;
+            padding: 12px 18px;
+            margin-top: 15px;
+            background: #b9e769;
+            color: #104c32;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 800;
+            transition: 0.2s;
+        }
+
+        .primary-button:hover,
+        .scheme-button:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .section-heading {
+            max-width: 700px;
+            margin: 0 auto 28px;
+            text-align: center;
+        }
+
+        .section-heading .section-tag {
+            color: #176b45;
+        }
+
+        .section-heading h2 {
+            font-size: 26px;
+            margin: 12px 0;
+        }
+
+        .section-heading p {
+            color: #718278;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .schemes-intro,
+        .schemes-list,
+        .application-section {
+            padding-top: 55px;
+        }
+
+        .scheme-highlights {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+        }
+
+        .highlight-card {
+            padding: 23px;
+            background: white;
+            border: 1px solid #e1ede4;
+            border-radius: 14px;
+            text-align: center;
+        }
+
+        .highlight-card span {
+            font-size: 32px;
+        }
+
+        .highlight-card h3 {
+            font-size: 15px;
+            color: #176b45;
+        }
+
+        .highlight-card p {
+            color: #718278;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .schemes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .scheme-card {
+            background: white;
+            border: 1px solid #e1ede4;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(23, 61, 41, 0.05);
+            transition: 0.2s;
+        }
+
+        .scheme-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(23, 61, 41, 0.09);
+        }
+
+        .scheme-image {
+            height: 190px;
+            position: relative;
+        }
+
+        .scheme-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .scheme-badge {
+            position: absolute;
+            bottom: 13px;
+            left: 13px;
+            background: #b9e769;
+            color: #104c32;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .scheme-content {
+            padding: 22px;
+        }
+
+        .scheme-number {
+            color: #238653;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .scheme-content h3 {
+            font-size: 19px;
+            line-height: 1.4;
+            margin: 10px 0;
+        }
+
+        .scheme-content > p {
+            color: #718278;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .scheme-details {
+            margin-top: 17px;
+            border-top: 1px solid #edf1ee;
+        }
+
+        .scheme-details div {
+            padding: 12px 0;
+            border-bottom: 1px solid #edf1ee;
+        }
+
+        .scheme-details strong,
+        .scheme-details span {
+            display: block;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .scheme-details strong {
+            color: #176b45;
+            margin-bottom: 3px;
+        }
+
+        .scheme-details span {
+            color: #718278;
+        }
+
+        .scheme-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .scheme-button {
+            margin: 0;
+            background: #176b45;
+            color: white;
+        }
+
+        .scheme-link {
+            color: #176b45;
+            font-size: 11px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .scheme-link:hover {
+            text-decoration: underline;
+        }
+
+        .application-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .application-step {
+            padding: 20px;
+            background: white;
+            border: 1px solid #e1ede4;
+            border-radius: 13px;
+        }
+
+        .application-step > span {
+            display: flex;
+            width: 35px;
+            height: 35px;
+            align-items: center;
+            justify-content: center;
+            background: #e7f5ec;
+            color: #176b45;
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .application-step h3 {
+            font-size: 14px;
+        }
+
+        .application-step p {
+            color: #718278;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .scheme-notice {
+            display: flex;
+            gap: 15px;
+            margin-top: 35px;
+            padding: 22px;
+            border-left: 5px solid #24a568;
+            background: #eaf6ed;
+            border-radius: 10px;
+        }
+
+        .notice-icon {
+            font-size: 25px;
+        }
+
+        .scheme-notice h3 {
+            margin: 0 0 8px;
+            font-size: 15px;
+        }
+
+        .scheme-notice p {
+            margin: 0;
+            color: #526b5b;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .schemes-cta {
+            margin-top: 45px;
+            padding: 38px 22px;
+            text-align: center;
+            background: #104c32;
+            color: white;
+            border-radius: 17px;
+        }
+
+        .schemes-cta h2 {
+            font-size: 25px;
+        }
+
+        .schemes-cta p {
+            max-width: 600px;
+            margin: auto;
+            color: #dcefe1;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .schemes-cta .section-tag {
+            color: #b9e769;
+        }
+
+        .schemes-footer {
+            padding: 30px 10px 10px;
+            text-align: center;
+            color: #718278;
+            font-size: 12px;
+        }
+
+        .schemes-footer a {
+            display: inline-block;
+            margin: 8px;
+            color: #176b45;
+            text-decoration: none;
+        }
+
+        @media(max-width: 800px) {
+            .schemes-hero {
+                grid-template-columns: 1fr;
+            }
+
+            .schemes-hero-image img {
+                height: 210px;
+            }
+
+            .application-steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .schemes-page {
+                padding: 15px 13px 35px;
+            }
+
+            .schemes-hero {
+                padding: 25px 20px;
+            }
+
+            .schemes-grid,
+            .scheme-highlights,
+            .application-steps {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading h2 {
+                font-size: 22px;
+            }
+
+            .scheme-content {
+                padding: 18px;
+            }
+
+            .scheme-actions {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .schemes-cta h2 {
+                font-size: 21px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<!-- NAVIGATION -->
-<header class="header">
-    <nav class="navbar">
+<main class="schemes-page">
 
-        <a href="../index.html" class="logo">
-            🌱 GREENCONNECT
+    <!-- HERO -->
+
+    <section class="schemes-hero">
+
+        <div class="schemes-hero-content">
+
+            <span class="section-tag">
+                GOVERNMENT RENEWABLE ENERGY INITIATIVES
+            </span>
+
+            <h1>
+                Government Support for a
+                <span>Greener Tomorrow</span>
+            </h1>
+
+            <p>
+                Discover renewable energy programmes, solar initiatives
+                and government support for households, farmers
+                and communities across India.
+            </p>
+
+            <a href="#schemes-list" class="primary-button">
+                Explore Government Schemes →
+            </a>
+
+        </div>
+
+        <div class="schemes-hero-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=1000"
+                alt="Renewable energy and green landscape"
+                loading="lazy">
+
+        </div>
+
+    </section>
+
+
+    <!-- INTRODUCTION -->
+
+    <section class="schemes-intro">
+
+        <div class="section-heading">
+
+            <span class="section-tag">CLEAN ENERGY OPPORTUNITIES</span>
+
+            <h2>Make Renewable Energy More Accessible</h2>
+
+            <p>
+                Explore government initiatives that encourage
+                rooftop solar, agricultural solar systems and
+                clean energy development.
+            </p>
+
+        </div>
+
+        <div class="scheme-highlights">
+
+            <article class="highlight-card">
+                <span>🏠</span>
+                <h3>For Households</h3>
+                <p>Explore residential rooftop solar support.</p>
+            </article>
+
+            <article class="highlight-card">
+                <span>🚜</span>
+                <h3>For Farmers</h3>
+                <p>Discover solar-powered agricultural opportunities.</p>
+            </article>
+
+            <article class="highlight-card">
+                <span>🏢</span>
+                <h3>For Communities</h3>
+                <p>Learn about renewable energy development initiatives.</p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- GOVERNMENT SCHEMES -->
+
+    <section class="schemes-list" id="schemes-list">
+
+        <div class="section-heading">
+
+            <span class="section-tag">OFFICIAL GOVERNMENT PROGRAMMES</span>
+
+            <h2>Explore Renewable Energy Schemes</h2>
+
+            <p>
+                Read about major renewable energy initiatives.
+                Use the official links to verify current eligibility
+                and application requirements.
+            </p>
+
+        </div>
+
+
+        <div class="schemes-grid">
+
+            <!-- PM SURYA GHAR -->
+
+            <article class="scheme-card">
+
+                <div class="scheme-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800"
+                        alt="Solar panels installed on a rooftop"
+                        loading="lazy">
+
+                    <span class="scheme-badge">RESIDENTIAL SOLAR</span>
+
+                </div>
+
+                <div class="scheme-content">
+
+                    <span class="scheme-number">01 / HOUSEHOLD</span>
+
+                    <h3>PM Surya Ghar: Muft Bijli Yojana</h3>
+
+                    <p>
+                        A central government initiative that supports
+                        eligible residential households in adopting
+                        rooftop solar systems.
+                    </p>
+
+                    <div class="scheme-details">
+
+                        <div>
+                            <strong>Objective</strong>
+                            <span>Increase residential rooftop solar adoption.</span>
+                        </div>
+
+                        <div>
+                            <strong>National Target</strong>
+                            <span>1 crore residential rooftop solar installations.</span>
+                        </div>
+
+                        <div>
+                            <strong>Financial Support</strong>
+                            <span>Eligible households can receive Central Financial Assistance under scheme guidelines.</span>
+                        </div>
+
+                    </div>
+
+                    <div class="scheme-actions">
+
+                        <a
+                            href="https://pmsuryaghar.gov.in/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="scheme-button">
+                            Official Application Portal →
+                        </a>
+
+                        <a
+                            href="https://mnre.gov.in/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="scheme-link">
+                            MNRE Website
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- PM KUSUM -->
+
+            <article class="scheme-card">
+
+                <div class="scheme-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800"
+                        alt="Agricultural farmland"
+                        loading="lazy">
+
+                    <span class="scheme-badge">AGRICULTURE</span>
+
+                </div>
+
+                <div class="scheme-content">
+
+                    <span class="scheme-number">02 / FARMERS</span>
+
+                    <h3>PM-KUSUM Scheme</h3>
+
+                    <p>
+                        Pradhan Mantri Kisan Urja Suraksha evam
+                        Utthaan Mahabhiyan promotes solar energy
+                        in the agricultural sector.
+                    </p>
+
+                    <div class="scheme-details">
+
+                        <div>
+                            <strong>Objective</strong>
+                            <span>Support solar energy in agriculture.</span>
+                        </div>
+
+                        <div>
+                            <strong>Key Features</strong>
+                            <span>Solar power plants, standalone solar pumps and solarisation of grid-connected agricultural pumps.</span>
+                        </div>
+
+                        <div>
+                            <strong>Beneficiaries</strong>
+                            <span>Eligible farmers and other approved participants under scheme components.</span>
+                        </div>
+
+                    </div>
+
+                    <div class="scheme-actions">
+
+                        <a
+                            href="https://pmkusum.mnre.gov.in/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="scheme-button">
+                            PM-KUSUM Portal →
+                        </a>
+
+                        <a
+                            href="https://mnre.gov.in/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="scheme-link">
+                            MNRE Website
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- NATIONAL SOLAR MISSION -->
+
+            <article class="scheme-card">
+
+                <div class="scheme-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=800"
+                        alt="Large solar energy installation"
+                        loading="lazy">
+
+                    <span class="scheme-badge">SOLAR DEVELOPMENT</span>
+
+                </div>
+
+                <div class="scheme-content">
+
+                    <span class="scheme-number">03 / NATIONAL</span>
+
+                    <h3>National Solar Mission</h3>
+
+                    <p>
+                        The Jawaharlal Nehru National Solar Mission
+                        is a national initiative supporting solar
+                        power development and deployment in India.
+                    </p>
+
+                    <div class="scheme-details">
+
+                        <div>
+                            <strong>Objective</strong>
+                            <span>Promote solar energy development across India.</span>
+                        </div>
+
+                        <div>
+                            <strong>Focus Areas</strong>
+                            <span>Solar power generation, technology and wider adoption.</span>
+                        </div>
+
+                        <div>
+                            <strong>Programme Information</strong>
+                            <span>Explore current solar initiatives and policies through MNRE.</span>
+                        </div>
+
+                    </div>
+
+                    <div class="scheme-actions">
+
+                        <a
+                            href="https://mnre.gov.in/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="scheme-button">
+                            Visit MNRE →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- KARNATAKA ROOFTOP SOLAR -->
+
+            <article class="scheme-card">
+
+                <div class="scheme-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=800"
+                        alt="Clean energy installation"
+                        loading="lazy">
+
+                    <span class="scheme-badge">KARNATAKA</span>
+
+                </div>
+
+                <div class="scheme-content">
+
+                    <span class="scheme-number">04 / STATE</span>
+
+                    <h3>Karnataka Rooftop Solar Programme</h3>
+
+                    <p>
+                        Karnataka supports grid-connected rooftop
+                        solar through its renewable energy policy
+                        and electricity distribution utility processes.
+                    </p>
+
+                    <div class="scheme-details">
+
+                        <div>
+                            <strong>Policy</strong>
+                            <span>Karnataka Renewable Energy Policy 2022-27.</span>
+                        </div>
+
+                        <div>
+                            <strong>Features</strong>
+                            <span>Grid-connected rooftop solar and applicable net or gross metering arrangements.</span>
+                        </div>
+
+                        <div>
+                            <strong>Application</strong>
+                            <span>Consumers can review the applicable process through their electricity utility.</span>
+                        </div>
+
+                    </div>
+
+                    <div class="scheme-actions">
+
+                        <a
+                            href="https://fdcs.bescom.org/SRTPV/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="scheme-button">
+                            BESCOM Solar Portal →
+                        </a>
+
+                        <a
+                            href="https://mnre.gov.in/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="scheme-link">
+                            MNRE Website
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW TO APPLY -->
+
+    <section class="application-section">
+
+        <div class="section-heading">
+
+            <span class="section-tag">APPLICATION GUIDANCE</span>
+
+            <h2>How to Explore and Apply</h2>
+
+            <p>
+                Follow these general steps before applying
+                for a renewable energy programme.
+            </p>
+
+        </div>
+
+        <div class="application-steps">
+
+            <article class="application-step">
+                <span>01</span>
+                <h3>Choose a Scheme</h3>
+                <p>Find a programme that matches your requirements.</p>
+            </article>
+
+            <article class="application-step">
+                <span>02</span>
+                <h3>Check Eligibility</h3>
+                <p>Review the latest official eligibility conditions.</p>
+            </article>
+
+            <article class="application-step">
+                <span>03</span>
+                <h3>Prepare Documents</h3>
+                <p>Keep the required identification and electricity details ready.</p>
+            </article>
+
+            <article class="application-step">
+                <span>04</span>
+                <h3>Submit Application</h3>
+                <p>Use the official government application portal.</p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- NOTICE -->
+
+    <section class="scheme-notice">
+
+        <div class="notice-icon">ℹ️</div>
+
+        <div>
+
+            <h3>Important Information</h3>
+
+            <p>
+                Scheme eligibility, financial assistance, application
+                windows and implementation timelines can change.
+                GREENCONNECT provides educational information only.
+                Always verify the latest guidelines on the official
+                government portal before applying. Beware of
+                fraudulent websites requesting scheme registration
+                fees or payments through unofficial channels.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+
+    <section class="schemes-cta">
+
+        <span class="section-tag">BUILD A SUSTAINABLE FUTURE</span>
+
+        <h2>Be Part of India's Clean Energy Journey</h2>
+
+        <p>
+            Learn about renewable energy, explore government
+            initiatives and take your first step towards
+            a greener future.
+        </p>
+
+        <a href="awareness.html" class="primary-button">
+            Learn About Renewable Energy →
         </a>
 
-        <div class="nav-links">
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="schemes-footer">
+
+        <h3>🌱 GREENCONNECT</h3>
+
+        <p>Connect • Learn • Sustain</p>
+
+        <div>
             <a href="../index.html">Home</a>
-            <a href="awareness.html">Awareness</a>
             <a href="dashboard.html">Dashboard</a>
+            <a href="awareness.html">Awareness</a>
             <a href="solar-calculator.html">Solar Calculator</a>
-            <a href="schemes.html" class="active">Schemes</a>
+            <a href="carbon-calculator.html">Carbon Calculator</a>
+            <a href="community.html">Community</a>
+            <a href="../login.html">Account</a>
         </div>
-
-        <a href="login.html" class="nav-button">Account</a>
-
-    </nav>
-</header>
-
-<main>
-
-<!-- HERO SECTION -->
-<section class="schemes-hero">
-
-    <div class="schemes-hero-content">
-
-        <span class="section-tag">
-            GOVERNMENT RENEWABLE ENERGY INITIATIVES
-        </span>
-
-        <h1>
-            Government Support for a
-            <span>Greener Tomorrow</span>
-        </h1>
 
         <p>
-            Discover renewable energy schemes, government
-            incentives and opportunities that support
-            individuals, farmers and communities.
+            © <span id="schemesYear"></span> GREENCONNECT.
+            All Rights Reserved.
         </p>
 
-        <a href="#schemes-list" class="primary-button">
-            Explore Government Schemes →
-        </a>
-
-    </div>
-
-    <div class="schemes-hero-image">
-
-        <img
-            src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=1000"
-            alt="Sustainable green energy landscape">
-
-    </div>
-
-</section>
-
-<!-- INTRODUCTION -->
-<section class="schemes-intro">
-
-    <div class="section-heading">
-
-        <span class="section-tag">
-            CLEAN ENERGY OPPORTUNITIES
-        </span>
-
-        <h2>Make Renewable Energy More Accessible</h2>
-
-        <p>
-            Government initiatives encourage the adoption
-            of solar power, agricultural solar systems
-            and clean energy technologies across India.
-        </p>
-
-    </div>
-
-    <div class="scheme-highlights">
-
-        <div class="highlight-card">
-            <span>🏠</span>
-            <h3>For Households</h3>
-            <p>Explore rooftop solar support and incentives.</p>
-        </div>
-
-        <div class="highlight-card">
-            <span>🚜</span>
-            <h3>For Farmers</h3>
-            <p>Discover solar-powered agricultural opportunities.</p>
-        </div>
-
-        <div class="highlight-card">
-            <span>🏢</span>
-            <h3>For Communities</h3>
-            <p>Learn about clean energy development initiatives.</p>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- GOVERNMENT SCHEMES -->
-<section class="schemes-list" id="schemes-list">
-
-    <div class="section-heading">
-
-        <span class="section-tag">
-            OFFICIAL GOVERNMENT PROGRAMMES
-        </span>
-
-        <h2>Explore Renewable Energy Schemes</h2>
-
-        <p>
-            Learn about major renewable energy programmes
-            introduced by the Government of India.
-        </p>
-
-    </div>
-
-    <div class="schemes-grid">
-
-        <!-- PM SURYA GHAR -->
-        <article class="scheme-card">
-
-            <div class="scheme-image">
-                <img
-                    src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800"
-                    alt="Residential rooftop solar panels">
-
-                <span class="scheme-badge">RESIDENTIAL SOLAR</span>
-            </div>
-
-            <div class="scheme-content">
-
-                <span class="scheme-number">01 / HOUSEHOLD</span>
-
-                <h3>PM Surya Ghar: Muft Bijli Yojana</h3>
-
-                <p>
-                    A central government initiative supporting
-                    residential rooftop solar installations
-                    and helping households reduce electricity costs.
-                </p>
-
-                <div class="scheme-details">
-
-                    <div>
-                        <strong>Objective</strong>
-                        <span>Residential rooftop solar adoption</span>
-                    </div>
-
-                    <div>
-                        <strong>Target</strong>
-                        <span>1 crore households by FY 2026-27</span>
-                    </div>
-
-                    <div>
-                        <strong>Financial Support</strong>
-                        <span>Eligible residential consumers can receive
-                        Central Financial Assistance.</span>
-                    </div>
-
-                </div>
-
-                <div class="scheme-actions">
-
-                    <a
-                        href="https://pmsuryaghar.gov.in/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="scheme-button">
-                        Apply / Visit Portal →
-                    </a>
-
-                    <a
-                        href="https://mnre.gov.in/offerings"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="scheme-link">
-                        Official Details
-                    </a>
-
-                </div>
-
-            </div>
-        </article>
-
-        <!-- PM KUSUM -->
-        <article class="scheme-card">
-
-            <div class="scheme-image">
-                <img
-                    src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800"
-                    alt="Agricultural land and farming">
-
-                <span class="scheme-badge">AGRICULTURE</span>
-            </div>
-
-            <div class="scheme-content">
-
-                <span class="scheme-number">02 / FARMERS</span>
-
-                <h3>PM-KUSUM Scheme</h3>
-
-                <p>
-                    Pradhan Mantri Kisan Urja Suraksha evam
-                    Utthaan Mahabhiyan promotes solar energy
-                    in the agricultural sector.
-                </p>
-
-                <div class="scheme-details">
-
-                    <div>
-                        <strong>Objective</strong>
-                        <span>Solar-powered agricultural development</span>
-                    </div>
-
-                    <div>
-                        <strong>Key Features</strong>
-                        <span>Solar pumps, solar power plants and
-                        agricultural feeder solarisation.</span>
-                    </div>
-
-                    <div>
-                        <strong>Beneficiaries</strong>
-                        <span>Eligible farmers and agricultural
-                        electricity consumers.</span>
-                    </div>
-
-                </div>
-
-                <div class="scheme-actions">
-
-                    <a
-                        href="https://pmkusum.mnre.gov.in/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="scheme-button">
-                        Visit Official Portal →
-                    </a>
-
-                    <a
-                        href="https://mnre.gov.in/offerings"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="scheme-link">
-                        Scheme Details
-                    </a>
-
-                </div>
-
-            </div>
-        </article>
-
-        <!-- NATIONAL SOLAR MISSION -->
-        <article class="scheme-card">
-
-            <div class="scheme-image">
-                <img
-                    src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=800"
-                    alt="Large solar energy installation">
-
-                <span class="scheme-badge">SOLAR DEVELOPMENT</span>
-            </div>
-
-            <div class="scheme-content">
-
-                <span class="scheme-number">03 / NATIONAL</span>
-
-                <h3>National Solar Mission</h3>
-
-                <p>
-                    The National Solar Mission, also known as
-                    the Jawaharlal Nehru National Solar Mission,
-                    supports solar energy development and
-                    expansion across India.
-                </p>
-
-                <div class="scheme-details">
-
-                    <div>
-                        <strong>Objective</strong>
-                        <span>Promote solar energy adoption</span>
-                    </div>
-
-                    <div>
-                        <strong>Focus Areas</strong>
-                        <span>Solar power generation and technology development</span>
-                    </div>
-
-                    <div>
-                        <strong>Impact</strong>
-                        <span>Support India's clean energy transition.</span>
-                    </div>
-
-                </div>
-
-                <div class="scheme-actions">
-
-                    <a
-                        href="https://mnre.gov.in/offerings"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="scheme-button">
-                        Explore Programmes →
-                    </a>
-
-                </div>
-
-            </div>
-        </article>
-
-        <!-- KARNATAKA SOLAR -->
-        <article class="scheme-card">
-
-            <div class="scheme-image">
-
-                <img
-                    src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=800"
-                    alt="Renewable energy installation">
-
-                <span class="scheme-badge">KARNATAKA</span>
-
-            </div>
-
-            <div class="scheme-content">
-
-                <span class="scheme-number">04 / STATE</span>
-
-                <h3>Karnataka Rooftop Solar Programme</h3>
-
-                <p>
-                    Karnataka supports grid-connected rooftop
-                    solar development through its renewable
-                    energy policy and electricity distribution
-                    utility processes.
-                </p>
-
-                <div class="scheme-details">
-
-                    <div>
-                        <strong>Policy</strong>
-                        <span>Karnataka Renewable Energy Policy 2022-27</span>
-                    </div>
-
-                    <div>
-                        <strong>Features</strong>
-                        <span>Net metering and gross metering arrangements.</span>
-                    </div>
-
-                    <div>
-                        <strong>Service</strong>
-                        <span>Rooftop solar application and utility coordination.</span>
-                    </div>
-
-                </div>
-
-                <div class="scheme-actions">
-
-                    <a
-                        href="https://fdcs.bescom.org/SRTPV/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="scheme-button">
-                        Visit BESCOM Portal →
-                    </a>
-
-                    <a
-                        href="https://mnre.gov.in/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="scheme-link">
-                        MNRE Website
-                    </a>
-
-                </div>
-
-            </div>
-        </article>
-
-    </div>
-
-</section>
-
-<!-- HOW TO APPLY -->
-<section class="application-section">
-
-    <div class="section-heading">
-
-        <span class="section-tag">APPLICATION GUIDANCE</span>
-
-        <h2>How to Explore and Apply</h2>
-
-        <p>
-            Follow these general steps before applying
-            to a renewable energy programme.
-        </p>
-
-    </div>
-
-    <div class="application-steps">
-
-        <div class="application-step">
-            <span>01</span>
-            <h3>Choose a Scheme</h3>
-            <p>Find a programme that matches your requirements.</p>
-        </div>
-
-        <div class="application-step">
-            <span>02</span>
-            <h3>Check Eligibility</h3>
-            <p>Review the official eligibility conditions.</p>
-        </div>
-
-        <div class="application-step">
-            <span>03</span>
-            <h3>Prepare Documents</h3>
-            <p>Keep the required identification and electricity details ready.</p>
-        </div>
-
-        <div class="application-step">
-            <span>04</span>
-            <h3>Submit Application</h3>
-            <p>Use the official government application portal.</p>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- IMPORTANT NOTICE -->
-<section class="scheme-notice">
-
-    <div class="notice-icon">ℹ️</div>
-
-    <div>
-        <h3>Important Information</h3>
-
-        <p>
-            Scheme eligibility, subsidy amounts, application
-            windows and implementation rules may change.
-            The information on GREENCONNECT is educational.
-            Always verify the latest guidelines on the official
-            government portal before applying.
-        </p>
-    </div>
-
-</section>
-
-<!-- CALL TO ACTION -->
-<section class="schemes-cta">
-
-    <span class="section-tag">BUILD A SUSTAINABLE FUTURE</span>
-
-    <h2>Be Part of India's Clean Energy Revolution</h2>
-
-    <p>
-        Learn about renewable energy, explore government
-        support and take your first step towards a greener future.
-    </p>
-
-    <a href="awareness.html" class="primary-button">
-        Learn About Renewable Energy →
-    </a>
-
-</section>
+    </footer>
 
 </main>
 
-<!-- FOOTER -->
-<footer class="footer">
 
-    <div class="footer-content">
+<!-- PROJECT JAVASCRIPT -->
 
-        <h2>🌱 GREENCONNECT</h2>
+<script src="../js/main.js"></script>
 
-        <p>
-            Empowering Communities, Building a Sustainable Future.
-        </p>
-
-        <div class="footer-links">
-
-            <a href="../index.html">Home</a>
-            <a href="awareness.html">Awareness</a>
-            <a href="dashboard.html">Dashboard</a>
-            <a href="solar-calculator.html">Solar Calculator</a>
-            <a href="schemes.html">Schemes</a>
-
-        </div>
-
-        <p class="copyright">
-            © 2026 GREENCONNECT. All Rights Reserved.
-        </p>
-
-    </div>
-
-</footer>
+<script>
+    document.getElementById("schemesYear").textContent =
+        new Date().getFullYear();
+</script>
 
 </body>
 </html>

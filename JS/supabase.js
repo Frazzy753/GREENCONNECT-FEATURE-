@@ -7,19 +7,15 @@
 
 "use strict";
 
-
 /* ==========================================================
    01. SUPABASE CONFIGURATION
 ========================================================== */
 
-// Get these two values from your Supabase project settings.
-// Never put your service_role or secret key in this file.
+const SUPABASE_URL =
+    "https://xxathejhicvenvybsxhm.supabase.co";
 
-
-const SUPABASE_URL ="https://xxathejhicvenvybsxhm.supabase.co";
-
-const SUPABASE_ANON_KEY ="sb_publishable_7gqSL-sO6y339WGytW62yg_QQiYMcXP";
-
+const SUPABASE_ANON_KEY =
+    "sb_publishable_7gqSL-sO6y339WGytW62yg_QQiYMcXP";
 
 /* ==========================================================
    02. INITIALIZE SUPABASE
@@ -29,202 +25,140 @@ let supabaseClient = null;
 
 function initializeSupabase() {
 
-    if (
-        SUPABASE_URL.startsWith("YOUR_") ||
-        SUPABASE_ANON_KEY.startsWith("YOUR_")
-    ) {
-        console.warn(
-            "GREENCONNECT: Add your Supabase URL and publishable key."
-        );
-
-        return false;
-    }
-
-    if (!window.supabase || !window.supabase.createClient) {
-
-        console.error(
-            "Supabase SDK not found. Load the Supabase JavaScript library first."
-        );
-
+    if (!window.supabase?.createClient) {
+        console.error("Supabase SDK not loaded.");
         return false;
     }
 
     try {
-
         supabaseClient = window.supabase.createClient(
             SUPABASE_URL,
             SUPABASE_ANON_KEY
         );
 
         console.log("GREENCONNECT Supabase initialized.");
-
         return true;
 
     } catch (error) {
-
         console.error("Supabase initialization failed:", error);
-
         return false;
-
     }
-
 }
-
-
-/* ==========================================================
-   03. CONNECTION STATUS
-========================================================== */
 
 function isSupabaseConnected() {
     return supabaseClient !== null;
 }
 
-
 /* ==========================================================
-   04. USER REGISTRATION
+   03. USER REGISTRATION
 ========================================================== */
 
 async function signUpUser(userData) {
 
     if (!isSupabaseConnected()) {
-        return {
-            data: null,
-            error: new Error("Supabase is not configured.")
-        };
+        return { data: null, error: new Error("Supabase not connected.") };
     }
 
     const { data, error } = await supabaseClient.auth.signUp({
-
-        email: userData.email,
-
+        email: userData.email.trim(),
         password: userData.password,
 
         options: {
-
             data: {
                 full_name: userData.name,
                 phone: userData.phone,
                 username: userData.username
             }
-
         }
-
     });
 
     return { data, error };
-
 }
 
-
 /* ==========================================================
-   05. USER LOGIN
+   04. USER LOGIN
 ========================================================== */
 
 async function signInUser(credentials) {
 
     if (!isSupabaseConnected()) {
-        return {
-            data: null,
-            error: new Error("Supabase is not configured.")
-        };
+        return { data: null, error: new Error("Supabase not connected.") };
     }
 
     const { data, error } =
         await supabaseClient.auth.signInWithPassword({
-
-            email: credentials.email,
-
+            email: credentials.email.trim(),
             password: credentials.password
-
         });
 
     return { data, error };
-
 }
 
-
 /* ==========================================================
-   06. SOCIAL AUTHENTICATION
+   05. SOCIAL AUTHENTICATION
 ========================================================== */
 
 async function signInSocialProvider(provider) {
 
     if (!isSupabaseConnected()) {
-        return {
-            data: null,
-            error: new Error("Supabase is not configured.")
-        };
+        return { data: null, error: new Error("Supabase not connected.") };
     }
 
-    const allowedProviders = [
-        "google",
-        "apple",
-        "github"
-    ];
+    const allowedProviders = ["google", "apple", "github"];
 
     if (!allowedProviders.includes(provider)) {
-
         return {
             data: null,
-            error: new Error("Unsupported authentication provider.")
+            error: new Error("Unsupported provider.")
         };
-
     }
 
     const redirectTo = new URL(
-        "login.html",
+        "/login.html",
         window.location.origin
     ).href;
 
-    const { data, error } =
-        await supabaseClient.auth.signInWithOAuth({
-
-            provider: provider,
-
-            options: {
-                redirectTo: redirectTo
-            }
-
-        });
-
-    return { data, error };
-
+    return await supabaseClient.auth.signInWithOAuth({
+        provider,
+        options: { redirectTo }
+    });
 }
 
-
 /* ==========================================================
-   07. PASSWORD RESET
+   06. PASSWORD RESET
 ========================================================== */
 
 async function sendPasswordReset(email) {
 
     if (!isSupabaseConnected()) {
-        return {
-            data: null,
-            error: new Error("Supabase is not configured.")
-        };
+        return { data: null, error: new Error("Supabase not connected.") };
     }
 
-    const redirectTo = new URL(
-        "login.html?mode=reset",
-        window.location.origin
-    ).href;
-
-    const { data, error } =
-        await supabaseClient.auth.resetPasswordForEmail(
-
-            email,
-
-            {
-                redirectTo: redirectTo
-            }
-
-        );
-
-    return { data, error };
-
+    return await supabaseClient.auth.resetPasswordForEmail(
+        email.trim(),
+        {
+            redirectTo: new URL(
+                "/login.html?mode=reset",
+                window.location.origin
+            ).href
+        }
+    );
 }
 
+/* ==========================================================
+   07. UPDATE PASSWORD
+========================================================== */
+
+async function updateUserPassword(newPassword) {
+
+    if (!isSupabaseConnected()) {
+        return { error: new Error("Supabase not connected.") };
+    }
+
+    return await supabaseClient.auth.updateUser({
+        password: newPassword
+    });
+}
 
 /* ==========================================================
    08. USER LOGOUT
@@ -233,17 +167,11 @@ async function sendPasswordReset(email) {
 async function signOutUser() {
 
     if (!isSupabaseConnected()) {
-        return {
-            error: new Error("Supabase is not configured.")
-        };
+        return { error: new Error("Supabase not connected.") };
     }
 
-    const { error } = await supabaseClient.auth.signOut();
-
-    return { error };
-
+    return await supabaseClient.auth.signOut();
 }
-
 
 /* ==========================================================
    09. GET CURRENT USER
@@ -254,20 +182,17 @@ async function getCurrentUser() {
     if (!isSupabaseConnected()) {
         return {
             user: null,
-            error: new Error("Supabase is not configured.")
+            error: new Error("Supabase not connected.")
         };
     }
 
-    const { data, error } =
-        await supabaseClient.auth.getUser();
+    const { data, error } = await supabaseClient.auth.getUser();
 
     return {
         user: data?.user || null,
         error
     };
-
 }
-
 
 /* ==========================================================
    10. GET CURRENT SESSION
@@ -278,7 +203,7 @@ async function getCurrentSession() {
     if (!isSupabaseConnected()) {
         return {
             session: null,
-            error: new Error("Supabase is not configured.")
+            error: new Error("Supabase not connected.")
         };
     }
 
@@ -289,21 +214,16 @@ async function getCurrentSession() {
         session: data?.session || null,
         error
     };
-
 }
 
-
 /* ==========================================================
-   11. USER PROFILE
+   11. GET USER PROFILE
 ========================================================== */
 
 async function getUserProfile(userId) {
 
     if (!isSupabaseConnected()) {
-        return {
-            data: null,
-            error: new Error("Supabase is not configured.")
-        };
+        return { data: null, error: new Error("Supabase not connected.") };
     }
 
     const { data, error } = await supabaseClient
@@ -313,9 +233,7 @@ async function getUserProfile(userId) {
         .maybeSingle();
 
     return { data, error };
-
 }
-
 
 /* ==========================================================
    12. UPDATE USER PROFILE
@@ -324,23 +242,22 @@ async function getUserProfile(userId) {
 async function updateUserProfile(userId, profileData) {
 
     if (!isSupabaseConnected()) {
-        return {
-            data: null,
-            error: new Error("Supabase is not configured.")
-        };
+        return { data: null, error: new Error("Supabase not connected.") };
     }
 
-    const allowedFields = {
-        full_name: profileData.full_name,
-        phone: profileData.phone,
-        username: profileData.username
-    };
+    const allowedFields = [
+        "full_name",
+        "phone",
+        "username"
+    ];
 
-    const updates = Object.fromEntries(
-        Object.entries(allowedFields).filter(
-            ([key, value]) => value !== undefined
-        )
-    );
+    const updates = {};
+
+    allowedFields.forEach(field => {
+        if (profileData[field] !== undefined) {
+            updates[field] = profileData[field];
+        }
+    });
 
     const { data, error } = await supabaseClient
         .from("profiles")
@@ -350,9 +267,7 @@ async function updateUserProfile(userId, profileData) {
         .single();
 
     return { data, error };
-
 }
-
 
 /* ==========================================================
    13. AUTHENTICATION STATE LISTENER
@@ -361,59 +276,72 @@ async function updateUserProfile(userId, profileData) {
 function listenToAuthChanges(callback) {
 
     if (!isSupabaseConnected()) {
-        console.warn("Supabase is not configured.");
+        console.warn("Supabase not connected.");
         return null;
     }
 
-    const { data } = supabaseClient.auth
-        .onAuthStateChange((event, session) => {
+    const { data } = supabaseClient.auth.onAuthStateChange(
+        (event, session) => {
 
             console.log("Authentication event:", event);
 
             if (typeof callback === "function") {
                 callback(event, session);
             }
-
-        });
+        }
+    );
 
     return data.subscription;
-
 }
 
+/* ==========================================================
+   14. CHECK USER AUTHENTICATION
+========================================================== */
+
+async function requireAuthentication() {
+
+    const { user, error } = await getCurrentUser();
+
+    if (error || !user) {
+        window.location.href = "/login.html";
+        return null;
+    }
+
+    return user;
+}
 
 /* ==========================================================
-   14. GREENCONNECT AUTH API
+   15. GREENCONNECT PUBLIC API
 ========================================================== */
 
 window.GREENCONNECT_SUPABASE = {
 
     signUp: signUpUser,
-
     signIn: signInUser,
 
     signInWithProvider: signInSocialProvider,
 
     resetPassword: sendPasswordReset,
+    updatePassword: updateUserPassword,
 
     signOut: signOutUser,
 
-    getCurrentUser: getCurrentUser,
+    getCurrentUser,
+    getCurrentSession,
 
-    getCurrentSession: getCurrentSession,
-
-    getUserProfile: getUserProfile,
-
-    updateUserProfile: updateUserProfile,
+    getUserProfile,
+    updateUserProfile,
 
     onAuthStateChange: listenToAuthChanges,
+
+    requireAuthentication,
 
     isConnected: isSupabaseConnected
 
 };
 
-
 /* ==========================================================
-   15. START CONNECTION
+   16. START SUPABASE
 ========================================================== */
 
 initializeSupabase();

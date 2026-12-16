@@ -15,9 +15,10 @@
 // Get these two values from your Supabase project settings.
 // Never put your service_role or secret key in this file.
 
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
 
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
+const SUPABASE_URL ="https://xxathejhicvenvybsxhm.supabase.co";
+
+const SUPABASE_ANON_KEY ="sb_publishable_7gqSL-sO6y339WGytW62yg_QQiYMcXP";
 
 
 /* ==========================================================

@@ -1,7 +1,7 @@
-
 /* ==========================================================
    GREENCONNECT 3.0
-   AI ENERGY PREDICTION SYSTEM
+   AI ENERGY INSIGHTS AND PREDICTION SYSTEM
+   Charts | Forecast | Energy Analysis
 ========================================================== */
 
 "use strict";
@@ -9,150 +9,69 @@
 const GreenPrediction = (() => {
 
     const historicalData = [
-        { day: "Mon", usage: 14 },
-        { day: "Tue", usage: 16 },
-        { day: "Wed", usage: 13 },
-        { day: "Thu", usage: 18 },
-        { day: "Fri", usage: 15 },
-        { day: "Sat", usage: 20 },
-        { day: "Sun", usage: 17 }
+        { day: "Mon", usage: 35 },
+        { day: "Tue", usage: 38 },
+        { day: "Wed", usage: 40 },
+        { day: "Thu", usage: 37 },
+        { day: "Fri", usage: 43 },
+        { day: "Sat", usage: 41 },
+        { day: "Sun", usage: 42 }
     ];
 
-    function calculateAverage(data) {
-        if (!data.length) return 0;
+    const chartInstances = {};
 
-        const total = data.reduce(
-            (sum, item) => sum + item.usage,
-            0
-        );
+    function getElement(id) {
+        return document.getElementById(id);
+    }
 
-        return total / data.length;
+    function createChart(id, config) {
+
+        const canvas = getElement(id);
+
+        if (!canvas || typeof Chart === "undefined") return;
+
+        if (chartInstances[id]) {
+            chartInstances[id].destroy();
+        }
+
+        chartInstances[id] = new Chart(canvas, config);
     }
 
     function predictNextSevenDays(data = historicalData) {
 
-        const average = calculateAverage(data);
+        const average = data.reduce(
+            (sum, item) => sum + item.usage,
+            0
+        ) / data.length;
 
         const days = [
-            "Day 1",
-            "Day 2",
-            "Day 3",
-            "Day 4",
-            "Day 5",
-            "Day 6",
-            "Day 7"
+            "Next Mon",
+            "Next Tue",
+            "Next Wed",
+            "Next Thu",
+            "Next Fri",
+            "Next Sat",
+            "Next Sun"
         ];
 
-        // Demonstration forecast based on recent average usage.
-        const forecast = days.map((day, index) => {
+        return days.map((day, index) => {
 
             const variation = Math.sin(index * 1.2) * 1.5;
 
-            const predictedUsage = Math.max(
-                0,
-                average + variation
-            );
-
             return {
                 day,
-                usage: Number(predictedUsage.toFixed(1))
+                usage: Number(
+                    Math.max(0, average + variation).toFixed(1)
+                )
             };
         });
-
-        return forecast;
     }
 
-    function generateInsights(forecast) {
+    function initializeDemandChart() {
 
-        const average = calculateAverage(forecast);
+        const forecast = predictNextSevenDays();
 
-        const insights = [];
-
-        if (average > 18) {
-            insights.push({
-                type: "warning",
-                title: "High Energy Consumption",
-                message:
-                    "Your predicted energy usage is high. Consider reducing unnecessary electricity consumption."
-            });
-        } else {
-            insights.push({
-                type: "success",
-                title: "Energy Usage Stable",
-                message:
-                    "Your predicted energy consumption is within a moderate range."
-            });
-        }
-
-        insights.push({
-            type: "info",
-            title: "Smart Energy Tip",
-            message:
-                "Use high-power appliances during periods of strong solar generation whenever practical."
-        });
-
-        return insights;
-    }
-
-    function renderForecast(forecast) {
-
-        const container = document.getElementById(
-            "predictionForecast"
-        );
-
-        if (!container) return;
-
-        container.innerHTML = forecast.map(item => `
-            <div class="forecast-item">
-                <span>${item.day}</span>
-
-                <strong>
-                    ${item.usage} kWh
-                </strong>
-
-                <div class="forecast-bar">
-                    <div
-                        class="forecast-fill"
-                        style="width:${Math.min(item.usage / 30 * 100, 100)}%">
-                    </div>
-                </div>
-            </div>
-        `).join("");
-    }
-
-    function renderInsights(insights) {
-
-        const container = document.getElementById(
-            "predictionInsights"
-        );
-
-        if (!container) return;
-
-        container.innerHTML = insights.map(insight => `
-            <article class="alert ${insight.type}">
-                <h3>${insight.title}</h3>
-                <p>${insight.message}</p>
-            </article>
-        `).join("");
-    }
-
-    function renderPredictionChart(forecast) {
-
-        const canvas = document.getElementById(
-            "predictionChart"
-        );
-
-        if (!canvas || typeof Chart === "undefined") {
-            return;
-        }
-
-        const existingChart = Chart.getChart(canvas);
-
-        if (existingChart) {
-            existingChart.destroy();
-        }
-
-        new Chart(canvas, {
+        createChart("demandChart", {
             type: "line",
 
             data: {
@@ -169,16 +88,18 @@ const GreenPrediction = (() => {
                             ...Array(7).fill(null)
                         ],
                         borderColor: "#176b45",
+                        backgroundColor: "rgba(23,107,69,0.12)",
+                        fill: true,
                         tension: 0.35
                     },
                     {
-                        label: "Predicted Usage",
+                        label: "Demo Forecast",
                         data: [
                             ...Array(6).fill(null),
                             historicalData[6].usage,
                             ...forecast.map(item => item.usage)
                         ],
-                        borderColor: "#e5a52b",
+                        borderColor: "#e6a23c",
                         borderDash: [6, 5],
                         tension: 0.35
                     }
@@ -188,13 +109,11 @@ const GreenPrediction = (() => {
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-
                 plugins: {
                     legend: {
                         position: "bottom"
                     }
                 },
-
                 scales: {
                     y: {
                         beginAtZero: true,
@@ -208,27 +127,245 @@ const GreenPrediction = (() => {
         });
     }
 
+    function initializeSolarChart() {
+
+        createChart("solarChart", {
+            type: "bar",
+
+            data: {
+                labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+
+                datasets: [{
+                    label: "Solar Generation (kWh)",
+                    data: [20, 24, 26, 22, 29, 31, 28],
+                    backgroundColor: "#e9b949",
+                    borderRadius: 6
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: "bottom"
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    }
+
+    function initializeConsumptionChart() {
+
+        createChart("consumptionChart", {
+            type: "line",
+
+            data: {
+                labels: [
+                    "6 AM", "8 AM", "10 AM",
+                    "12 PM", "2 PM", "4 PM",
+                    "6 PM", "8 PM", "10 PM"
+                ],
+
+                datasets: [{
+                    label: "Energy Usage (kWh)",
+                    data: [2, 3, 4, 6, 5, 4, 7, 8, 3],
+                    borderColor: "#3286c8",
+                    backgroundColor: "rgba(50,134,200,0.12)",
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: "bottom"
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    }
+
+    function initializeRenewableChart() {
+
+        createChart("renewableChart", {
+            type: "doughnut",
+
+            data: {
+                labels: ["Solar", "Wind", "Hydro", "Other"],
+
+                datasets: [{
+                    data: [55, 20, 15, 10],
+                    backgroundColor: [
+                        "#e9b949",
+                        "#4c9bd6",
+                        "#328bba",
+                        "#70b77e"
+                    ],
+                    borderWidth: 2
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: "bottom"
+                    }
+                }
+            }
+        });
+    }
+
+    function initializeCharts() {
+
+        initializeDemandChart();
+        initializeSolarChart();
+        initializeConsumptionChart();
+        initializeRenewableChart();
+
+    }
+
+    function generateAnalysis() {
+
+        const usageInput = getElement("dailyUsage");
+        const goalInput = getElement("energyGoal");
+        const result = getElement("analysisResult");
+
+        if (!usageInput || !goalInput || !result) return;
+
+        const usage = Number(usageInput.value);
+        const goal = goalInput.value;
+
+        if (
+            usageInput.value.trim() === "" ||
+            !Number.isFinite(usage) ||
+            usage <= 0 ||
+            usage > 100000
+        ) {
+            result.style.display = "block";
+            result.textContent =
+                "Please enter a daily energy usage greater than 0 and no more than 100000 kWh.";
+            return;
+        }
+
+        const monthlyUsage = usage * 30;
+        const yearlyUsage = usage * 365;
+        const nextDayDemand = usage * 1.10;
+
+        let recommendation = "";
+
+        if (goal === "saving") {
+
+            recommendation =
+                "Reduce unnecessary appliance usage, switch off unused lights and monitor your monthly electricity consumption.";
+
+        } else if (goal === "solar") {
+
+            recommendation =
+                "Use high-energy appliances during daylight hours and explore rooftop solar options.";
+
+        } else if (goal === "carbon") {
+
+            recommendation =
+                "Increase renewable energy usage and reduce unnecessary electricity consumption.";
+
+        } else {
+
+            recommendation =
+                "Use energy-efficient appliances and avoid running several high-power devices simultaneously.";
+
+        }
+
+        if (usage > 30) {
+
+            recommendation +=
+                " Your entered daily usage is relatively high. Review which appliances consume the most electricity.";
+
+        } else if (usage < 5) {
+
+            recommendation +=
+                " Your entered daily usage is relatively low. Continue monitoring it to maintain efficiency.";
+
+        }
+
+        result.style.display = "block";
+
+        result.innerHTML = `
+            <strong>🤖 Energy Analysis Result</strong>
+            <br><br>
+
+            Daily usage:
+            ${usage.toFixed(1)} kWh
+
+            <br>
+
+            Estimated monthly usage:
+            ${monthlyUsage.toFixed(1)} kWh
+
+            <br>
+
+            Estimated yearly usage:
+            ${yearlyUsage.toFixed(1)} kWh
+
+            <br>
+
+            Illustrative next-day demand:
+            ${nextDayDemand.toFixed(1)} kWh
+
+            <br><br>
+
+            <strong>Recommendation:</strong>
+            <br>
+
+            ${recommendation}
+
+            <br><br>
+
+            <small>
+                This is a rule-based demonstration, not a trained AI prediction.
+            </small>
+        `;
+    }
+
+    function initializeAnalysis() {
+
+        const button = getElement("analyzeButton");
+
+        if (!button) return;
+
+        button.addEventListener("click", generateAnalysis);
+
+    }
+
     function initialize() {
 
-        const forecast = predictNextSevenDays();
-
-        const insights = generateInsights(forecast);
-
-        renderForecast(forecast);
-
-        renderInsights(insights);
-
-        renderPredictionChart(forecast);
+        initializeCharts();
+        initializeAnalysis();
 
         console.log(
-            "GREENCONNECT Energy Prediction initialized."
+            "GREENCONNECT AI Energy Insights initialized successfully."
         );
+
     }
 
     return {
         initialize,
         predict: predictNextSevenDays,
-        generateInsights,
         historicalData
     };
 

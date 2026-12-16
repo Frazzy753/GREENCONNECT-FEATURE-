@@ -1,21 +1,306 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculate rooftop solar capacity, estimated installation cost and electricity savings with GREENCONNECT.">
+    <meta name="theme-color" content="#176b45">
 
     <title>Solar Calculator | GREENCONNECT</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .solar-page {
+            font-family: "Inter", sans-serif;
+            color: #183b2b;
+        }
+
+        .solar-hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 40px;
+            padding: 65px 7%;
+            background: #e7f5ec;
+        }
+
+        .solar-hero h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            line-height: 1.15;
+            margin: 15px 0;
+        }
+
+        .solar-hero h1 span {
+            color: #176b45;
+        }
+
+        .solar-hero p {
+            line-height: 1.8;
+            color: #627469;
+            margin-bottom: 25px;
+        }
+
+        .solar-hero-image img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 22px;
+        }
+
+        .solar-tag {
+            color: #176b45;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .solar-button {
+            display: inline-block;
+            border: 0;
+            border-radius: 10px;
+            padding: 13px 21px;
+            background: #176b45;
+            color: white;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .solar-button:hover {
+            background: #104c32;
+        }
+
+        .solar-section {
+            padding: 65px 7%;
+        }
+
+        .solar-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .solar-heading h2 {
+            font-size: 30px;
+            margin: 12px 0;
+        }
+
+        .solar-heading p {
+            color: #718078;
+            line-height: 1.7;
+        }
+
+        .solar-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            align-items: start;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .solar-panel {
+            padding: 28px;
+            background: white;
+            border: 1px solid #e1eae4;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(20, 70, 45, 0.06);
+        }
+
+        .solar-panel h3 {
+            margin-top: 0;
+            margin-bottom: 22px;
+        }
+
+        .solar-form label {
+            display: block;
+            margin: 17px 0 8px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .solar-form input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px;
+            border: 1px solid #dce7df;
+            border-radius: 9px;
+            background: #fbfdfb;
+            font: inherit;
+        }
+
+        .solar-form input:focus {
+            outline: 2px solid #b9e769;
+            border-color: #176b45;
+        }
+
+        .solar-form button {
+            width: 100%;
+            margin-top: 23px;
+        }
+
+        .solar-note {
+            margin-top: 17px;
+            color: #718078;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .solar-error {
+            color: #b42318;
+            background: #fff1f0;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .solar-warning {
+            color: #805500;
+            background: #fff8e5;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .solar-results[hidden],
+        .solar-error[hidden],
+        .solar-warning[hidden] {
+            display: none;
+        }
+
+        .solar-placeholder {
+            text-align: center;
+            padding: 45px 15px;
+            color: #718078;
+        }
+
+        .solar-placeholder .sun {
+            font-size: 45px;
+        }
+
+        .solar-result-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #e8eee9;
+        }
+
+        .solar-result-item span {
+            color: #718078;
+            font-size: 12px;
+        }
+
+        .solar-result-item h2 {
+            color: #176b45;
+            font-size: 23px;
+            margin: 7px 0 0;
+        }
+
+        .solar-result-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .solar-result-actions button {
+            flex: 1;
+        }
+
+        .solar-steps,
+        .solar-benefits {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .solar-benefits {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .solar-info-card {
+            padding: 23px;
+            border: 1px solid #e1eae4;
+            border-radius: 15px;
+            background: white;
+        }
+
+        .solar-info-card h3 {
+            font-size: 16px;
+        }
+
+        .solar-info-card p {
+            color: #718078;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .solar-info-icon {
+            font-size: 28px;
+        }
+
+        @media (max-width: 800px) {
+            .solar-hero,
+            .solar-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .solar-steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .solar-hero {
+                padding: 45px 6%;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .solar-steps,
+            .solar-benefits {
+                grid-template-columns: 1fr;
+            }
+
+            .solar-section {
+                padding: 45px 5%;
+            }
+
+            .solar-panel {
+                padding: 20px;
+            }
+
+            .solar-hero-image img {
+                height: 220px;
+            }
+        }
+
+        @media print {
+            header,
+            footer,
+            .solar-hero,
+            .solar-form-panel,
+            .solar-how,
+            .solar-benefits,
+            .solar-result-actions {
+                display: none !important;
+            }
+
+            .solar-results {
+                display: block !important;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<!-- NAVIGATION -->
+<!-- HEADER -->
 <header class="header">
     <nav class="navbar">
         <a href="../index.html" class="logo">🌱 GREENCONNECT</a>
@@ -25,28 +310,29 @@
             <a href="awareness.html">Awareness</a>
             <a href="dashboard.html">Dashboard</a>
             <a href="solar-calculator.html" class="active">Solar Calculator</a>
+            <a href="carbon-calculator.html">Carbon Calculator</a>
         </div>
 
-        <a href="login.html" class="nav-button">Account</a>
+        <a href="../login.html" class="nav-button">Account</a>
     </nav>
 </header>
 
-<main class="solar-calculator-page">
+<main class="solar-page">
 
     <!-- HERO -->
     <section class="solar-hero">
         <div>
-            <span class="section-tag">SMART SOLAR PLANNING</span>
+            <span class="solar-tag">SMART SOLAR PLANNING</span>
 
             <h1>Calculate Your <span>Solar Potential</span></h1>
 
             <p>
-                Discover your rooftop solar requirements,
-                estimated installation cost and potential
-                electricity savings.
+                Discover your estimated rooftop solar requirements,
+                installation cost, electricity generation and
+                potential savings with GREENCONNECT.
             </p>
 
-            <a href="#calculator" class="primary-button">
+            <a href="#calculator" class="solar-button">
                 Calculate Solar Savings →
             </a>
         </div>
@@ -54,90 +340,164 @@
         <div class="solar-hero-image">
             <img
                 src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=1000"
-                alt="Rooftop solar panels">
+                alt="Solar panels installed on a rooftop"
+            >
         </div>
     </section>
 
-    <!-- CALCULATOR -->
-    <section class="calculator-section" id="calculator">
 
-        <div class="section-heading">
-            <span class="section-tag">SOLAR ESTIMATION TOOL</span>
+    <!-- CALCULATOR -->
+    <section class="solar-section" id="calculator">
+
+        <div class="solar-heading">
+            <span class="solar-tag">SOLAR ESTIMATION TOOL</span>
             <h2>Solar Installation Calculator</h2>
-            <p>Enter your details to estimate your solar investment.</p>
+            <p>
+                Enter your electricity bill and available rooftop
+                area to estimate your solar investment.
+            </p>
         </div>
 
-        <div class="calculator-layout">
+        <div class="solar-layout">
 
             <!-- INPUT FORM -->
-            <div class="calculator-form">
+            <div class="solar-panel solar-form-panel">
 
                 <h3>🏠 Your Property Details</h3>
 
-                <form id="solarForm">
+                <form id="solarCalculatorForm" class="solar-form">
 
-                    <label for="bill">Monthly Electricity Bill (₹)</label>
+                    <label for="monthlyBill">
+                        Monthly Electricity Bill (₹)
+                    </label>
+
                     <input
                         type="number"
-                        id="bill"
+                        id="monthlyBill"
                         placeholder="Example: 2500"
                         min="1"
-                        required>
+                        step="1"
+                        required
+                    >
 
-                    <label for="area">Available Rooftop Area (sq. ft.)</label>
+                    <label for="roofArea">
+                        Available Rooftop Area (square metres)
+                    </label>
+
                     <input
                         type="number"
-                        id="area"
-                        placeholder="Example: 500"
-                        min="1"
-                        required>
-
-                    <label for="state">Select Your State</label>
-                    <select id="state" required>
-                        <option value="">Choose State</option>
-                        <option value="Karnataka">Karnataka</option>
-                        <option value="Tamil Nadu">Tamil Nadu</option>
-                        <option value="Kerala">Kerala</option>
-                        <option value="Andhra Pradesh">Andhra Pradesh</option>
-                        <option value="Telangana">Telangana</option>
-                        <option value="Maharashtra">Maharashtra</option>
-                        <option value="Delhi">Delhi</option>
-                        <option value="Other">Other State</option>
-                    </select>
-
-                    <label for="tariff">Electricity Cost per Unit (₹)</label>
-                    <input
-                        type="number"
-                        id="tariff"
-                        value="8"
+                        id="roofArea"
+                        placeholder="Example: 45"
                         min="1"
                         step="0.1"
-                        required>
+                        required
+                    >
 
-                    <button type="submit" class="calculate-button">
+                    <label for="unitRate">
+                        Electricity Cost per Unit (₹)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="unitRate"
+                        value="7"
+                        min="0.1"
+                        step="0.1"
+                        required
+                    >
+
+                    <button type="submit" class="solar-button">
                         Calculate Solar Savings →
+                    </button>
+
+                    <button
+                        type="button"
+                        id="resetSolarCalculator"
+                        class="solar-button"
+                        style="background:#e7f5ec;color:#176b45;"
+                    >
+                        Reset Calculator
                     </button>
 
                 </form>
 
-                <p class="calculator-note">
-                    Estimates are illustrative and may vary depending
-                    on location, roof conditions, electricity tariffs,
-                    equipment and available subsidies.
+                <p class="solar-note">
+                    Note: If your roof area is measured in square feet,
+                    divide it by 10.764 to convert it into square metres.
+                    Estimates are illustrative and are not installation
+                    quotations.
                 </p>
+
+                <div id="solarError" class="solar-error" role="alert" hidden></div>
 
             </div>
 
-            <!-- RESULTS -->
-            <div class="calculator-results" id="results">
 
-                <div class="result-heading">
-                    <span>⚡ YOUR SOLAR ESTIMATE</span>
+            <!-- RESULTS -->
+            <div class="solar-panel">
+
+                <div>
+                    <span class="solar-tag">⚡ YOUR SOLAR ESTIMATE</span>
                     <h3>Calculation Results</h3>
                 </div>
 
-                <div class="result-placeholder" id="placeholder">
-                    <div>☀️</div>
+                <div id="solarResults" class="solar-results" hidden>
+
+                    <div class="solar-result-item">
+                        <span>Recommended Solar Capacity</span>
+                        <h2 id="solarCapacity">0 kW</h2>
+                    </div>
+
+                    <div class="solar-result-item">
+                        <span>Estimated Solar Panels</span>
+                        <h2 id="solarPanels">0 Panels</h2>
+                    </div>
+
+                    <div class="solar-result-item">
+                        <span>Estimated Monthly Generation</span>
+                        <h2 id="solarGeneration">0 kWh/month</h2>
+                    </div>
+
+                    <div class="solar-result-item">
+                        <span>Estimated Monthly Savings</span>
+                        <h2 id="solarSavings">₹0/month</h2>
+                    </div>
+
+                    <div class="solar-result-item">
+                        <span>Estimated Annual Savings</span>
+                        <h2 id="solarYearlySavings">₹0</h2>
+                    </div>
+
+                    <div class="solar-result-item">
+                        <span>Estimated Installation Cost</span>
+                        <h2 id="solarInstallationCost">₹0</h2>
+                    </div>
+
+                    <div class="solar-result-item">
+                        <span>Estimated Payback Period</span>
+                        <h2 id="solarPayback">0 Years</h2>
+                    </div>
+
+                    <div
+                        id="solarWarning"
+                        class="solar-warning"
+                        role="status"
+                    ></div>
+
+                    <div class="solar-result-actions">
+                        <button
+                            type="button"
+                            class="solar-button"
+                            onclick="window.print()"
+                        >
+                            Print Estimate
+                        </button>
+                    </div>
+
+                </div>
+
+                <div id="solarPlaceholder" class="solar-placeholder">
+                    <div class="sun">☀️</div>
                     <h3>Ready to Go Solar?</h3>
                     <p>
                         Enter your property details and calculate
@@ -145,122 +505,74 @@
                     </p>
                 </div>
 
-                <div id="resultData" hidden>
-
-                    <div class="result-item">
-                        <span>Recommended Solar Capacity</span>
-                        <h2 id="capacity">0 kW</h2>
-                    </div>
-
-                    <div class="result-item">
-                        <span>Estimated Solar Panels</span>
-                        <h2 id="panels">0 Panels</h2>
-                    </div>
-
-                    <div class="result-item">
-                        <span>Estimated Installation Cost</span>
-                        <h2 id="cost">₹0</h2>
-                    </div>
-
-                    <div class="result-item">
-                        <span>Estimated Monthly Savings</span>
-                        <h2 id="monthlySavings">₹0</h2>
-                    </div>
-
-                    <div class="result-item">
-                        <span>Estimated Annual Savings</span>
-                        <h2 id="annualSavings">₹0</h2>
-                    </div>
-
-                    <div class="result-item">
-                        <span>Estimated Payback Period</span>
-                        <h2 id="payback">0 Years</h2>
-                    </div>
-
-                    <div class="result-item">
-                        <span>Estimated Daily Generation</span>
-                        <h2 id="generation">0 kWh</h2>
-                    </div>
-
-                    <div class="result-item">
-                        <span>Selected State</span>
-                        <h2 id="selectedState">-</h2>
-                    </div>
-
-                    <button
-                        type="button"
-                        class="calculate-button"
-                        onclick="window.print()">
-                        Download / Print Estimate
-                    </button>
-
-                </div>
-
             </div>
 
         </div>
     </section>
 
+
     <!-- HOW IT WORKS -->
-    <section class="solar-how">
-        <div class="section-heading">
-            <span class="section-tag">SIMPLE PROCESS</span>
+    <section class="solar-section solar-how">
+
+        <div class="solar-heading">
+            <span class="solar-tag">SIMPLE PROCESS</span>
             <h2>How Solar Estimation Works</h2>
         </div>
 
-        <div class="steps-grid">
+        <div class="solar-steps">
 
-            <div class="step-card">
-                <span>01</span>
-                <h3>Enter Details</h3>
+            <div class="solar-info-card">
+                <span class="solar-info-icon">📝</span>
+                <h3>01. Enter Details</h3>
                 <p>Provide your monthly electricity bill and roof area.</p>
             </div>
 
-            <div class="step-card">
-                <span>02</span>
-                <h3>Calculate Capacity</h3>
+            <div class="solar-info-card">
+                <span class="solar-info-icon">⚡</span>
+                <h3>02. Calculate Capacity</h3>
                 <p>Estimate the suitable solar system size.</p>
             </div>
 
-            <div class="step-card">
-                <span>03</span>
-                <h3>View Savings</h3>
+            <div class="solar-info-card">
+                <span class="solar-info-icon">💰</span>
+                <h3>03. View Savings</h3>
                 <p>Understand estimated costs and potential savings.</p>
             </div>
 
-            <div class="step-card">
-                <span>04</span>
-                <h3>Plan Installation</h3>
+            <div class="solar-info-card">
+                <span class="solar-info-icon">🏡</span>
+                <h3>04. Plan Installation</h3>
                 <p>Use the estimate as a starting point for solar planning.</p>
             </div>
 
         </div>
     </section>
 
-    <!-- BENEFITS -->
-    <section class="solar-benefits">
 
-        <div class="section-heading">
-            <span class="section-tag">GO SOLAR</span>
+    <!-- BENEFITS -->
+    <section class="solar-section solar-benefits-section">
+
+        <div class="solar-heading">
+            <span class="solar-tag">GO SOLAR</span>
             <h2>Why Choose Rooftop Solar?</h2>
         </div>
 
-        <div class="benefits-grid">
+        <div class="solar-benefits">
 
-            <div class="benefit-item">
-                <span>💰</span>
+            <div class="solar-info-card">
+                <span class="solar-info-icon">💰</span>
                 <h3>Lower Electricity Bills</h3>
                 <p>Generate electricity and reduce grid consumption.</p>
             </div>
 
-            <div class="benefit-item">
-                <span>🌍</span>
+            <div class="solar-info-card">
+                <span class="solar-info-icon">🌍</span>
                 <h3>Clean Energy</h3>
                 <p>Support a cleaner and more sustainable environment.</p>
             </div>
 
-            <div class="benefit-item">
-                <span>🏡</span>
+            <div class="solar-info-card">
+                <span class="solar-info-icon">🏡</span>
                 <h3>Energy Independence</h3>
                 <p>Generate electricity directly from your rooftop.</p>
             </div>
@@ -271,19 +583,21 @@
 
 </main>
 
+
 <!-- FOOTER -->
 <footer class="footer">
     <div class="footer-content">
 
         <h2>🌱 GREENCONNECT</h2>
 
-        <p>Empowering Communities, Building a Sustainable Future.</p>
+        <p>Connect • Learn • Sustain</p>
 
         <div class="footer-links">
             <a href="../index.html">Home</a>
             <a href="awareness.html">Awareness</a>
             <a href="dashboard.html">Dashboard</a>
-            <a href="login.html">Login</a>
+            <a href="carbon-calculator.html">Carbon Calculator</a>
+            <a href="../login.html">Login</a>
         </div>
 
         <p class="copyright">
@@ -293,100 +607,21 @@
     </div>
 </footer>
 
-<!-- SOLAR CALCULATOR LOGIC -->
+
+<!-- JAVASCRIPT CONNECTION -->
+<script src="../js/main.js"></script>
+<script src="../js/calculator.js"></script>
+
 <script>
+    // Keep the initial placeholder visible.
+    const solarForm = document.getElementById("solarCalculatorForm");
+    const solarPlaceholder = document.getElementById("solarPlaceholder");
 
-document.getElementById("solarForm").addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    const bill = Number(document.getElementById("bill").value);
-    const area = Number(document.getElementById("area").value);
-    const state = document.getElementById("state").value;
-    const tariff = Number(document.getElementById("tariff").value);
-
-    if (
-        !Number.isFinite(bill) ||
-        !Number.isFinite(area) ||
-        !Number.isFinite(tariff) ||
-        bill <= 0 ||
-        area <= 0 ||
-        tariff <= 0 ||
-        !state
-    ) {
-        alert("Please enter valid details in all fields.");
-        return;
+    if (solarForm && solarPlaceholder) {
+        solarForm.addEventListener("submit", function () {
+            solarPlaceholder.hidden = true;
+        });
     }
-
-    // ESTIMATE MONTHLY ENERGY CONSUMPTION
-    const monthlyUnits = bill / tariff;
-
-    // ESTIMATE SOLAR CAPACITY
-    const requiredCapacity = monthlyUnits / (30 * 4);
-
-    // ROOFTOP CAPACITY LIMIT
-    const roofCapacity = area / 100 * 1;
-
-    const capacity = Math.min(
-        Math.max(0.5, requiredCapacity),
-        roofCapacity
-    );
-
-    // PANEL ESTIMATION
-    const panelCount = Math.ceil((capacity * 1000) / 550);
-
-    // ACTUAL CAPACITY BASED ON PANELS
-    const actualCapacity = panelCount * 0.55;
-
-    // ESTIMATED INSTALLATION COST
-    const installationCost = actualCapacity * 55000;
-
-    // ENERGY GENERATION ESTIMATION
-    const dailyGeneration = actualCapacity * 4;
-    const monthlyGeneration = dailyGeneration * 30;
-
-    // ESTIMATED MONTHLY SAVINGS
-    const monthlySavings = Math.min(
-        monthlyGeneration * tariff,
-        bill
-    );
-
-    const annualSavings = monthlySavings * 12;
-
-    // ESTIMATED PAYBACK
-    const payback = annualSavings > 0
-        ? installationCost / annualSavings
-        : 0;
-
-    // DISPLAY RESULTS
-    document.getElementById("placeholder").hidden = true;
-    document.getElementById("resultData").hidden = false;
-
-    document.getElementById("capacity").textContent =
-        actualCapacity.toFixed(2) + " kW";
-
-    document.getElementById("panels").textContent =
-        panelCount + " Panels";
-
-    document.getElementById("cost").textContent =
-        "₹" + Math.round(installationCost).toLocaleString("en-IN");
-
-    document.getElementById("monthlySavings").textContent =
-        "₹" + Math.round(monthlySavings).toLocaleString("en-IN");
-
-    document.getElementById("annualSavings").textContent =
-        "₹" + Math.round(annualSavings).toLocaleString("en-IN");
-
-    document.getElementById("payback").textContent =
-        payback.toFixed(1) + " Years";
-
-    document.getElementById("generation").textContent =
-        dailyGeneration.toFixed(1) + " kWh";
-
-    document.getElementById("selectedState").textContent = state;
-
-});
-
 </script>
 
 </body>

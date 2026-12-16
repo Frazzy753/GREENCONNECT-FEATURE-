@@ -1,13 +1,20 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculate your estimated carbon footprint with GREENCONNECT.">
+    <meta name="theme-color" content="#176b45">
+
     <title>Carbon Footprint Calculator | GREENCONNECT</title>
 
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         * {
@@ -18,215 +25,339 @@
             margin: 0;
             background: #f3f8f4;
             color: #183b2b;
-            font-family: Arial, sans-serif;
+            font-family: 'Inter', Arial, sans-serif;
         }
 
-        .container {
-            max-width: 1100px;
+        .carbon-page {
+            max-width: 1150px;
             margin: auto;
-            padding: 25px 18px 50px;
+            padding: 30px 20px 55px;
         }
 
-        .hero {
+        .carbon-hero {
             background: linear-gradient(120deg, #104c32, #238653);
             color: white;
-            padding: 35px;
-            border-radius: 16px;
+            padding: 40px;
+            border-radius: 18px;
+            margin-bottom: 30px;
         }
 
-        .hero h1 {
+        .carbon-hero h1 {
             font-size: 30px;
             margin: 0 0 12px;
         }
 
-        .hero p {
-            line-height: 1.7;
+        .carbon-hero p {
+            max-width: 650px;
+            line-height: 1.8;
             margin: 0;
+            color: #e6f5e9;
         }
 
-        .demo {
+        .carbon-tag {
             display: inline-block;
-            margin-top: 15px;
-            padding: 7px 12px;
+            margin-top: 18px;
+            padding: 8px 13px;
             border-radius: 20px;
             background: #fff0c2;
             color: #745000;
-            font-size: 12px;
-            font-weight: bold;
+            font-size: 11px;
+            font-weight: 800;
         }
 
-        .section-title {
+        .carbon-title {
             font-size: 23px;
-            margin: 28px 0 15px;
+            margin: 30px 0 18px;
         }
 
-        .calculator-grid {
+        .carbon-grid {
             display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 20px;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 22px;
             align-items: start;
         }
 
-        .card {
+        .carbon-card {
             background: white;
-            padding: 23px;
-            border-radius: 15px;
+            padding: 25px;
             border: 1px solid #e1ede4;
-            box-shadow: 0 3px 14px #173d2910;
+            border-radius: 16px;
+            box-shadow: 0 4px 18px rgba(23, 61, 41, 0.06);
         }
 
-        .field {
+        .carbon-card h2 {
+            font-size: 19px;
+            margin: 0 0 22px;
+        }
+
+        .carbon-field {
             margin-bottom: 21px;
         }
 
-        .field label {
+        .carbon-field label {
             display: block;
-            font-weight: bold;
+            font-size: 13px;
+            font-weight: 700;
             margin-bottom: 9px;
         }
 
-        .field input {
+        .carbon-field input {
             width: 100%;
             padding: 13px;
             border: 1px solid #cbdace;
             border-radius: 9px;
             outline: none;
-            font-size: 15px;
+            font-size: 14px;
+            background: #fff;
         }
 
-        .field input:focus {
+        .carbon-field input:focus {
             border-color: #176b45;
+            box-shadow: 0 0 0 3px rgba(23, 107, 69, 0.10);
         }
 
-        .hint {
+        .carbon-hint {
             display: block;
             color: #7b8d80;
-            font-size: 12px;
-            margin-top: 6px;
+            font-size: 11px;
+            margin-top: 7px;
         }
 
-        .calculate-btn {
+        .carbon-actions {
+            display: grid;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .carbon-btn {
             width: 100%;
             padding: 14px;
             border: none;
+            border-radius: 9px;
             background: #176b45;
             color: white;
-            border-radius: 9px;
-            font-size: 15px;
-            font-weight: bold;
+            font-size: 14px;
+            font-weight: 700;
             cursor: pointer;
+            transition: 0.2s;
         }
 
-        .calculate-btn:hover {
+        .carbon-btn:hover {
             background: #104c32;
         }
 
-        .reset-btn {
+        .carbon-btn-reset {
             background: #e8f2eb;
             color: #176b45;
-            margin-top: 10px;
         }
 
-        .result-card {
+        .carbon-btn-reset:hover {
+            background: #d9ecdf;
+        }
+
+        .carbon-error {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 9px;
+            background: #fff0f0;
+            color: #a32121;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .carbon-placeholder {
+            text-align: center;
+            padding: 35px 15px;
+        }
+
+        .carbon-placeholder-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .carbon-placeholder h3 {
+            color: #176b45;
+            font-size: 18px;
+        }
+
+        .carbon-placeholder p {
+            color: #718278;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .carbon-results {
             text-align: center;
         }
 
-        .result-icon {
+        .carbon-result-icon {
             font-size: 45px;
         }
 
-        .result-number {
-            font-size: 38px;
-            font-weight: bold;
+        .carbon-result-number {
+            font-size: 34px;
+            font-weight: 800;
             color: #176b45;
             margin: 15px 0 5px;
+            overflow-wrap: anywhere;
         }
 
-        .result-label {
+        .carbon-result-label {
             color: #75877a;
-            font-size: 13px;
+            font-size: 12px;
         }
 
-        .status {
+        .carbon-status {
             display: inline-block;
-            padding: 8px 15px;
-            margin-top: 17px;
+            padding: 8px 14px;
+            margin-top: 16px;
             border-radius: 20px;
             background: #e5f5e9;
             color: #176b45;
-            font-weight: bold;
-            font-size: 13px;
+            font-weight: 700;
+            font-size: 12px;
         }
 
-        .breakdown {
-            margin-top: 20px;
+        .carbon-breakdown {
+            margin-top: 25px;
             text-align: left;
         }
 
-        .breakdown-item {
+        .carbon-breakdown h3 {
+            font-size: 15px;
+        }
+
+        .carbon-breakdown-item {
             display: flex;
             justify-content: space-between;
             gap: 10px;
             padding: 13px 0;
             border-bottom: 1px solid #edf1ee;
-            font-size: 14px;
+            font-size: 12px;
         }
 
-        .recommendations {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
-        }
-
-        .tip {
-            background: white;
-            padding: 20px;
-            border-radius: 13px;
-            border: 1px solid #e1ede4;
-        }
-
-        .tip-icon {
-            font-size: 30px;
-        }
-
-        .tip h3 {
-            font-size: 16px;
+        .carbon-breakdown-item strong {
             color: #176b45;
+            text-align: right;
         }
 
-        .tip p {
-            color: #718278;
-            font-size: 13px;
+        .carbon-largest {
+            margin-top: 17px;
+            padding: 13px;
+            background: #eef7f0;
+            border-radius: 9px;
+            font-size: 12px;
             line-height: 1.6;
+            text-align: left;
         }
 
-        .result-message {
+        .carbon-yearly {
+            margin-top: 17px;
+            padding: 17px;
+            background: #104c32;
+            border-radius: 12px;
+            color: white;
+        }
+
+        .carbon-yearly strong {
+            display: block;
+            font-size: 23px;
+            margin-top: 8px;
+        }
+
+        .carbon-message {
+            margin-top: 22px;
+            padding: 18px;
             background: #eaf6ed;
             border-left: 5px solid #24a568;
             border-radius: 9px;
-            padding: 17px;
-            margin-top: 20px;
-            line-height: 1.6;
+            font-size: 13px;
+            line-height: 1.7;
         }
 
-        .disclaimer {
+        .carbon-tips {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .carbon-tip {
+            background: white;
+            padding: 21px;
+            border-radius: 14px;
+            border: 1px solid #e1ede4;
+        }
+
+        .carbon-tip-icon {
+            font-size: 30px;
+        }
+
+        .carbon-tip h3 {
+            font-size: 15px;
+            color: #176b45;
+        }
+
+        .carbon-tip p {
+            color: #718278;
             font-size: 12px;
             line-height: 1.7;
-            color: #78877d;
+        }
+
+        .carbon-disclaimer {
             margin-top: 25px;
+            color: #78877d;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .carbon-footer {
+            margin-top: 35px;
+            padding: 20px 0;
+            border-top: 1px solid #dce9df;
+            text-align: center;
+            color: #718278;
+            font-size: 12px;
+        }
+
+        .carbon-footer a {
+            color: #176b45;
+            text-decoration: none;
+            margin: 0 7px;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         @media(max-width: 750px) {
-            .calculator-grid {
+            .carbon-grid {
                 grid-template-columns: 1fr;
             }
 
-            .recommendations {
+            .carbon-tips {
                 grid-template-columns: 1fr;
             }
 
-            .hero h1 {
+            .carbon-hero {
+                padding: 27px 22px;
+            }
+
+            .carbon-hero h1 {
                 font-size: 24px;
+            }
+
+            .carbon-card {
+                padding: 20px;
+            }
+        }
+
+        @media(max-width: 380px) {
+            .carbon-page {
+                padding: 18px 12px 35px;
+            }
+
+            .carbon-result-number {
+                font-size: 28px;
             }
         }
     </style>
@@ -234,245 +365,358 @@
 
 <body>
 
-<div class="container">
+<main class="carbon-page">
 
-    <header class="hero">
+    <!-- HERO -->
+
+    <header class="carbon-hero">
+
         <h1>🌍 Carbon Footprint Calculator</h1>
 
         <p>
-            Calculate your estimated monthly carbon emissions
-            and discover simple ways to protect our environment.
+            Understand your estimated monthly carbon emissions
+            from electricity, transport fuels and LPG.
+            Discover practical ways to support a greener future.
         </p>
 
-        <span class="demo">EDUCATIONAL ESTIMATE</span>
+        <span class="carbon-tag">EDUCATIONAL ESTIMATE</span>
+
     </header>
 
-    <h2 class="section-title">Calculate Your Carbon Footprint</h2>
 
-    <div class="calculator-grid">
+    <!-- CALCULATOR -->
 
-        <div class="card">
+    <h2 class="carbon-title">Calculate Your Carbon Footprint</h2>
 
-            <h2>Enter Your Monthly Usage</h2>
+    <div class="carbon-grid">
 
-            <div class="field">
-                <label for="electricity">⚡ Electricity Consumption (kWh)</label>
-                <input type="number" id="electricity"
-                    min="0" max="100000" value="150">
-                <span class="hint">Enter monthly electricity usage.</span>
-            </div>
+        <!-- INPUT FORM -->
 
-            <div class="field">
-                <label for="vehicle">🚗 Vehicle Travel (km)</label>
-                <input type="number" id="vehicle"
-                    min="0" max="100000" value="300">
-                <span class="hint">Total distance travelled in one month.</span>
-            </div>
+        <section class="carbon-card">
 
-            <div class="field">
-                <label for="lpg">🔥 LPG Consumption (kg)</label>
-                <input type="number" id="lpg"
-                    min="0" max="10000" value="14.2">
-                <span class="hint">Approximate LPG used in one month.</span>
-            </div>
+            <h2>Enter Your Monthly Consumption</h2>
 
-            <button class="calculate-btn" id="calculateBtn">
-                Calculate Carbon Footprint
-            </button>
+            <form id="carbonCalculatorForm" novalidate>
 
-            <button class="calculate-btn reset-btn" id="resetBtn">
-                Reset Calculator
-            </button>
+                <div class="carbon-field">
 
-        </div>
+                    <label for="carbonElectricity">
+                        ⚡ Electricity Consumption (kWh)
+                    </label>
 
-        <div class="card result-card">
+                    <input
+                        type="number"
+                        id="carbonElectricity"
+                        min="0"
+                        step="any"
+                        value="150"
+                        placeholder="Example: 150"
+                    >
 
-            <div class="result-icon">🌱</div>
+                    <span class="carbon-hint">
+                        Monthly electricity consumption in units (kWh).
+                    </span>
 
-            <h2>Your Monthly Footprint</h2>
-
-            <div class="result-number" id="totalResult">0</div>
-
-            <div class="result-label">kg CO₂ equivalent / month</div>
-
-            <span class="status" id="impactStatus">
-                Awaiting calculation
-            </span>
-
-            <div class="breakdown">
-
-                <h3>Emission Breakdown</h3>
-
-                <div class="breakdown-item">
-                    <span>Electricity</span>
-                    <strong id="electricityResult">0 kg</strong>
                 </div>
 
-                <div class="breakdown-item">
-                    <span>Vehicle Travel</span>
-                    <strong id="vehicleResult">0 kg</strong>
+
+                <div class="carbon-field">
+
+                    <label for="carbonPetrol">
+                        🚗 Petrol Consumption (litres)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="carbonPetrol"
+                        min="0"
+                        step="any"
+                        value="20"
+                        placeholder="Example: 20"
+                    >
+
+                    <span class="carbon-hint">
+                        Total petrol used per month in litres.
+                    </span>
+
                 </div>
 
-                <div class="breakdown-item">
-                    <span>LPG Usage</span>
-                    <strong id="lpgResult">0 kg</strong>
+
+                <div class="carbon-field">
+
+                    <label for="carbonDiesel">
+                        🚙 Diesel Consumption (litres)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="carbonDiesel"
+                        min="0"
+                        step="any"
+                        value="0"
+                        placeholder="Example: 10"
+                    >
+
+                    <span class="carbon-hint">
+                        Total diesel used per month in litres.
+                    </span>
+
+                </div>
+
+
+                <div class="carbon-field">
+
+                    <label for="carbonLpg">
+                        🔥 LPG Consumption (kg)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="carbonLpg"
+                        min="0"
+                        step="any"
+                        value="14.2"
+                        placeholder="Example: 14.2"
+                    >
+
+                    <span class="carbon-hint">
+                        Approximate LPG consumed per month in kilograms.
+                    </span>
+
+                </div>
+
+
+                <div class="carbon-actions">
+
+                    <button
+                        type="submit"
+                        class="carbon-btn"
+                    >
+                        Calculate Carbon Footprint
+                    </button>
+
+                    <button
+                        type="button"
+                        id="resetCarbonCalculator"
+                        class="carbon-btn carbon-btn-reset"
+                    >
+                        Reset Calculator
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <!-- ERROR MESSAGE -->
+
+            <div
+                id="carbonError"
+                class="carbon-error"
+                role="alert"
+                hidden
+            ></div>
+
+        </section>
+
+
+        <!-- RESULTS -->
+
+        <section class="carbon-card">
+
+            <!-- INITIAL PLACEHOLDER -->
+
+            <div
+                id="carbonPlaceholder"
+                class="carbon-placeholder"
+            >
+
+                <div class="carbon-placeholder-icon">🌱</div>
+
+                <h3>Your Carbon Results</h3>
+
+                <p>
+                    Enter your monthly consumption and click
+                    Calculate Carbon Footprint to see your
+                    estimated emissions.
+                </p>
+
+            </div>
+
+
+            <!-- CALCULATED RESULTS -->
+
+            <div
+                id="carbonResults"
+                class="carbon-results"
+                hidden
+            >
+
+                <div class="carbon-result-icon">🌍</div>
+
+                <h2>Your Monthly Footprint</h2>
+
+                <div
+                    class="carbon-result-number"
+                    id="totalMonthlyEmission"
+                >
+                    0 kg CO₂
+                </div>
+
+                <div class="carbon-result-label">
+                    Estimated monthly carbon emissions
+                </div>
+
+
+                <div class="carbon-breakdown">
+
+                    <h3>Emission Breakdown</h3>
+
+                    <div class="carbon-breakdown-item">
+                        <span>Electricity</span>
+                        <strong id="electricityEmission">0 kg</strong>
+                    </div>
+
+                    <div class="carbon-breakdown-item">
+                        <span>Petrol</span>
+                        <strong id="petrolEmission">0 kg</strong>
+                    </div>
+
+                    <div class="carbon-breakdown-item">
+                        <span>Diesel</span>
+                        <strong id="dieselEmission">0 kg</strong>
+                    </div>
+
+                    <div class="carbon-breakdown-item">
+                        <span>LPG</span>
+                        <strong id="lpgEmission">0 kg</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="carbon-yearly">
+
+                    <span>Estimated Yearly Emissions</span>
+
+                    <strong id="totalYearlyEmission">
+                        0 kg CO₂
+                    </strong>
+
+                </div>
+
+
+                <div class="carbon-largest">
+
+                    <strong>Largest emission source:</strong>
+
+                    <span id="largestEmissionSource">
+                        Not calculated
+                    </span>
+
                 </div>
 
             </div>
 
-        </div>
+        </section>
 
     </div>
 
-    <div class="result-message" id="resultMessage">
-        Enter your monthly usage and calculate your estimated
-        carbon footprint to receive recommendations.
-    </div>
 
-    <h2 class="section-title">🌿 Reduce Your Carbon Footprint</h2>
+    <!-- RECOMMENDATIONS -->
 
-    <div class="recommendations">
+    <h2 class="carbon-title">🌿 Reduce Your Carbon Footprint</h2>
 
-        <div class="tip">
-            <div class="tip-icon">☀️</div>
+    <section class="carbon-tips">
+
+        <article class="carbon-tip">
+
+            <div class="carbon-tip-icon">☀️</div>
+
             <h3>Use Solar Energy</h3>
+
             <p>
                 Consider rooftop solar energy to reduce
                 electricity-related emissions.
             </p>
-        </div>
 
-        <div class="tip">
-            <div class="tip-icon">🚲</div>
+        </article>
+
+
+        <article class="carbon-tip">
+
+            <div class="carbon-tip-icon">🚲</div>
+
             <h3>Choose Green Transport</h3>
+
             <p>
                 Walk, cycle, use public transport or share
                 vehicles whenever possible.
             </p>
-        </div>
 
-        <div class="tip">
-            <div class="tip-icon">💡</div>
+        </article>
+
+
+        <article class="carbon-tip">
+
+            <div class="carbon-tip-icon">💡</div>
+
             <h3>Save Electricity</h3>
+
             <p>
                 Switch off unused appliances and choose
                 energy-efficient electrical devices.
             </p>
-        </div>
 
-    </div>
+        </article>
 
-    <p class="disclaimer">
-        Disclaimer: This calculator uses simplified illustrative
-        emission factors: electricity 0.70 kg CO₂e/kWh, vehicle
-        travel 0.12 kg CO₂e/km, and LPG 3.0 kg CO₂e/kg.
-        Actual emissions depend on electricity sources, vehicle
-        type, fuel, location and other factors. This is an
-        educational estimate, not an official carbon audit.
+    </section>
+
+
+    <!-- DISCLAIMER -->
+
+    <p class="carbon-disclaimer">
+
+        <strong>Disclaimer:</strong>
+        This calculator uses illustrative emission factors:
+        electricity 0.716 kg CO₂/kWh, petrol 2.31 kg CO₂/litre,
+        diesel 2.68 kg CO₂/litre and LPG 3.0 kg CO₂/kg.
+        These are simplified estimates and may not represent
+        verified regional or lifecycle emissions. Actual
+        emissions depend on fuel composition, electricity
+        generation and other factors. This tool is for
+        educational purposes, not an official carbon audit.
+
     </p>
 
-</div>
+
+    <!-- FOOTER -->
+
+    <footer class="carbon-footer">
+
+        <p>GREENCONNECT | Connect • Learn • Sustain</p>
+
+        <a href="../index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="awareness.html">Awareness</a>
+        <a href="solar-calculator.html">Solar Calculator</a>
+        <a href="community.html">Community</a>
+
+        <p>© <span id="carbonYear"></span> GREENCONNECT</p>
+
+    </footer>
+
+</main>
+
+
+<!-- JAVASCRIPT CONNECTION -->
+
+<script src="../js/main.js"></script>
+<script src="../js/carbon-calculator.js"></script>
 
 <script>
-
-    const electricityInput = document.getElementById("electricity");
-    const vehicleInput = document.getElementById("vehicle");
-    const lpgInput = document.getElementById("lpg");
-
-    function calculateFootprint() {
-
-        const electricity = Number(electricityInput.value);
-        const vehicle = Number(vehicleInput.value);
-        const lpg = Number(lpgInput.value);
-
-        const inputs = [electricity, vehicle, lpg];
-
-        if (inputs.some(value =>
-            !Number.isFinite(value) || value < 0 || value > 100000
-        )) {
-            alert("Please enter valid non-negative values.");
-            return;
-        }
-
-        // Illustrative emission factors
-        const electricityEmission = electricity * 0.70;
-        const vehicleEmission = vehicle * 0.12;
-        const lpgEmission = lpg * 3.0;
-
-        const total =
-            electricityEmission +
-            vehicleEmission +
-            lpgEmission;
-
-        document.getElementById("totalResult").textContent =
-            total.toFixed(1);
-
-        document.getElementById("electricityResult").textContent =
-            electricityEmission.toFixed(1) + " kg";
-
-        document.getElementById("vehicleResult").textContent =
-            vehicleEmission.toFixed(1) + " kg";
-
-        document.getElementById("lpgResult").textContent =
-            lpgEmission.toFixed(1) + " kg";
-
-        const status = document.getElementById("impactStatus");
-        const message = document.getElementById("resultMessage");
-
-        if (total < 100) {
-
-            status.textContent = "Lower estimated footprint";
-
-            message.textContent =
-                "Your estimated emissions are relatively low " +
-                "under this calculator's illustrative model. " +
-                "Continue practising sustainable habits.";
-
-        } else if (total < 300) {
-
-            status.textContent = "Moderate estimated footprint";
-
-            message.textContent =
-                "There is room to reduce your emissions. " +
-                "Try saving electricity and choosing greener transport.";
-
-        } else {
-
-            status.textContent = "Higher estimated footprint";
-
-            message.textContent =
-                "Your estimated emissions are relatively high " +
-                "under this illustrative model. Review electricity, " +
-                "travel and LPG usage to identify possible reductions.";
-        }
-
-    }
-
-    document.getElementById("calculateBtn")
-        .addEventListener("click", calculateFootprint);
-
-    document.getElementById("resetBtn")
-        .addEventListener("click", function() {
-
-            electricityInput.value = 150;
-            vehicleInput.value = 300;
-            lpgInput.value = 14.2;
-
-            document.getElementById("totalResult").textContent = "0";
-            document.getElementById("electricityResult").textContent = "0 kg";
-            document.getElementById("vehicleResult").textContent = "0 kg";
-            document.getElementById("lpgResult").textContent = "0 kg";
-
-            document.getElementById("impactStatus").textContent =
-                "Awaiting calculation";
-
-            document.getElementById("resultMessage").textContent =
-                "Enter your monthly usage and calculate your estimated " +
-                "carbon footprint to receive recommendations.";
-
-        });
-
+    document.getElementById("carbonYear").textContent =
+        new Date().getFullYear();
 </script>
 
 </body>

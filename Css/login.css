@@ -420,3 +420,38 @@
         font-size: 30px;
     }
 }
+
+/* PASSWORD STRENGTH INDICATOR FIX */
+
+.auth-form-group .password-strength {
+    width: 100%;
+    height: auto;
+    margin-top: 9px;
+    padding: 0;
+    background: transparent;
+    overflow: visible;
+}
+
+.password-strength-track {
+    width: 100%;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #e7eee9;
+}
+
+#passwordStrengthBar {
+    width: 0;
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.3s ease, background 0.3s ease;
+}
+
+#passwordStrengthText {
+    display: block;
+    margin-top: 6px;
+    color: #718078;
+    font-size: 12px;
+}
+
+

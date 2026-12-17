@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,295 +18,197 @@
 
 <body class="auth-page">
 
-    <main class="auth-layout">
+<main class="auth-layout">
 
-        <!-- LEFT BRANDING SECTION -->
-        <section class="auth-visual">
+    <section class="auth-visual">
 
-            <a href="index.html" class="auth-brand">
-                <span class="brand-icon">🌿</span>
-                <span class="brand-text">
-                    <strong>GREENCONNECT</strong>
-                    <small>Powering a Greener Tomorrow</small>
-                </span>
-            </a>
+        <a href="index.html" class="auth-brand">
+            <span class="brand-icon">🌿</span>
+            <span class="brand-text">
+                <strong>GREENCONNECT</strong>
+                <small>Powering a Greener Tomorrow</small>
+            </span>
+        </a>
 
-            <div class="auth-visual-content">
+        <div class="auth-visual-content">
 
-                <span class="auth-visual-badge">
-                    🌍 Join the Green Revolution
-                </span>
+            <span class="auth-visual-badge">
+                🌍 Join the Green Revolution
+            </span>
 
-                <h1>
-                    Your Journey
-                    <span>Starts Here.</span>
-                </h1>
+            <h1>Your Journey <span>Starts Here.</span></h1>
 
-                <p>
-                    Create your account and explore smarter energy
-                    solutions, renewable technologies, and a
-                    sustainable community.
-                </p>
+            <p>
+                Create your account and explore smarter energy
+                solutions, renewable technologies, and a
+                sustainable community.
+            </p>
 
-                <div class="auth-visual-features">
-                    <div>✓ Track Your Energy Usage</div>
-                    <div>✓ Explore Smart Energy Solutions</div>
-                    <div>✓ Connect With Green Communities</div>
+            <div class="auth-visual-features">
+                <div>✓ Track Your Energy Usage</div>
+                <div>✓ Explore Smart Energy Solutions</div>
+                <div>✓ Connect With Green Communities</div>
+            </div>
+
+            <div class="auth-illustration">
+                <div class="auth-sun">☀️</div>
+                <div class="auth-earth">🌱</div>
+                <div class="auth-energy-label">
+                    Together for a Cleaner Planet.
+                </div>
+            </div>
+
+        </div>
+
+        <p class="auth-visual-footer">
+            © <span id="authYear"></span> GREENCONNECT.
+            Building a sustainable future.
+        </p>
+
+    </section>
+
+    <section class="auth-form-section">
+
+        <div class="auth-card">
+
+            <div class="auth-mobile-brand">
+                🌿 GREENCONNECT
+            </div>
+
+            <div class="auth-heading">
+                <span class="auth-welcome">GET STARTED</span>
+                <h2>Create your account</h2>
+                <p>Join GREENCONNECT and start your sustainable journey.</p>
+            </div>
+
+            <div id="authMessage" class="auth-message"
+                 role="alert" aria-live="polite"></div>
+
+            <form id="registerForm" novalidate>
+
+                <div class="auth-form-group">
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName" name="name"
+                        class="auth-input" placeholder="Enter your full name"
+                        autocomplete="name" required>
                 </div>
 
-                <div class="auth-illustration">
-                    <div class="auth-sun">☀️</div>
-                    <div class="auth-earth">🌱</div>
-                    <div class="auth-energy-label">
-                        Together for a Cleaner Planet.
+                <div class="auth-form-group">
+                    <label for="registerPhone">Mobile Number</label>
+                    <input type="tel" id="registerPhone" name="phone"
+                        class="auth-input" placeholder="Enter your mobile number"
+                        autocomplete="tel" inputmode="numeric" required>
+                </div>
+
+                <div class="auth-form-group">
+                    <label for="registerEmail">Email Address</label>
+                    <input type="email" id="registerEmail" name="email"
+                        class="auth-input" placeholder="Enter your email address"
+                        autocomplete="email" required>
+                </div>
+
+                <div class="auth-form-group">
+                    <label for="registerUsername">Username</label>
+                    <input type="text" id="registerUsername" name="username"
+                        class="auth-input" placeholder="Choose a username"
+                        autocomplete="username" required>
+                </div>
+
+                <div class="auth-form-group">
+                    <label for="registerPassword">Password</label>
+
+                    <div class="auth-password-wrapper">
+                        <input type="password" id="registerPassword"
+                            name="password" class="auth-input"
+                            placeholder="Create a password"
+                            autocomplete="new-password" required>
+
+                        <button type="button" class="auth-password-toggle"
+                            data-toggle-password="registerPassword"
+                            aria-label="Show password">👁</button>
+                    </div>
+
+                    <div class="password-strength">
+                        <div class="password-strength-track">
+                            <div id="passwordStrengthBar"></div>
+                        </div>
+                        <small id="passwordStrengthText">Password strength</small>
                     </div>
                 </div>
+
+                <div class="auth-form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+
+                    <div class="auth-password-wrapper">
+                        <input type="password" id="confirmPassword"
+                            name="confirmPassword" class="auth-input"
+                            placeholder="Re-enter your password"
+                            autocomplete="new-password" required>
+
+                        <button type="button" class="auth-password-toggle"
+                            data-toggle-password="confirmPassword"
+                            aria-label="Show password">👁</button>
+                    </div>
+                </div>
+
+                <div class="auth-options">
+                    <label class="auth-checkbox">
+                        <input type="checkbox" id="acceptTerms"
+                            name="acceptTerms" required>
+                        <span>
+                            I agree to the Terms of Service and Privacy Policy.
+                        </span>
+                    </label>
+                </div>
+
+                <button type="submit" class="auth-submit" id="registerSubmit">
+                    Create Account <span>→</span>
+                </button>
+
+            </form>
+
+            <div class="auth-divider">
+                <span></span>
+                <p>OR SIGN UP WITH</p>
+                <span></span>
+            </div>
+
+            <div class="auth-socials">
+
+                <button type="button" class="auth-social-btn"
+                    data-auth-provider="google" aria-label="Sign up with Google">
+                    <strong>G</strong><span>Google</span>
+                </button>
+
+                <button type="button" class="auth-social-btn"
+                    data-auth-provider="apple" aria-label="Sign up with Apple">
+                    <strong>●</strong><span>Apple</span>
+                </button>
+
+                <button type="button" class="auth-social-btn"
+                    data-auth-provider="github" aria-label="Sign up with GitHub">
+                    <strong>⌘</strong><span>GitHub</span>
+                </button>
 
             </div>
 
-            <p class="auth-visual-footer">
-                © <span id="authYear"></span> GREENCONNECT.
-                Building a sustainable future.
-            </p>
+            <div class="auth-register-link">
+                Already have an account?
+                <a href="login.html">Sign In</a>
+            </div>
 
-        </section>
+            <div class="auth-back-home">
+                <a href="index.html">← Back to Home</a>
+            </div>
 
+        </div>
 
-        <!-- RIGHT REGISTRATION SECTION -->
-        <section class="auth-form-section">
+    </section>
 
-            <div class="auth-card">
+</main>
 
-                <div class="auth-mobile-brand">
-                    🌿 GREENCONNECT
-                </div>
-
-                <div class="auth-heading">
-                    <span class="auth-welcome">GET STARTED</span>
-                    <h2>Create your account</h2>
-                    <p>
-                        Join GREENCONNECT and start your sustainable journey.
-                    </p>
-                </div>
-
-                <div id="authMessage" class="auth-message" role="alert" aria-live="polite"></div>
-
-                <form id="registerForm" novalidate>
-
-                    <!-- FULL NAME -->
-                    <div class="auth-form-group">
-                        <label for="registerName">Full Name</label>
-
-                        <input
-                            type="text"
-                            id="registerName"
-                            name="name"
-                            class="auth-input"
-                            placeholder="Enter your full name"
-                            autocomplete="name"
-                            required
-                        >
-                    </div>
-
-                    <!-- PHONE -->
-                    <div class="auth-form-group">
-                        <label for="registerPhone">Mobile Number</label>
-
-                        <input
-                            type="tel"
-                            id="registerPhone"
-                            name="phone"
-                            class="auth-input"
-                            placeholder="Enter your mobile number"
-                            autocomplete="tel"
-                            inputmode="numeric"
-                            required
-                        >
-                    </div>
-
-                    <!-- EMAIL -->
-                    <div class="auth-form-group">
-                        <label for="registerEmail">Email Address</label>
-
-                        <input
-                            type="email"
-                            id="registerEmail"
-                            name="email"
-                            class="auth-input"
-                            placeholder="Enter your email address"
-                            autocomplete="email"
-                            required
-                        >
-                    </div>
-
-                    <!-- USERNAME -->
-                    <div class="auth-form-group">
-                        <label for="registerUsername">Username</label>
-
-                        <input
-                            type="text"
-                            id="registerUsername"
-                            name="username"
-                            class="auth-input"
-                            placeholder="Choose a username"
-                            autocomplete="username"
-                            required
-                        >
-                    </div>
-
-                    <!-- PASSWORD -->
-                    <div class="auth-form-group">
-                        <label for="registerPassword">Password</label>
-
-                        <div class="auth-password-wrapper">
-                            <input
-                                type="password"
-                                id="registerPassword"
-                                name="password"
-                                class="auth-input"
-                                placeholder="Create a password"
-                                autocomplete="new-password"
-                                required
-                            >
-
-                            <button
-                                type="button"
-                                class="auth-password-toggle"
-                                data-toggle-password="registerPassword"
-                                aria-label="Show password"
-                            >
-                                👁
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- CONFIRM PASSWORD -->
-                    <div class="auth-form-group">
-                        <label for="confirmPassword">Confirm Password</label>
-
-                        <div class="auth-password-wrapper">
-                            <input
-                                type="password"
-                                id="confirmPassword"
-                                name="confirmPassword"
-                                class="auth-input"
-                                placeholder="Re-enter your password"
-                                autocomplete="new-password"
-                                required
-                            >
-
-                            <button
-                                type="button"
-                                class="auth-password-toggle"
-                                data-toggle-password="confirmPassword"
-                                aria-label="Show password"
-                            >
-                                👁
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- TERMS -->
-                    <div class="auth-options">
-                        <label class="auth-checkbox">
-                            <input
-                                type="checkbox"
-                                id="acceptTerms"
-                                name="acceptTerms"
-                                required
-                            >
-
-                            <span>
-                                I agree to the Terms of Service and Privacy Policy.
-                            </span>
-                        </label>
-                    </div>
-
-                    <!-- CREATE ACCOUNT -->
-                    <button type="submit" class="auth-submit" id="registerSubmit">
-                        Create Account
-                        <span>→</span>
-                    </button>
-
-                </form>
-
-
-                <!-- DIVIDER -->
-                <div class="auth-divider">
-                    <span></span>
-                    <p>OR SIGN UP WITH</p>
-                    <span></span>
-                </div>
-
-
-                <!-- SOCIAL SIGN UP -->
-                <div class="auth-socials">
-
-                    <button
-                        type="button"
-                        class="auth-social-btn"
-                        data-auth-provider="google"
-                        aria-label="Sign up with Google"
-                    >
-                        <strong>G</strong>
-                        <span>Google</span>
-                    </button>
-
-                    <button
-                        type="button"
-                        class="auth-social-btn"
-                        data-auth-provider="apple"
-                        aria-label="Sign up with Apple"
-                    >
-                        <strong>●</strong>
-                        <span>Apple</span>
-                    </button>
-
-                    <button
-                        type="button"
-                        class="auth-social-btn"
-                        data-auth-provider="github"
-                        aria-label="Sign up with GitHub"
-                    >
-                        <strong>⌘</strong>
-                        <span>GitHub</span>
-                    </button>
-
-                </div>
-
-                
-                <!-- LOGIN LINK -->
-                <div class="auth-register-link">
-                    Already have an account?
-                    <a href="login.html">Sign In</a>
-                </div>
-
-                <div class="auth-back-home">
-                    <a href="index.html">← Back to Home</a>
-                </div>
-              </div>
-
-                        <!-- PASSWORD STRENGTH -->
-                        <div class="password-strength">
-                            <div class="password-strength-track">
-                                <div id="passwordStrengthBar"></div>
-                            </div>
-                            <small id="passwordStrengthText">Password strength</small>
-                        </div>
-
-                    </div>
-
-                    <!-- CONFIRM PASSWORD -->
-
-                        
-        </section>
-
-    </main>
-
-
-    <!-- SUPABASE SDK -->
+<!-- Load each script only once, in this order -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script src="js/supabase.js"></script>
 <script src="js/auth.js"></script>
 
@@ -315,15 +216,6 @@
     document.getElementById("authYear").textContent =
         new Date().getFullYear();
 </script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-    <script src="js/supabase.js"></script>
-    <script src="js/auth.js"></script>
-
-    <script>
-        document.getElementById("authYear").textContent =
-            new Date().getFullYear();
-    </script>
 
 </body>
 </html>

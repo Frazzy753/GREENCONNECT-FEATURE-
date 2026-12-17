@@ -1,4 +1,5 @@
 
+
 /* ==========================================================
    GREENCONNECT 3.0
    AUTHENTICATION MODULE
@@ -29,15 +30,18 @@ const authSelect = (selector, parent = document) =>
 const authSelectAll = (selector, parent = document) =>
     [...parent.querySelectorAll(selector)];
 
+const authRootPath = () =>
+    window.location.pathname.includes("/pages/") ? "../" : "";
+
 
 /* ==========================================================
-   03. VALIDATION FUNCTIONS
+   03. VALIDATION
 ========================================================== */
 
 const AuthValidation = {
 
     name(value) {
-        return value.trim().length >= 2;
+        return /^[a-zA-Z\s.'-]{2,100}$/.test(value.trim());
     },
 
     email(value) {
@@ -64,7 +68,26 @@ const AuthValidation = {
 
 
 /* ==========================================================
-   04. PASSWORD STRENGTH CHECKER
+   04. SUPABASE CONNECTION CHECK
+========================================================== */
+
+function getAuthService() {
+
+    if (
+        typeof GREENCONNECT_SUPABASE === "undefined" ||
+        !GREENCONNECT_SUPABASE
+    ) {
+        throw new Error(
+            "Supabase is not initialized. Check supabase.js."
+        );
+    }
+
+    return GREENCONNECT_SUPABASE;
+}
+
+
+/* ==========================================================
+   05. PASSWORD STRENGTH
 ========================================================== */
 
 function checkPasswordStrength(password) {
@@ -77,10 +100,18 @@ function checkPasswordStrength(password) {
     if (/[0-9]/.test(password)) score++;
     if (/[^A-Za-z0-9]/.test(password)) score++;
 
+    if (!password) {
+        return {
+            label: "",
+            score: 0,
+            color: "#cccccc"
+        };
+    }
+
     if (score <= 2) {
         return {
             label: "Weak",
-            score: score,
+            score,
             color: "#e05b55"
         };
     }
@@ -88,33 +119,97 @@ function checkPasswordStrength(password) {
     if (score <= 4) {
         return {
             label: "Medium",
-            score: score,
+            score,
             color: "#e8a32b"
         };
     }
 
     return {
         label: "Strong",
-        score: score,
+        score,
         color: "#20a464"
     };
-
 }
 
 
 /* ==========================================================
-   05. PASSWORD VISIBILITY
+   06. NOTIFICATION
 ========================================================== */
 
-document.addEventListener("DOMContentLoaded", () => {
+function authNotify(title, message, type = "info") {
+
+    if (typeof showNotification === "function") {
+        showNotification(title, message, type);
+    } else {
+        alert(`${title}\n\n${message}`);
+    }
+}
+
+
+/* ==========================================================
+   07. FIELD ERROR HANDLING
+========================================================== */
+
+function showFieldError(input, message) {
+
+    if (!input) return;
+
+    input.classList.add("gc-input-error");
+
+    let error = input.parentElement.querySelector(
+        ".auth-error"
+    );
+
+    if (!error) {
+
+        error = document.createElement("small");
+
+        error.className = "auth-error";
+
+        error.style.cssText = `
+            display: block;
+            color: #e05b55;
+            font-size: 12px;
+            margin-top: 5px;
+        `;
+
+        input.parentElement.appendChild(error);
+    }
+
+    error.textContent = message;
+    input.setAttribute("aria-invalid", "true");
+}
+
+
+function clearFieldError(input) {
+
+    if (!input) return;
+
+    input.classList.remove("gc-input-error");
+
+    input.removeAttribute("aria-invalid");
+
+    const error = input.parentElement.querySelector(
+        ".auth-error"
+    );
+
+    if (error) error.remove();
+}
+
+
+/* ==========================================================
+   08. PASSWORD VISIBILITY
+========================================================== */
+
+function initializePasswordVisibility() {
 
     authSelectAll("[data-toggle-password]").forEach(button => {
 
         button.addEventListener("click", () => {
 
-            const inputId = button.dataset.togglePassword;
-
-            const input = document.getElementById(inputId);
+            const input = document.getElementById(
+                button.dataset.togglePassword
+            );
 
             if (!input) return;
 
@@ -127,20 +222,20 @@ document.addEventListener("DOMContentLoaded", () => {
                 showing ? "Show password" : "Hide password"
             );
 
-            button.classList.toggle("password-visible", !showing);
-
+            button.classList.toggle(
+                "password-visible",
+                !showing
+            );
         });
-
     });
-
-});
+}
 
 
 /* ==========================================================
-   06. PASSWORD STRENGTH DISPLAY
+   09. PASSWORD STRENGTH DISPLAY
 ========================================================== */
 
-document.addEventListener("DOMContentLoaded", () => {
+function initializePasswordStrength() {
 
     const passwordInput = authSelect("#registerPassword");
 
@@ -152,7 +247,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     passwordInput.addEventListener("input", () => {
 
-        const result = checkPasswordStrength(passwordInput.value);
+        const result = checkPasswordStrength(
+            passwordInput.value
+        );
 
         if (strengthText) {
             strengthText.textContent = result.label;
@@ -165,65 +262,43 @@ document.addEventListener("DOMContentLoaded", () => {
                 `${(result.score / 5) * 100}%`;
 
             strengthBar.style.backgroundColor = result.color;
-
         }
-
     });
-
-});
+}
 
 
 /* ==========================================================
-   07. FIELD ERROR DISPLAY
+   10. BUTTON LOADING
 ========================================================== */
 
-function showFieldError(input, message) {
+function setAuthLoading(button, loading, loadingText = "Please wait...") {
 
-    if (!input) return;
+    if (!button) return;
 
-    input.classList.add("gc-input-error");
+    if (loading) {
 
-    let error = input.parentElement.querySelector(".auth-error");
+        button.dataset.originalText = button.textContent.trim();
 
-    if (!error) {
+        button.disabled = true;
 
-        error = document.createElement("small");
+        button.textContent = loadingText;
 
-        error.className = "auth-error";
+    } else {
 
-        error.style.cssText = `
-            color: #e05b55;
-            font-size: 11px;
-            margin-top: 5px;
-        `;
+        button.disabled = false;
 
-        input.parentElement.appendChild(error);
-
+        if (button.dataset.originalText) {
+            button.textContent = button.dataset.originalText;
+        }
     }
-
-    error.textContent = message;
-
-}
-
-
-function clearFieldError(input) {
-
-    if (!input) return;
-
-    input.classList.remove("gc-input-error");
-
-    const error = input.parentElement.querySelector(".auth-error");
-
-    if (error) error.remove();
-
 }
 
 
 /* ==========================================================
-   08. REGISTER FORM VALIDATION
+   11. REGISTRATION
 ========================================================== */
 
-document.addEventListener("DOMContentLoaded", () => {
+function initializeRegistration() {
 
     const registerForm = authSelect("#registerForm");
 
@@ -241,8 +316,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const confirmPassword = authSelect("#confirmPassword");
         const terms = authSelect("#acceptTerms");
 
-        let valid = true;
-
         const fields = [
             name,
             phone,
@@ -254,42 +327,72 @@ document.addEventListener("DOMContentLoaded", () => {
 
         fields.forEach(clearFieldError);
 
-        if (name && !AuthValidation.name(name.value)) {
+        let valid = true;
 
-            showFieldError(name, "Enter your full name.");
+        // Check required HTML elements.
 
-            valid = false;
+        if (fields.some(field => !field)) {
 
+            authNotify(
+                "Form error",
+                "Some registration fields are missing. Check your HTML element IDs.",
+                "error"
+            );
+
+            return;
         }
 
-        if (phone && !AuthValidation.phone(phone.value)) {
+        // Full name.
 
-            showFieldError(phone, "Enter a valid 10-digit Indian mobile number.");
-
-            valid = false;
-
-        }
-
-        if (email && !AuthValidation.email(email.value)) {
-
-            showFieldError(email, "Enter a valid email address.");
-
-            valid = false;
-
-        }
-
-        if (username && !AuthValidation.username(username.value)) {
+        if (!AuthValidation.name(name.value)) {
 
             showFieldError(
-                username,
-                "Use 4 to 20 letters, numbers or underscores."
+                name,
+                "Enter your valid full name."
             );
 
             valid = false;
-
         }
 
-        if (password && !AuthValidation.password(password.value)) {
+        // Phone number.
+
+        if (!AuthValidation.phone(phone.value)) {
+
+            showFieldError(
+                phone,
+                "Enter a valid 10-digit Indian mobile number."
+            );
+
+            valid = false;
+        }
+
+        // Email.
+
+        if (!AuthValidation.email(email.value)) {
+
+            showFieldError(
+                email,
+                "Enter a valid email address."
+            );
+
+            valid = false;
+        }
+
+        // Username.
+
+        if (!AuthValidation.username(username.value)) {
+
+            showFieldError(
+                username,
+                "Username must contain 4-20 letters, numbers or underscores."
+            );
+
+            valid = false;
+        }
+
+        // Password.
+
+        if (!AuthValidation.password(password.value)) {
 
             showFieldError(
                 password,
@@ -297,17 +400,14 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             valid = false;
-
         }
 
-        if (
-            password &&
-            confirmPassword &&
-            !AuthValidation.confirmPassword(
-                password.value,
-                confirmPassword.value
-            )
-        ) {
+        // Confirm password.
+
+        if (!AuthValidation.confirmPassword(
+            password.value,
+            confirmPassword.value
+        )) {
 
             showFieldError(
                 confirmPassword,
@@ -315,43 +415,22 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             valid = false;
-
         }
+
+        // Terms and conditions.
 
         if (terms && !terms.checked) {
 
-            if (typeof showNotification === "function") {
-
-                showNotification(
-                    "Terms required",
-                    "Please accept the terms and conditions.",
-                    "warning"
-                );
-
-            } else {
-
-                alert("Please accept the terms and conditions.");
-
-            }
+            authNotify(
+                "Terms required",
+                "Please accept the terms and conditions.",
+                "warning"
+            );
 
             valid = false;
-
         }
 
         if (!valid) return;
-
-        if (
-            typeof GREENCONNECT_SUPABASE === "undefined" ||
-            typeof GREENCONNECT_SUPABASE.signUp !== "function"
-        ) {
-
-            alert(
-                "Form validation successful. Supabase authentication is not configured yet."
-            );
-
-            return;
-
-        }
 
         const submitButton = registerForm.querySelector(
             'button[type="submit"]'
@@ -359,50 +438,68 @@ document.addEventListener("DOMContentLoaded", () => {
 
         try {
 
-            if (submitButton) submitButton.disabled = true;
+            setAuthLoading(
+                submitButton,
+                true,
+                "Creating account..."
+            );
 
-            const result = await GREENCONNECT_SUPABASE.signUp({
-                name: name?.value.trim(),
-                phone: phone?.value.trim(),
-                username: username?.value.trim(),
-                email: email?.value.trim(),
-                password: password?.value
+            const supabase = getAuthService();
+
+            if (typeof supabase.signUp !== "function") {
+                throw new Error("Supabase signUp function is missing.");
+            }
+
+            const result = await supabase.signUp({
+
+                name: name.value.trim(),
+
+                phone: phone.value.trim(),
+
+                username: username.value.trim(),
+
+                email: email.value.trim(),
+
+                password: password.value
+
             });
 
-            if (result.error) {
+            if (result?.error) {
                 throw result.error;
             }
 
-            alert(
-                "Registration successful. Check your email if verification is required."
+            authNotify(
+                "Registration successful",
+                "Your account has been created. Check your email if verification is required.",
+                "success"
             );
 
-            window.location.href = GREENCONNECT_AUTH.loginPage;
+            window.location.href =
+                authRootPath() + GREENCONNECT_AUTH.loginPage;
 
         } catch (error) {
 
-            console.error("Registration error:", error);
+            console.error("GREENCONNECT Registration Error:", error);
 
-            alert(
-                error.message || "Registration failed. Please try again."
+            authNotify(
+                "Registration failed",
+                error.message || "Unable to create your account.",
+                "error"
             );
 
         } finally {
 
-            if (submitButton) submitButton.disabled = false;
-
+            setAuthLoading(submitButton, false);
         }
-
     });
-
-});
+}
 
 
 /* ==========================================================
-   09. LOGIN FORM
+   12. LOGIN
 ========================================================== */
 
-document.addEventListener("DOMContentLoaded", () => {
+function initializeLogin() {
 
     const loginForm = authSelect("#loginForm");
 
@@ -413,9 +510,19 @@ document.addEventListener("DOMContentLoaded", () => {
         event.preventDefault();
 
         const email = authSelect("#loginEmail");
+
         const password = authSelect("#loginPassword");
 
-        if (!email || !password) return;
+        if (!email || !password) {
+
+            authNotify(
+                "Form error",
+                "Login email or password field is missing.",
+                "error"
+            );
+
+            return;
+        }
 
         clearFieldError(email);
         clearFieldError(password);
@@ -424,37 +531,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!AuthValidation.email(email.value)) {
 
-            showFieldError(email, "Enter a valid email address.");
+            showFieldError(
+                email,
+                "Enter a valid email address."
+            );
 
             valid = false;
-
         }
 
         if (!AuthValidation.password(password.value)) {
 
             showFieldError(
                 password,
-                "Enter a password with at least 8 characters."
+                "Password must contain at least 8 characters."
             );
 
             valid = false;
-
         }
 
         if (!valid) return;
-
-        if (
-            typeof GREENCONNECT_SUPABASE === "undefined" ||
-            typeof GREENCONNECT_SUPABASE.signIn !== "function"
-        ) {
-
-            alert(
-                "Login validation successful. Supabase authentication is not configured yet."
-            );
-
-            return;
-
-        }
 
         const submitButton = loginForm.querySelector(
             'button[type="submit"]'
@@ -462,43 +557,56 @@ document.addEventListener("DOMContentLoaded", () => {
 
         try {
 
-            if (submitButton) submitButton.disabled = true;
+            setAuthLoading(
+                submitButton,
+                true,
+                "Signing in..."
+            );
 
-            const result = await GREENCONNECT_SUPABASE.signIn({
+            const supabase = getAuthService();
+
+            if (typeof supabase.signIn !== "function") {
+                throw new Error("Supabase signIn function is missing.");
+            }
+
+            const result = await supabase.signIn({
+
                 email: email.value.trim(),
+
                 password: password.value
+
             });
 
-            if (result.error) {
+            if (result?.error) {
                 throw result.error;
             }
 
-            window.location.href = GREENCONNECT_AUTH.dashboardPage;
+            window.location.href =
+                authRootPath() + GREENCONNECT_AUTH.dashboardPage;
 
         } catch (error) {
 
-            console.error("Login error:", error);
+            console.error("GREENCONNECT Login Error:", error);
 
-            alert(
-                error.message || "Login failed. Check your credentials."
+            authNotify(
+                "Login failed",
+                error.message || "Check your email and password.",
+                "error"
             );
 
         } finally {
 
-            if (submitButton) submitButton.disabled = false;
-
+            setAuthLoading(submitButton, false);
         }
-
     });
-
-});
+}
 
 
 /* ==========================================================
-   10. FORGOT PASSWORD
+   13. FORGOT PASSWORD
 ========================================================== */
 
-document.addEventListener("DOMContentLoaded", () => {
+function initializeForgotPassword() {
 
     const forgotPassword = authSelect("#forgotPassword");
 
@@ -512,56 +620,55 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!email || !AuthValidation.email(email.value)) {
 
-            alert("Please enter your email address first.");
+            authNotify(
+                "Email required",
+                "Enter a valid email address first.",
+                "warning"
+            );
 
             email?.focus();
 
             return;
-
-        }
-
-        if (
-            typeof GREENCONNECT_SUPABASE === "undefined" ||
-            typeof GREENCONNECT_SUPABASE.resetPassword !== "function"
-        ) {
-
-            alert(
-                "Password reset will be available after Supabase setup."
-            );
-
-            return;
-
         }
 
         try {
 
-            const result = await GREENCONNECT_SUPABASE.resetPassword(
+            const supabase = getAuthService();
+
+            if (typeof supabase.resetPassword !== "function") {
+                throw new Error("Password reset function is missing.");
+            }
+
+            const result = await supabase.resetPassword(
                 email.value.trim()
             );
 
-            if (result.error) {
+            if (result?.error) {
                 throw result.error;
             }
 
-            alert("Password reset instructions have been sent to your email.");
+            authNotify(
+                "Password reset",
+                "Check your email for password reset instructions.",
+                "success"
+            );
 
         } catch (error) {
 
-            console.error("Password reset error:", error);
+            console.error("Password Reset Error:", error);
 
-            alert(
-                error.message || "Unable to send password reset email."
+            authNotify(
+                "Password reset failed",
+                error.message || "Unable to send reset instructions.",
+                "error"
             );
-
         }
-
     });
-
-});
+}
 
 
 /* ==========================================================
-   11. SOCIAL LOGIN
+   14. SOCIAL LOGIN
 ========================================================== */
 
 async function signInWithProvider(provider) {
@@ -574,108 +681,115 @@ async function signInWithProvider(provider) {
 
     if (!supportedProviders.includes(provider)) {
 
-        alert("Unsupported sign-in provider.");
-
-        return;
-
-    }
-
-    if (
-        typeof GREENCONNECT_SUPABASE === "undefined" ||
-        typeof GREENCONNECT_SUPABASE.signInWithProvider !== "function"
-    ) {
-
-        alert(
-            `${provider} sign-in requires Supabase configuration and provider setup.`
+        authNotify(
+            "Unsupported provider",
+            "This login provider is not supported.",
+            "warning"
         );
 
         return;
-
     }
 
     try {
 
-        const result =
-            await GREENCONNECT_SUPABASE.signInWithProvider(provider);
+        const supabase = getAuthService();
 
-        if (result.error) {
+        if (typeof supabase.signInWithProvider !== "function") {
+            throw new Error("Social login function is missing.");
+        }
+
+        const result = await supabase.signInWithProvider(provider);
+
+        if (result?.error) {
             throw result.error;
         }
 
     } catch (error) {
 
-        console.error(`${provider} login error:`, error);
+        console.error("Social Login Error:", error);
 
-        alert(
-            error.message || `${provider} sign-in failed.`
+        authNotify(
+            "Social login failed",
+            error.message || `${provider} login failed.`,
+            "error"
         );
-
     }
-
 }
 
 
-document.addEventListener("DOMContentLoaded", () => {
+function initializeSocialLogin() {
 
     authSelectAll("[data-auth-provider]").forEach(button => {
 
-        button.addEventListener("click", () => {
+        button.addEventListener("click", event => {
+
+            event.preventDefault();
 
             const provider = button.dataset.authProvider;
 
             signInWithProvider(provider);
 
         });
-
     });
-
-});
-
-
-/* ==========================================================
-   12. LOGOUT
-========================================================== */
-
-async function logoutUser() {
-
-    if (
-        typeof GREENCONNECT_SUPABASE === "undefined" ||
-        typeof GREENCONNECT_SUPABASE.signOut !== "function"
-    ) {
-
-        alert("Authentication is not configured yet.");
-
-        return;
-
-    }
-
-    try {
-
-        const result = await GREENCONNECT_SUPABASE.signOut();
-
-        if (result.error) {
-            throw result.error;
-        }
-
-        window.location.href = GREENCONNECT_AUTH.loginPage;
-
-    } catch (error) {
-
-        console.error("Logout error:", error);
-
-        alert("Unable to log out. Please try again.");
-
-    }
-
 }
 
 
 /* ==========================================================
-   13. AUTH MODULE INITIALIZATION
+   15. LOGOUT
+========================================================== */
+
+async function logoutUser() {
+
+    try {
+
+        const supabase = getAuthService();
+
+        if (typeof supabase.signOut !== "function") {
+            throw new Error("Supabase signOut function is missing.");
+        }
+
+        const result = await supabase.signOut();
+
+        if (result?.error) {
+            throw result.error;
+        }
+
+        window.location.href =
+            authRootPath() + GREENCONNECT_AUTH.loginPage;
+
+    } catch (error) {
+
+        console.error("GREENCONNECT Logout Error:", error);
+
+        authNotify(
+            "Logout failed",
+            error.message || "Unable to log out.",
+            "error"
+        );
+    }
+}
+
+
+/* ==========================================================
+   16. AUTHENTICATION INITIALIZATION
 ========================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    console.log("GREENCONNECT authentication module loaded.");
+    initializePasswordVisibility();
+
+    initializePasswordStrength();
+
+    initializeRegistration();
+
+    initializeLogin();
+
+    initializeForgotPassword();
+
+    initializeSocialLogin();
+
+    console.log(
+        "GREENCONNECT 3.0 Authentication Module Initialized."
+    );
 
 });

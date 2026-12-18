@@ -3,219 +3,364 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Create your GREENCONNECT account and join a sustainable energy community.">
+    <meta name="theme-color" content="#176b45">
+
     <title>Create Account | GREENCONNECT</title>
+    <meta name="description" content="Create your GREENCONNECT account and join a sustainable energy community.">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+    <!-- ROOT / Css -->
     <link rel="stylesheet" href="Css/style.css">
     <link rel="stylesheet" href="Css/components.css">
     <link rel="stylesheet" href="Css/login.css">
     <link rel="stylesheet" href="Css/responsive.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Inter, Arial, sans-serif;
+            background: #f4f8f5;
+            color: #183b2b;
+        }
+
+        .register-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 16px;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 520px;
+            padding: 38px;
+            background: #fff;
+            border: 1px solid #e2ebe5;
+            border-radius: 18px;
+            box-shadow: 0 12px 40px rgba(20,70,42,.08);
+        }
+
+        .register-brand {
+            display: block;
+            margin-bottom: 25px;
+            text-align: center;
+            color: #176b45;
+            font-size: 25px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .register-heading {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .register-heading h1 {
+            margin: 0 0 9px;
+            font-size: 28px;
+            color: #183b2b;
+        }
+
+        .register-heading p {
+            margin: 0 0 5px;
+            color: #718078;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .auth-message {
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .auth-form-group {
+            margin-bottom: 17px;
+        }
+
+        .auth-form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #294b37;
+        }
+
+        .auth-form-group input {
+            width: 100%;
+            height: 48px;
+            padding: 0 14px;
+            border: 1px solid #dce7df;
+            border-radius: 8px;
+            background: #fff;
+            color: #183b2b;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .auth-form-group input:focus {
+            border-color: #176b45;
+            box-shadow: 0 0 0 3px rgba(23,107,69,.10);
+        }
+
+        .password-strength {
+            width: 100%;
+            margin-top: 9px;
+        }
+
+        .password-strength-track {
+            width: 100%;
+            height: 6px;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #e7eee9;
+        }
+
+        #passwordStrengthBar {
+            width: 0;
+            height: 100%;
+            border-radius: 10px;
+            transition: width .3s ease, background .3s ease;
+        }
+
+        #passwordStrengthText {
+            display: block;
+            margin-top: 6px;
+            color: #718078;
+            font-size: 12px;
+        }
+
+        .terms-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            margin: 20px 0;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #64736a;
+        }
+
+        .terms-row input {
+            margin-top: 4px;
+            accent-color: #176b45;
+        }
+
+        .terms-row a,
+        .login-link a {
+            color: #176b45;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .register-button {
+            width: 100%;
+            min-height: 49px;
+            border: none;
+            border-radius: 8px;
+            background: #176b45;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .register-button:hover {
+            background: #104c32;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 24px 0;
+            color: #89968e;
+            font-size: 12px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #e4ebe6;
+        }
+
+        .social-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .social-buttons button {
+            min-height: 42px;
+            border: 1px solid #dce7df;
+            border-radius: 8px;
+            background: #fff;
+            color: #345b43;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .social-buttons button:hover {
+            background: #f0f7f2;
+        }
+
+        .login-link {
+            margin: 24px 0 0;
+            text-align: center;
+            color: #718078;
+            font-size: 14px;
+        }
+
+        .back-home {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            color: #718078;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        @media (max-width: 480px) {
+            .register-container {
+                padding: 26px 20px;
+            }
+
+            .register-heading h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
 </head>
 
-<body class="auth-page">
+<body>
 
-<main class="auth-layout">
+<main class="register-page">
+    <section class="register-container">
 
-    <section class="auth-visual">
-
-        <a href="index.html" class="auth-brand">
-            <span class="brand-icon">🌿</span>
-            <span class="brand-text">
-                <strong>GREENCONNECT</strong>
-                <small>Powering a Greener Tomorrow</small>
-            </span>
+        <a href="index.html" class="register-brand">
+            🌱 GREENCONNECT
         </a>
 
-        <div class="auth-visual-content">
+        <div class="register-heading">
+            <h1>Create Your Account</h1>
+            <p>Connect • Learn • Sustain</p>
+            <p>Join our renewable energy community.</p>
+        </div>
 
-            <span class="auth-visual-badge">
-                🌍 Join the Green Revolution
-            </span>
+        <!-- Registration status message -->
+        <div
+            id="authMessage"
+            class="auth-message"
+            role="alert"
+            aria-live="polite"
+            style="display:none; margin-bottom:15px;">
+        </div>
 
-            <h1>Your Journey <span>Starts Here.</span></h1>
+        <!-- Registration form -->
+        <form id="registerForm">
 
-            <p>
-                Create your account and explore smarter energy
-                solutions, renewable technologies, and a
-                sustainable community.
-            </p>
-
-            <div class="auth-visual-features">
-                <div>✓ Track Your Energy Usage</div>
-                <div>✓ Explore Smart Energy Solutions</div>
-                <div>✓ Connect With Green Communities</div>
+            <div class="auth-form-group">
+                <label for="registerName">Full Name</label>
+                <input type="text" id="registerName"
+                    name="name" placeholder="Enter your full name"
+                    autocomplete="name" required>
             </div>
 
-            <div class="auth-illustration">
-                <div class="auth-sun">☀️</div>
-                <div class="auth-earth">🌱</div>
-                <div class="auth-energy-label">
-                    Together for a Cleaner Planet.
+            <div class="auth-form-group">
+                <label for="registerPhone">Phone Number</label>
+                <input type="tel" id="registerPhone"
+                    name="phone" placeholder="Enter 10-digit phone number"
+                    inputmode="numeric" maxlength="10"
+                    autocomplete="tel" required>
+            </div>
+
+            <div class="auth-form-group">
+                <label for="registerEmail">Email Address</label>
+                <input type="email" id="registerEmail"
+                    name="email" placeholder="Enter your email address"
+                    autocomplete="email" required>
+            </div>
+
+            <div class="auth-form-group">
+                <label for="registerUsername">Username</label>
+                <input type="text" id="registerUsername"
+                    name="username" placeholder="Choose a username"
+                    minlength="4" maxlength="20"
+                    autocomplete="username" required>
+            </div>
+
+            <div class="auth-form-group">
+                <label for="registerPassword">Password</label>
+                <input type="password" id="registerPassword"
+                    name="password" placeholder="Create a strong password"
+                    minlength="8" autocomplete="new-password" required>
+
+                <div class="password-strength">
+                    <div class="password-strength-track">
+                        <div id="passwordStrengthBar"></div>
+                    </div>
+                    <small id="passwordStrengthText">
+                        Password strength
+                    </small>
                 </div>
             </div>
 
+            <div class="auth-form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword"
+                    name="confirmPassword"
+                    placeholder="Enter your password again"
+                    minlength="8" autocomplete="new-password" required>
+            </div>
+
+            <div class="terms-row">
+                <input type="checkbox" id="acceptTerms"
+                    name="acceptTerms" required>
+                <label for="acceptTerms">
+                    I agree to the Terms and Conditions and Privacy Policy.
+                </label>
+            </div>
+
+            <button type="submit" class="register-button">
+                Create Account
+            </button>
+
+        </form>
+
+        <div class="divider">OR CONTINUE WITH</div>
+
+        <div class="social-buttons">
+            <button type="button" data-auth-provider="google">Google</button>
+            <button type="button" data-auth-provider="github">GitHub</button>
+            <button type="button" data-auth-provider="apple">Apple</button>
         </div>
 
-        <p class="auth-visual-footer">
-            © <span id="authYear"></span> GREENCONNECT.
-            Building a sustainable future.
+        <p class="login-link">
+            Already have an account?
+            <a href="login.html">Sign In</a>
         </p>
 
-    </section>
-
-    <section class="auth-form-section">
-
-        <div class="auth-card">
-
-            <div class="auth-mobile-brand">
-                🌿 GREENCONNECT
-            </div>
-
-            <div class="auth-heading">
-                <span class="auth-welcome">GET STARTED</span>
-                <h2>Create your account</h2>
-                <p>Join GREENCONNECT and start your sustainable journey.</p>
-            </div>
-
-            <div id="authMessage" class="auth-message"
-                 role="alert" aria-live="polite"></div>
-
-            <form id="registerForm" novalidate>
-
-                <div class="auth-form-group">
-                    <label for="registerName">Full Name</label>
-                    <input type="text" id="registerName" name="name"
-                        class="auth-input" placeholder="Enter your full name"
-                        autocomplete="name" required>
-                </div>
-
-                <div class="auth-form-group">
-                    <label for="registerPhone">Mobile Number</label>
-                    <input type="tel" id="registerPhone" name="phone"
-                        class="auth-input" placeholder="Enter your mobile number"
-                        autocomplete="tel" inputmode="numeric" required>
-                </div>
-
-                <div class="auth-form-group">
-                    <label for="registerEmail">Email Address</label>
-                    <input type="email" id="registerEmail" name="email"
-                        class="auth-input" placeholder="Enter your email address"
-                        autocomplete="email" required>
-                </div>
-
-                <div class="auth-form-group">
-                    <label for="registerUsername">Username</label>
-                    <input type="text" id="registerUsername" name="username"
-                        class="auth-input" placeholder="Choose a username"
-                        autocomplete="username" required>
-                </div>
-
-                <div class="auth-form-group">
-                    <label for="registerPassword">Password</label>
-
-                    <div class="auth-password-wrapper">
-                        <input type="password" id="registerPassword"
-                            name="password" class="auth-input"
-                            placeholder="Create a password"
-                            autocomplete="new-password" required>
-
-                        <button type="button" class="auth-password-toggle"
-                            data-toggle-password="registerPassword"
-                            aria-label="Show password">👁</button>
-                    </div>
-
-                    <div class="password-strength">
-                        <div class="password-strength-track">
-                            <div id="passwordStrengthBar"></div>
-                        </div>
-                        <small id="passwordStrengthText">Password strength</small>
-                    </div>
-                </div>
-
-                <div class="auth-form-group">
-                    <label for="confirmPassword">Confirm Password</label>
-
-                    <div class="auth-password-wrapper">
-                        <input type="password" id="confirmPassword"
-                            name="confirmPassword" class="auth-input"
-                            placeholder="Re-enter your password"
-                            autocomplete="new-password" required>
-
-                        <button type="button" class="auth-password-toggle"
-                            data-toggle-password="confirmPassword"
-                            aria-label="Show password">👁</button>
-                    </div>
-                </div>
-
-                <div class="auth-options">
-                    <label class="auth-checkbox">
-                        <input type="checkbox" id="acceptTerms"
-                            name="acceptTerms" required>
-                        <span>
-                            I agree to the Terms of Service and Privacy Policy.
-                        </span>
-                    </label>
-                </div>
-
-                <button type="submit" class="auth-submit" id="registerSubmit">
-                    Create Account <span>→</span>
-                </button>
-
-            </form>
-
-            <div class="auth-divider">
-                <span></span>
-                <p>OR SIGN UP WITH</p>
-                <span></span>
-            </div>
-
-            <div class="auth-socials">
-
-                <button type="button" class="auth-social-btn"
-                    data-auth-provider="google" aria-label="Sign up with Google">
-                    <strong>G</strong><span>Google</span>
-                </button>
-
-                <button type="button" class="auth-social-btn"
-                    data-auth-provider="apple" aria-label="Sign up with Apple">
-                    <strong>●</strong><span>Apple</span>
-                </button>
-
-                <button type="button" class="auth-social-btn"
-                    data-auth-provider="github" aria-label="Sign up with GitHub">
-                    <strong>⌘</strong><span>GitHub</span>
-                </button>
-
-            </div>
-
-            <div class="auth-register-link">
-                Already have an account?
-                <a href="login.html">Sign In</a>
-            </div>
-
-            <div class="auth-back-home">
-                <a href="index.html">← Back to Home</a>
-            </div>
-
-        </div>
+        <a href="index.html" class="back-home">
+            ← Back to Home
+        </a>
 
     </section>
-
 </main>
 
-<!-- Load each script only once, in this order -->
+<!-- Supabase SDK must load first -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- ROOT / JS -->
 <script src="JS/supabase.js"></script>
 <script src="JS/auth.js"></script>
-
-<script>
-    document.getElementById("authYear").textContent =
-        new Date().getFullYear();
-</script>
 
 </body>
 </html>

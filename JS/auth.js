@@ -1,5 +1,3 @@
-
-
 /* ==========================================================
    GREENCONNECT 3.0
    AUTHENTICATION MODULE
@@ -16,7 +14,7 @@
 const GREENCONNECT_AUTH = {
     loginPage: "login.html",
     registerPage: "register.html",
-    dashboardPage: "pages/dashboard.html"
+    dashboardPage: "Pages/dashboard.html"
 };
 
 
@@ -31,7 +29,9 @@ const authSelectAll = (selector, parent = document) =>
     [...parent.querySelectorAll(selector)];
 
 const authRootPath = () =>
-    window.location.pathname.includes("/pages/") ? "../" : "";
+    window.location.pathname.toLowerCase().includes("/pages/")
+        ? "../"
+        : "";
 
 
 /* ==========================================================
@@ -63,7 +63,6 @@ const AuthValidation = {
     confirmPassword(password, confirmPassword) {
         return password === confirmPassword;
     }
-
 };
 
 
@@ -78,7 +77,7 @@ function getAuthService() {
         !GREENCONNECT_SUPABASE
     ) {
         throw new Error(
-            "Supabase is not initialized. Check supabase.js."
+            "Supabase is not initialized. Check JS/supabase.js."
         );
     }
 
@@ -87,56 +86,54 @@ function getAuthService() {
 
 
 /* ==========================================================
-   05. PASSWORD STRENGTH
+   05. MESSAGE HANDLING
 ========================================================== */
 
-function checkPasswordStrength(password) {
+function clearAuthMessage() {
 
-    let score = 0;
+    const messageBox = authSelect("#authMessage");
 
-    if (password.length >= 8) score++;
-    if (/[A-Z]/.test(password)) score++;
-    if (/[a-z]/.test(password)) score++;
-    if (/[0-9]/.test(password)) score++;
-    if (/[^A-Za-z0-9]/.test(password)) score++;
+    if (!messageBox) return;
 
-    if (!password) {
-        return {
-            label: "",
-            score: 0,
-            color: "#cccccc"
-        };
-    }
-
-    if (score <= 2) {
-        return {
-            label: "Weak",
-            score,
-            color: "#e05b55"
-        };
-    }
-
-    if (score <= 4) {
-        return {
-            label: "Medium",
-            score,
-            color: "#e8a32b"
-        };
-    }
-
-    return {
-        label: "Strong",
-        score,
-        color: "#20a464"
-    };
+    messageBox.textContent = "";
+    messageBox.style.display = "none";
 }
 
 
-/* ==========================================================
-   06. NOTIFICATION
-========================================================== */
-
 function authNotify(title, message, type = "info") {
+
+    const messageBox = authSelect("#authMessage");
+
+    if (messageBox) {
+
+        const colors = {
+            success: {
+                background: "#e7f5ec",
+                color: "#176b45"
+            },
+            error: {
+                background: "#fff0ef",
+                color: "#c0392b"
+            },
+            warning: {
+                background: "#fff6e5",
+                color: "#946200"
+            },
+            info: {
+                background: "#edf4ff",
+                color: "#2456a6"
+            }
+        };
+
+        const style = colors[type] || colors.info;
+
+        messageBox.textContent = `${title}: ${message}`;
+        messageBox.style.background = style.background;
+        messageBox.style.color = style.color;
+        messageBox.style.display = "block";
+
+        return;
+    }
 
     if (typeof showNotification === "function") {
         showNotification(title, message, type);
@@ -147,7 +144,7 @@ function authNotify(title, message, type = "info") {
 
 
 /* ==========================================================
-   07. FIELD ERROR HANDLING
+   06. FIELD ERROR HANDLING
 ========================================================== */
 
 function showFieldError(input, message) {
@@ -156,14 +153,11 @@ function showFieldError(input, message) {
 
     input.classList.add("gc-input-error");
 
-    let error = input.parentElement.querySelector(
-        ".auth-error"
-    );
+    let error = input.parentElement.querySelector(".auth-error");
 
     if (!error) {
 
         error = document.createElement("small");
-
         error.className = "auth-error";
 
         error.style.cssText = `
@@ -186,19 +180,16 @@ function clearFieldError(input) {
     if (!input) return;
 
     input.classList.remove("gc-input-error");
-
     input.removeAttribute("aria-invalid");
 
-    const error = input.parentElement.querySelector(
-        ".auth-error"
-    );
+    const error = input.parentElement.querySelector(".auth-error");
 
     if (error) error.remove();
 }
 
 
 /* ==========================================================
-   08. PASSWORD VISIBILITY
+   07. PASSWORD VISIBILITY
 ========================================================== */
 
 function initializePasswordVisibility() {
@@ -232,15 +223,55 @@ function initializePasswordVisibility() {
 
 
 /* ==========================================================
-   09. PASSWORD STRENGTH DISPLAY
+   08. PASSWORD STRENGTH
 ========================================================== */
+
+function checkPasswordStrength(password) {
+
+    let score = 0;
+
+    if (password.length >= 8) score++;
+    if (/[A-Z]/.test(password)) score++;
+    if (/[a-z]/.test(password)) score++;
+    if (/[0-9]/.test(password)) score++;
+    if (/[^A-Za-z0-9]/.test(password)) score++;
+
+    if (!password) {
+        return {
+            label: "Password strength",
+            score: 0,
+            color: "#cccccc"
+        };
+    }
+
+    if (score <= 2) {
+        return {
+            label: "Weak",
+            score,
+            color: "#e05b55"
+        };
+    }
+
+    if (score <= 4) {
+        return {
+            label: "Medium",
+            score,
+            color: "#e8a32b"
+        };
+    }
+
+    return {
+        label: "Strong",
+        score,
+        color: "#20a464"
+    };
+}
+
 
 function initializePasswordStrength() {
 
     const passwordInput = authSelect("#registerPassword");
-
     const strengthText = authSelect("#passwordStrengthText");
-
     const strengthBar = authSelect("#passwordStrengthBar");
 
     if (!passwordInput) return;
@@ -268,19 +299,21 @@ function initializePasswordStrength() {
 
 
 /* ==========================================================
-   10. BUTTON LOADING
+   09. BUTTON LOADING
 ========================================================== */
 
-function setAuthLoading(button, loading, loadingText = "Please wait...") {
+function setAuthLoading(
+    button,
+    loading,
+    loadingText = "Please wait..."
+) {
 
     if (!button) return;
 
     if (loading) {
 
         button.dataset.originalText = button.textContent.trim();
-
         button.disabled = true;
-
         button.textContent = loadingText;
 
     } else {
@@ -295,7 +328,7 @@ function setAuthLoading(button, loading, loadingText = "Please wait...") {
 
 
 /* ==========================================================
-   11. REGISTRATION
+   10. REGISTRATION
 ========================================================== */
 
 function initializeRegistration() {
@@ -307,6 +340,7 @@ function initializeRegistration() {
     registerForm.addEventListener("submit", async event => {
 
         event.preventDefault();
+        clearAuthMessage();
 
         const name = authSelect("#registerName");
         const phone = authSelect("#registerPhone");
@@ -327,22 +361,18 @@ function initializeRegistration() {
 
         fields.forEach(clearFieldError);
 
-        let valid = true;
-
-        // Check required HTML elements.
-
         if (fields.some(field => !field)) {
 
             authNotify(
                 "Form error",
-                "Some registration fields are missing. Check your HTML element IDs.",
+                "Some registration fields are missing. Check your HTML IDs.",
                 "error"
             );
 
             return;
         }
 
-        // Full name.
+        let valid = true;
 
         if (!AuthValidation.name(name.value)) {
 
@@ -354,8 +384,6 @@ function initializeRegistration() {
             valid = false;
         }
 
-        // Phone number.
-
         if (!AuthValidation.phone(phone.value)) {
 
             showFieldError(
@@ -365,8 +393,6 @@ function initializeRegistration() {
 
             valid = false;
         }
-
-        // Email.
 
         if (!AuthValidation.email(email.value)) {
 
@@ -378,8 +404,6 @@ function initializeRegistration() {
             valid = false;
         }
 
-        // Username.
-
         if (!AuthValidation.username(username.value)) {
 
             showFieldError(
@@ -390,8 +414,6 @@ function initializeRegistration() {
             valid = false;
         }
 
-        // Password.
-
         if (!AuthValidation.password(password.value)) {
 
             showFieldError(
@@ -401,8 +423,6 @@ function initializeRegistration() {
 
             valid = false;
         }
-
-        // Confirm password.
 
         if (!AuthValidation.confirmPassword(
             password.value,
@@ -417,9 +437,7 @@ function initializeRegistration() {
             valid = false;
         }
 
-        // Terms and conditions.
-
-        if (terms && !terms.checked) {
+        if (!terms || !terms.checked) {
 
             authNotify(
                 "Terms required",
@@ -453,13 +471,9 @@ function initializeRegistration() {
             const result = await supabase.signUp({
 
                 name: name.value.trim(),
-
                 phone: phone.value.trim(),
-
                 username: username.value.trim(),
-
                 email: email.value.trim(),
-
                 password: password.value
 
             });
@@ -474,12 +488,19 @@ function initializeRegistration() {
                 "success"
             );
 
-            window.location.href =
-                authRootPath() + GREENCONNECT_AUTH.loginPage;
+            window.setTimeout(() => {
+
+                window.location.href =
+                    authRootPath() + GREENCONNECT_AUTH.loginPage;
+
+            }, 1200);
 
         } catch (error) {
 
-            console.error("GREENCONNECT Registration Error:", error);
+            console.error(
+                "GREENCONNECT Registration Error:",
+                error
+            );
 
             authNotify(
                 "Registration failed",
@@ -496,7 +517,7 @@ function initializeRegistration() {
 
 
 /* ==========================================================
-   12. LOGIN
+   11. LOGIN
 ========================================================== */
 
 function initializeLogin() {
@@ -508,9 +529,9 @@ function initializeLogin() {
     loginForm.addEventListener("submit", async event => {
 
         event.preventDefault();
+        clearAuthMessage();
 
         const email = authSelect("#loginEmail");
-
         const password = authSelect("#loginPassword");
 
         if (!email || !password) {
@@ -572,7 +593,6 @@ function initializeLogin() {
             const result = await supabase.signIn({
 
                 email: email.value.trim(),
-
                 password: password.value
 
             });
@@ -586,7 +606,10 @@ function initializeLogin() {
 
         } catch (error) {
 
-            console.error("GREENCONNECT Login Error:", error);
+            console.error(
+                "GREENCONNECT Login Error:",
+                error
+            );
 
             authNotify(
                 "Login failed",
@@ -603,7 +626,7 @@ function initializeLogin() {
 
 
 /* ==========================================================
-   13. FORGOT PASSWORD
+   12. FORGOT PASSWORD
 ========================================================== */
 
 function initializeForgotPassword() {
@@ -668,7 +691,7 @@ function initializeForgotPassword() {
 
 
 /* ==========================================================
-   14. SOCIAL LOGIN
+   13. SOCIAL LOGIN
 ========================================================== */
 
 async function signInWithProvider(provider) {
@@ -725,9 +748,7 @@ function initializeSocialLogin() {
 
             event.preventDefault();
 
-            const provider = button.dataset.authProvider;
-
-            signInWithProvider(provider);
+            signInWithProvider(button.dataset.authProvider);
 
         });
     });
@@ -735,7 +756,7 @@ function initializeSocialLogin() {
 
 
 /* ==========================================================
-   15. LOGOUT
+   14. LOGOUT
 ========================================================== */
 
 async function logoutUser() {
@@ -771,21 +792,16 @@ async function logoutUser() {
 
 
 /* ==========================================================
-   16. AUTHENTICATION INITIALIZATION
+   15. AUTHENTICATION INITIALIZATION
 ========================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
 
     initializePasswordVisibility();
-
     initializePasswordStrength();
-
     initializeRegistration();
-
     initializeLogin();
-
     initializeForgotPassword();
-
     initializeSocialLogin();
 
     console.log(
